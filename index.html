@@ -28,8 +28,11 @@ function ui(){
  const t={sync:'☁ بيحفظ على OneDrive…',ok:'☁ متزامن'+(C.last?' · '+C.last:''),off:'⚠ مش متصل — التعديلات هتتحفظ لما النت يرجع',err:'⚠ '+(C.msg||'مشكلة في الحفظ'),login:'☁ بيسجل الدخول…',load:'☁ بيحمّل البيانات…'}[C.state]||'';
  pill.textContent=t;pill.style.background=C.state==='ok'?'#1f6b45':C.state==='off'||C.state==='err'?'#9a4a00':'#173453';
 }
+let coverOn=false;
+function hideCover(){coverOn=false;cover?.remove();cover=null;}
 function showCover(text){
- if(!document.body){addEventListener('DOMContentLoaded',()=>showCover(text),{once:true});return;}
+ coverOn=true;
+ if(!document.body){addEventListener('DOMContentLoaded',()=>{if(coverOn)showCover(text);},{once:true});return;}
  if(!cover){cover=document.createElement('div');cover.style.cssText='position:fixed;inset:0;z-index:99999;background:#f4f7fc;display:flex;align-items:center;justify-content:center;font:600 1.2rem system-ui,sans-serif;color:#173453;direction:rtl;text-align:center;padding:2rem';document.body.appendChild(cover);}
  cover.innerHTML=text;
 }
@@ -133,21 +136,23 @@ C.ready=(async()=>{
   await finishLogin();
   if(fresh){ss.removeItem('cloud-boot');C.etag=ls.getItem('cloud-etag')||null;C.synced=true;C.state='ok';C.last=stamp();
    if(ls.getItem('cloud-pending'))schedule();
-   cover?.remove();cover=null;ui();return;}
+   hideCover();ui();return;}
   C.state='load';
   const p=await pull();
   if(p.missing){
-   C.synced=true;C.etag=null;cover?.remove();cover=null;C.state='err';C.msg='مفيش بيانات على OneDrive لسه — استعيد نسخة احتياطية من «استعادة نسخة»';ui();return;}
+   C.synced=true;C.etag=null;hideCover();C.state='err';C.msg='مفيش بيانات على OneDrive لسه — استعيد نسخة احتياطية من «استعادة نسخة»';ui();return;}
   const pending=ls.getItem('cloud-pending')&&ls.getItem('cloud-etag');
   if(pending&&p.etag!==ls.getItem('cloud-etag')){await conflict(JSON.stringify(bundle()));return;}
-  if(pending){C.etag=p.etag;C.synced=true;cover?.remove();cover=null;schedule();ui();return;}
+  if(pending){C.etag=p.etag;C.synced=true;hideCover();schedule();ui();return;}
   apply(p.data);lsSet('cloud-etag',p.etag);ss.setItem('cloud-boot',String(Date.now()));location.reload();
  }catch(e){
   if(String(e?.message)==='login')return;
-  if(ls.getItem(KEYS[0])){C.etag=ls.getItem('cloud-etag')||null;C.synced=true;C.state='off';cover?.remove();cover=null;ui();}
+  if(ls.getItem(KEYS[0])){C.etag=ls.getItem('cloud-etag')||null;C.synced=true;C.state='off';hideCover();ui();}
   else showCover('مش قادر أوصل لـ OneDrive دلوقتي.<br>اتأكد من النت وجرب تاني.<br><br><a href="'+redirect+'">حاول تاني</a>');
  }
 })();
+C.ready.finally(()=>{if(C.synced)hideCover();});
+setTimeout(()=>{if(coverOn&&!C.synced)showCover('الفتح أخد وقت أكتر من اللازم.<br><br><a href="'+redirect+'">اضغط هنا وجرب تاني</a>');},25000);
 })();
 </script>
 <style>
