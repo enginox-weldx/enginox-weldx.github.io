@@ -120,7 +120,7 @@ addEventListener('online',()=>{if(ls.getItem('cloud-pending'))schedule();});
 /* ---- WhatsApp folder on OneDrive (written by the assistant) ---- */
 C.waFiles=async()=>{
  const r=await g(path(CFG.waFolder)+':/children?$top=200');if(!r.ok)return [];
- const out=[];for(const f of (await r.json()).value||[]){if(!f.file||!/\.(json|txt)$/i.test(f.name))continue;
+ const out=[];for(const f of (await r.json()).value||[]){if(!f.file||!/\.(json|txt)$/i.test(f.name)||/^roster/i.test(f.name))continue;
   try{const c=await fetch(f['@microsoft.graph.downloadUrl']);if(c.ok)out.push({name:f.name,text:await c.text()});}catch{}}
  return out;
 };
