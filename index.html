@@ -1752,7 +1752,7 @@ function docPage(w){
  });
  $('app').innerHTML='<div class="bar">'+weekBtn('الأرشيف والمراجعة','gridArchive')+'<span class="muted">'+companyText()+'</span></div><div class="intro"><small>كشف أسبوعي</small><h1>'+esc(weekLabel(w.start))+'</h1><div class="group">'+cats+'</div></div>'+weekBar(w)+
  '<section class="panel"><div class="bar"><h2>'+weekCats[k]+'</h2>'+mark(doc.closed?'مقفول':'مفتوح',doc.closed?'good':'warn')+
- '<div class="group">'+(!doc.closed?primary('إضافة بند','weekRow'):'')+weekBtn('طباعة الكشف','weekPrint')+'</div></div>'+
+ '<div class="group">'+(!doc.closed?primary('إضافة بند','weekRow'):'')+weekBtn('طباعة الكشف','weekPrint')+primary('حفظ PDF وأرشفة','docPDF')+'</div></div>'+
  cards([['إجمالي المستحق',fmt(t.due)],['المدفوع على بنود الكشف',fmt(t.paid)],['المتبقي على بنود الكشف',fmt(t.due-t.paid)]])+
  (rows.length?columns([k==='payroll'?'الصنايعي':k==='materials'?'المورد':'نوع المصروف',k==='payroll'?'الحضور واليومية':'التاريخ والمرجع','المستحق','المدفوع','الباقي','الإجراء'],rows):empty('لسه مفيش بنود في الكشف ده.'))+
  '<p class="muted">آخر تحديث: '+esc(fmtTime(doc.updated))+' · دفعات بند قديم تتحسب ضمن حركة يوم الدفع.</p>'+
@@ -1892,6 +1892,7 @@ function weeklyAction(action,id){
  
  const w=viewWeek(),doc=w?.docs[weekCategory],row=doc?.rows.find(x=>x.id===id);
  if(action==='weekPrint'){window.print();return true;}
+ if(action==='docPDF'){void docPDFAction();return true;}
  if(action==='weekLock'){
   if(doc&&updateDoc(x=>{x.closed=!x.closed;x.events.push({action:x.closed?'قفل':'إعادة فتح',at:ts()});return true;}))render();
   return true;
@@ -2186,7 +2187,8 @@ async function reportPDFAction(snapshot,archiveIt){
    if(!commit({...db,payrollReports:[...(db.payrollReports??[]),preview.report]})){messageReport('تعذّر حفظ التقرير في الأرشيف.');return;}
   }
   downloadPayrollPDF(preview.report,blob);
-  messageReport(archiveIt?(demoSnapshot?'اتجهّز PDF تجريبي. الأرشيف التجريبي مش بيتحفظ بعد الخروج.':'تم تنزيل الـPDF وحفظ نسخة ثابتة في الأرشيف.'):'تم تجهيز تنزيل PDF.');
+  let cl=null;if(archiveIt){try{cl=await cloudArchive(blob,preview.report.start,'Week '+preview.report.start+' - المرتبات.pdf');}catch{}}
+  messageReport(archiveIt?(demoSnapshot?'اتجهّز PDF تجريبي. الأرشيف التجريبي مش بيتحفظ بعد الخروج.':'تم تنزيل الـPDF وحفظ نسخة ثابتة في الأرشيف'+(cl?' وعلى OneDrive.':'.')):'تم تجهيز تنزيل PDF.');
  }catch(e){messageReport('تعذّر إنشاء PDF. تقدر تطبع الكشف أو تختار «حفظ بصيغة PDF» من نافذة الطباعة.');}
  finally{pdfBusy=false;}
 }
@@ -3140,18 +3142,18 @@ async function writeWeeklyFile(h,base,blob){
 }
 
 /* PDF: payroll pages + a summary page for the three sheets */
-function paintWeekSummary(canvas,w,lines,index,total){
+function paintWeekSummary(canvas,w,lines,index,total,only){
  const g=canvas.getContext('2d',{alpha:false}),W=1684,H=1190,M=52;canvas.width=W;canvas.height=H;
  const rect=(x,y,ww,hh,c)=>{g.fillStyle=c;g.fillRect(x,y,ww,hh);};
  const txt=(v,x,y,{size=21,bold=false,color='#172a43',align='right',max}={})=>{const t=String(v);g.font=(bold?'700 ':'400 ')+size+'px "Work Arabic", Tahoma, Arial, sans-serif';g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.direction=/[؀-ۿ]/.test(t)?'rtl':'ltr';max?g.fillText(t,x,y,max):g.fillText(t,x,y);};
  rect(0,0,W,H,'#ffffff');rect(M,42,W-2*M,6,'#2766ac');
  txt('إنجينوكس + ويلدكس',W-M,82,{size:24,bold:true,color:'#21578f'});
- txt('ملخص حسابات الأسبوع',W-M,124,{size:40,bold:true});
+ txt(only?('كشف '+weekCats[only]):'ملخص حسابات الأسبوع',W-M,124,{size:40,bold:true});
  txt(fmtDay(w.start)+' – '+fmtDay(moveDay(w.start,6))+(weekClosed(w)?' · أسبوع مقفول':' · أسبوع مفتوح'),W-M,172,{size:23,color:'#415570'});
  txt('صفحة '+(index+1)+' من '+total,M,85,{align:'left',size:22,color:'#415570'});
  let y=215;
  if(index===0){
-  const t=weekTotals(w),boxW=(W-2*M-40)/3;
+  const t=weekTotals(w).filter(x=>!only||x.k===only),boxW=(W-2*M-40)/3;
   t.forEach((x,i)=>{const bx=W-M-(i+1)*boxW-i*20;rect(bx,y,boxW,120,'#f1f6fc');txt(weekCats[x.k],bx+boxW-20,y+28,{size:24,bold:true});
    txt('المستحق '+payStr(x.due),bx+boxW-20,y+62,{size:21});txt('المدفوع '+payStr(x.paid)+' · الباقي '+payStr(x.due-x.paid),bx+boxW-20,y+94,{size:21,color:'#415570'});});
   y+=150;
@@ -3161,7 +3163,7 @@ function paintWeekSummary(canvas,w,lines,index,total){
  const row=(vals,yy,head)=>{let r=W-M;vals.forEach((v,i)=>{const cw=cols[i][1]*scale;txt(v,i===0?r-14:r-cw/2,yy,{align:i===0?'right':'center',size:head?21:20,bold:head,max:cw-16,color:head?'#fff':'#172a43'});r-=cw;});};
  if(lines.length){rect(M,y,W-2*M,38,'#182f4e');row(cols.map(c=>c[0]),y+19,true);y+=38;
   lines.forEach((l,i)=>{rect(M,y,W-2*M,31,i%2?'#edf4fc':'#fff');row(l,y+15);y+=31;});}
- else if(index===0)txt('مفيش بنود خامات أو مصاريف عمومية في الأسبوع ده.',W-M,y+20,{size:21,color:'#415570'});
+ else if(index===0)txt(only?'مفيش بنود في الكشف ده.':'مفيش بنود خامات أو مصاريف عمومية في الأسبوع ده.',W-M,y+20,{size:21,color:'#415570'});
  txt('حساب داخلي من برنامج إدارة الشغل · '+fmtTime(new Date().toISOString()),W-M,1130,{size:18,color:'#6a7d94'});
 }
 async function weekPDF(w,report){
@@ -3173,6 +3175,34 @@ async function weekPDF(w,report){
  const first=lines.slice(0,18),rest=[];for(let i=18;i<lines.length;i+=26)rest.push(lines.slice(i,i+26));
  const pages=[first,...rest];pages.forEach((p,i)=>{paintWeekSummary(canvas,w,p,i,pages.length);grab();});
  return wrapJpegPdf(images);
+}
+async function catPDF(w,k){
+ if(document.fonts){await Promise.all([document.fonts.load('400 20px "Work Arabic"'),document.fonts.load('700 20px "Work Arabic"')]);}
+ const canvas=document.createElement('canvas'),images=[];
+ const grab=()=>{const url=canvas.toDataURL('image/jpeg',.93),b=atob(url.split(',')[1]);images.push({data:Uint8Array.from(b,c=>c.charCodeAt(0)),width:canvas.width,height:canvas.height});};
+ const lines=w.docs[k].rows.map(r=>{const due=earned(k,r),paid=rowPaid(r);return [r.label,weekCats[k],r.ref||'—',fmtDay(r.date),payStr(due),payStr(paid),payStr(due-paid)];});
+ const first=lines.slice(0,18),rest=[];for(let i=18;i<lines.length;i+=26)rest.push(lines.slice(i,i+26));
+ const pages=[first,...rest];pages.forEach((p,i)=>{paintWeekSummary(canvas,w,p,i,pages.length,k);grab();});
+ return wrapJpegPdf(images);
+}
+const WEEKLY_CLOUD='016DLAX4EJRBUKP25KWJBZ57VOWOJYMFLS';
+async function cloudArchive(blob,week,name){
+ if(!window.CLOUD?.g||demoSnapshot)return null;
+ const path=encodeURIComponent('Week '+week)+'/'+encodeURIComponent(name);
+ const r=await window.CLOUD.g('https://graph.microsoft.com/v1.0/me/drive/items/'+WEEKLY_CLOUD+':/'+path+':/content?@microsoft.graph.conflictBehavior=rename',{method:'PUT',headers:{'Content-Type':'application/pdf'},body:blob});
+ if(!r.ok)throw Error('upload '+r.status);
+ return (await r.json()).name||name;
+}
+async function docPDFAction(){
+ const w=viewWeek(),k=weekCategory;if(!w||!w.docs[k])return;
+ if(!w.docs[k].rows.length){$('notice').textContent='الكشف فاضي، مفيش حاجة تتحفظ.';return;}
+ $('notice').textContent='جاري تجهيز الـPDF…';
+ try{
+  const blob=await catPDF(w,k),name='Week '+w.start+' - '+weekCats[k]+'.pdf';
+  downloadBlob(blob,name);
+  let saved=null;try{saved=await cloudArchive(blob,w.start,name);}catch{}
+  $('notice').textContent=saved?'الـPDF نزل واتأرشف على OneDrive في «Weekly Accounts / Week '+w.start+'» باسم «'+saved+'».':'الـPDF نزل في Downloads.'+(window.CLOUD?' (تعذّر رفعه على OneDrive دلوقتي)':'');
+ }catch{$('notice').textContent='تعذّر عمل الـPDF. جرّب «طباعة الكشف» واحفظه PDF.';}
 }
 function downloadBlob(blob,name){const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),15000);}
 
@@ -3193,7 +3223,9 @@ async function closeWeek(){
   const base='Week '+start+(closes>1?' Rev'+(closes-1):'');
   downloadBlob(blob,base+'.pdf');
   const h=await dirP;
+  let cl=null;try{cl=await cloudArchive(blob,start,base+'.pdf');}catch{}
   if(h){const name=await writeWeeklyFile(h,'Week '+start,blob);weeklyMsg='اتقفل الأسبوع، والـPDF اتحفظ في Downloads وفي فولدر Weekly باسم «'+name+'» وهيترفع على SharePoint لوحده.';}
+  else if(cl)weeklyMsg='اتقفل الأسبوع، والـPDF نزل واتأرشف على OneDrive في «Weekly Accounts / Week '+start+'».';
   else weeklyMsg='اتقفل الأسبوع والـPDF نزل في Downloads.'+(demoSnapshot?'':' علشان يتحفظ على SharePoint لوحده كل أسبوع، دوس «فولدر Weekly» واختار فولدر Weekly Accounts مرة واحدة.');
  }catch{weeklyMsg='اتقفل الأسبوع، بس تعذّر عمل الـPDF. جرّب «طباعة» واحفظه PDF.';}
  $('notice').textContent=weeklyMsg;
