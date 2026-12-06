@@ -3413,7 +3413,7 @@ function logRows(){
 
 /* ===== 2.5: capital meter + quote numbers per company ===== */
 function nextQuoteRef(c){
- const p=(c==='WELDX'?'W':'E')+'-Q-'+today().slice(0,4)+'-',n=db.jobs.filter(j=>co(j)===c&&String(j.quoteRef||'').startsWith(p)).map(j=>parseInt(j.quoteRef.slice(p.length),10)).filter(Number.isFinite);
+ const p=c==='WELDX'?'W-Q-'+today().slice(0,4)+'-':'ENG-'+today().slice(2,4)+'-',n=db.jobs.filter(j=>co(j)===c&&String(j.quoteRef||'').startsWith(p)).map(j=>parseInt(j.quoteRef.slice(p.length),10)).filter(Number.isFinite);
  return p+String((n.length?Math.max(...n):0)+1).padStart(3,'0');
 }
 function capitalMeter(z){
@@ -3523,6 +3523,7 @@ function waClassify(m){
  const base=m.at.slice(0,10),head=lines[0],all=waNorm(lines.join(' '));
  const bon=lines.map(l=>/(?:اضافه|زياده|يضاف)\s*(\d[\d,]*)\s*(?:جنيه|جنيها|ج)?\s*(?:ل|لـ)\s*(.+?)\s+(?:عجز|مكاف|فرق)/.exec(waNorm(l))).filter(Boolean).map(x=>({amount:cents(x[1].replace(/,/g,'')),name:x[2].trim(),kind:/مكاف/.test(x[0])?'bonus':'shortfall'}));
  if(bon.length)return {type:'bonus',m,date:base,items:bon};
+ if(/تعديل|يتم\s*ال?غاء|الغاء|بدلا|بدل من|يتلغي|يتشال/.test(all))return {type:'fix',m,date:base};
  {const tl=lines.slice(1).map(l=>/^(.+?)\s+(\d[\d,]*)\s*(?:ج|جنيه)?\s*(?:مواصلات|انتقالات|انتقال)\s*$/.exec(waLat(l).trim())).filter(Boolean);
   if(/^(?:مصروف|مصاريف|مصروفات|مواصلات)/.test(waNorm(head))&&tl.length&&tl.length===lines.slice(1).filter(l=>!/^\s*[\d٠-٩]{1,2}\s*\/\s*[\d٠-٩]{1,2}\s*$/.test(l)).length){
    const per=tl.map(x=>({name:waNameLine(x[1])?.name??x[1].trim(),amount:cents(x[2].replace(/,/g,''))})).filter(x=>x.name&&x.amount>0);
@@ -3567,11 +3568,12 @@ function waMatch(raw,people){
 function waModel(start){
  const end=moveDay(start,6),people=crew(db,activeCompany),byId=new Map(people.map(w=>[w.id,w]));
  const parsed=waState.messages.filter(m=>m.at.slice(0,10)>=moveDay(start,-1)&&m.at.slice(0,10)<=moveDay(end,7)).map(m=>waIsSupervisor(m.sender)?waClassify(m):{type:'chat',m});
- const lists=new Map(),listsOn=d=>[...lists.entries()].filter(([k])=>k.startsWith(d+'|')).map(([,v])=>v),ots=[],carries=[],trans=[],exps=[],bons=[],others=[];
+ const lists=new Map(),listsOn=d=>[...lists.entries()].filter(([k])=>k.startsWith(d+'|')).map(([,v])=>v),ots=[],carries=[],trans=[],exps=[],bons=[],others=[],fixes=[];
  for(const p of parsed){
   const md=p.m.at.slice(0,10);
   if(p.type==='list'){if(p.date>=moveDay(start,-1)&&p.date<=end)lists.set(p.date+'|'+waSenderKey(p.m.sender),p);}
   else if(p.type==='ot'){if(p.date>=start&&p.date<=end)ots.push(p);else if(p.date===moveDay(start,-1)&&p.extra)carries.push(p);}
+  else if(p.type==='fix'){if(md>=start&&md<=moveDay(end,1))fixes.push(p);}
   else if(p.type==='transport'){if(md>=start&&md<=end)trans.push(p);}
   else if(p.type==='transportEach'){if(md>=start&&md<=end)for(const it of p.items)trans.push({m:p.m,amount:it.amount,names:[{name:it.name}]});}
   else if(p.type==='bonus'){if(md>=start&&md<=end)p.items.forEach((it,k)=>{const r=waMatch(it.name,people);bons.push({...it,m:p.m,k,id:r.id&&r.id!=='skip'?r.id:'',key:'bon-'+p.m.at.replace(/\D/g,'')+'-'+k});});}
@@ -3602,7 +3604,8 @@ function waModel(start){
   for(let i=0;i<7;i++){if(r['d'+i]>0||r.dailyInputs?.['d'+i]){if(!row){row={key:r.workerId,raw:w.name,id:r.workerId,fuzzy:false,cells:Array(7).fill(null),transport:0,tnotes:[],carry:0};rows.set(r.workerId,row);}
    const sv=r['d'+i]/100,c=row.cells[i];savedVals[r.workerId+'|'+i]=sv;
    if(!c)row.cells[i]={u:sv,src:'saved',needs:false,time:null};
-   else if(c.needs||Math.abs((c.u||0)-sv)<1e-9)row.cells[i]={...c,u:sv,src:'saved',needs:false,cleared:sv===0&&c.cleared};}}}
+   else if(c.needs||Math.abs((c.u||0)-sv)<1e-9)row.cells[i]={...c,u:sv,src:'saved',needs:false,cleared:sv===0&&c.cleared};
+   else row.cells[i]={...c,u:sv,src:'saved',needs:false,group:c.u,conflict:true};}}}
  for(const row of rows.values())for(let i=0;i<7;i++){const e=edits[row.key+'|'+i];if(e===undefined)continue;
   const u=e===''?0:Number(e),sv=savedVals[row.key+'|'+i],time=row.cells[i]?.time??null;
   row.cells[i]={u,src:sv!==undefined&&Math.abs(sv-u)<1e-9?'saved':'manual',needs:false,time,cleared:e===''};}
@@ -3613,7 +3616,8 @@ function waModel(start){
  const list=[...rows.values()].filter(r=>r.id!=='skip').sort((a,b)=>(a.id?0:1)-(b.id?0:1)||a.raw.localeCompare(b.raw,'ar'));
  return {start,end,rows:list,lists,listsOn,ots,trans,exps,bons,others,checks,byId,people,doc,
   needs:list.reduce((a,r)=>a+r.cells.filter(c=>c?.needs).length,0),
-  unmatched:list.filter(r=>!r.id&&(r.cells.some(c=>c&&c.u>0)||r.transport>0||r.carry>0)).length};
+  unmatched:list.filter(r=>!r.id&&(r.cells.some(c=>c&&c.u>0)||r.transport>0||r.carry>0)).length,
+  conflicts:list.flatMap(r=>r.cells.map((c,i)=>c?.conflict?{r,i,c}:null).filter(Boolean)),fixes};
 }
 const waExtra=start=>(waState.extra[start]??={exp:{},ded:{}});
 const waExpId=p=>'wa-'+p.m.at.replace(/\D/g,'')+'-'+(p.k??0)+'-'+p.amount;
@@ -3640,6 +3644,8 @@ function waPage(){
   return '<label class="wa-line"><input type="checkbox" data-wa-exp="'+id+'"'+(ex.exp[id]||done?' checked':'')+(done?' disabled':'')+'> '+esc(p.label)+(p.payer?' · دفعها '+esc(p.payer):'')+' · <b>'+(p.amount?fmt(p.amount):'من غير مبلغ')+'</b> · '+fmtDay(p.date)+(done?' '+mark('متسجل','good'):'')+'</label>';}).join('')+'</section>':'';
  const checks=m.checks.length?'<section class="panel"><h2>خميس الأسبوع اللي فات</h2><p class="muted">دول اتحسبلهم الخميس مقدّم، بس مش موجودين في حضور الخميس. علّم اللي عايز تخصمه.</p>'+m.checks.map(c=>'<label class="wa-line"><input type="checkbox" data-wa-ded="'+esc(c.id)+'"'+(ex.ded[c.id]?' checked':'')+'> '+esc(c.name)+' · خصم '+fmt(c.amount)+'</label>').join('')+'</section>':'';
  const bons=m.bons.length?'<section class="panel"><h2>إضافات على المرتب (عجز / مكافأة)</h2><p class="muted">العجز بيتضاف لعمود «عجز» والمكافأة لعمود «مكافأة» في كشف المرتبات، لما تدوس «اعتمد».</p>'+m.bons.map(b=>{const done=!!ex.bon?.[b.key];return '<p class="wa-line">'+(b.id?esc(m.byId.get(b.id)?.name??b.name):'<span class="wa-need">'+esc(b.name)+' (مش لاقي الاسم)</span>')+' · '+(b.kind==='bonus'?'مكافأة':'عجز')+' <b>+'+fmt(b.amount)+'</b> · '+fmtDay(b.m.at.slice(0,10))+(done?' '+mark('اتضافت','good'):'')+'</p>';}).join('')+'</section>':'';
+ const fx=ex.fix??{},fixes=m.fixes.length?'<section class="panel"><h2>تعديلات من المشرف</h2><p class="muted">البرنامج مش بينفّذ رسايل التعديل لوحده. نفّذها في الجدول فوق، وعلّم عليها «اتنفذ».</p>'+m.fixes.map(p=>{const k=p.m.at;return '<div class="wa-msg'+(fx[k]?'':' wa-need')+'"><small>'+esc(p.m.sender)+' · '+esc(p.m.at.replace('T',' '))+'</small><br>'+esc(p.m.text).replace(/\n/g,'<br>')+'<br><label><input type="checkbox" data-wa-fix="'+esc(k)+'"'+(fx[k]?' checked':'')+'> اتنفذ</label></div>';}).join('')+'</section>':'';
+ const conf=m.conflicts.length?'<section class="panel"><h2>الجروب بيقول غير المتسجل</h2><p class="muted">القيمة المتسجلة محمية ومش هتتغير لما تدوس «اعتمد». لو الجروب هو الصح، دوس «خد اللي في الجروب».</p>'+m.conflicts.map(({r,i,c})=>'<p class="wa-line">'+esc(m.byId.get(r.id)?.name??r.raw)+' · '+WA_DAY_NAMES[i]+' '+fmtDay(moveDay(waWeek,i))+' · متسجل <b>'+c.u+'</b> والجروب <b>'+c.group+'</b> '+button('خد اللي في الجروب','waTake',r.key+'|'+i+'|'+c.group)+'</p>').join('')+'</section>':'';
  const others=m.others.length?'<details class="panel"><summary>رسايل تانية في الجروب ('+m.others.length+')</summary>'+m.others.slice(-30).map(p=>'<p class="wa-msg"><small>'+esc(p.m.sender)+' · '+esc(p.m.at.replace('T',' '))+'</small><br>'+esc(p.m.text).replace(/\n/g,'<br>')+'</p>').join('')+'</details>':'';
  const block=m.needs?'فيه '+m.needs+' خانة صفرا محتاجة قرارك.':m.unmatched?'فيه '+m.unmatched+' اسم محتاج تختار هو مين.':'';
  $('app').innerHTML='<div class="intro"><small>جروب «تمام الناس» · المشرف: '+esc(waState.supervisors)+'</small><div class="bar"><h1>حضور واتساب</h1>'+button('رجوع لكشف الأسبوع','gridReturn')+'</div>'+
@@ -3649,7 +3655,7 @@ function waPage(){
   '<p class="wa-legend"><span class="wa-need">؟ قرارك</span> <span class="wa-auto">خميس تلقائي</span> <span class="wa-ot">سهر من رسالة</span> <span class="wa-saved">متسجل قبل كده</span> · الساعة الصغيرة هي ساعة الخروج. لحد 6:30 = 1.5 · من 7:30 = 2</p>'+
   (waCrewPending?'<p class="flag keep">فيه ملف صنايعية في فولدر واتساب فيه أسامي جديدة. '+primary('ضيفهم','waCrew')+'</p>':'')+'<p id="waMsg" role="status">'+esc(waMsg)+'</p><div class="wa-table">'+table+'</div>'+
   '<div class="group">'+button('PDF للمشرف','waPdf')+(closed?'':primary('اعتمد'+(()=>{const ds=m.rows.flatMap(r=>r.cells.map((c,i)=>c&&c.src!=='saved'&&c.u>0?i:-1)).filter(i=>i>=0);return ds.length?' (لحد '+WA_DAY_NAMES[Math.max(...ds)]+' '+fmtDay(moveDay(waWeek,Math.max(...ds)))+')':'';})(),'waApprove')+'<small class="muted"> بيعتمد الأيام اللي وصلت لحد دلوقتي بس، ودوس تاني بعدين عشان الأيام الجديدة.</small>')+'</div>'+(block?'<p class="flag keep">'+esc(block)+'</p>':'')+'</section>'+
-  checks+bons+exps+others+
+  fixes+conf+checks+bons+exps+others+
   '<details class="panel"><summary>الإعدادات</summary><label>اسم المشرف في واتساب (لو أكتر من واحد افصل بفاصلة)<input id="wa-sup" value="'+esc(waState.supervisors)+'"></label></details>'+
   '<input type="file" id="wa-file" accept=".json,.txt" multiple hidden>';
 }
@@ -3768,6 +3774,7 @@ $('app').addEventListener('click',e=>{
  else if(a==='waPick'){waDir=null;waDirLoaded=true;void waReadDir(true).then(n=>{waMsg=waDir?(n?'اتربط الفولدر «'+waDir.name+'» ووصل '+n+' رسالة جديدة.':'اتربط الفولدر «'+waDir.name+'».'):'';render();});}
  else if(a==='waFile')$('wa-file')?.click();
  else if(a==='waApprove')waApprove();
+ else if(a==='waTake'){const [k,i,g]=String(e.target.closest('[data-id]')?.dataset.id||'').split('|');if(k){(waState.edits[waWeek]??={})[k+'|'+i]=g;waSave();render();}}
  else if(a==='waCrew'){if(waCrewPending)waImportCrew(waCrewPending);waCrewPending=null;}
  else if(a==='waPdf')void waPdf();
 });
@@ -3779,6 +3786,7 @@ $('app').addEventListener('change',e=>{
  if(t.dataset.waMap!==undefined){if(t.value)waState.map[t.dataset.waMap]=t.value;else delete waState.map[t.dataset.waMap];waSave();render();return;}
  if(t.dataset.waExp){waExtra(waWeek).exp[t.dataset.waExp]=t.checked;waSave();return;}
  if(t.dataset.waDed){waExtra(waWeek).ded[t.dataset.waDed]=t.checked;waSave();return;}
+ if(t.dataset.waFix){(waExtra(waWeek).fix??={})[t.dataset.waFix]=t.checked;waSave();render();return;}
 });
 
 /* Today: unapproved attendance from the group */
