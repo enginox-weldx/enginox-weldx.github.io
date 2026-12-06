@@ -1326,7 +1326,7 @@ const COMPANY_PREF='enginox-work-active-company-v1';
 function readCompanyPref(){try{const c=localStorage.getItem(COMPANY_PREF);if(companies.includes(c))return c;}catch{}return 'ENGINOX';}
 function saveCompanyPref(c){try{localStorage.setItem(COMPANY_PREF,c);}catch{}}
 const valid=d=>d?.version===1&&validWeekly(d)&&validWorkforce(d)&&validLoans(d)&&validTaxMoves(d)&&validReports(d)&&validPartners(d)&&validAnnualPartnerLedgers(d)&&validSalesArchives(d)&&Array.isArray(d.jobs)&&new Set(d.jobs.map(j=>j?.id)).size===d.jobs.length&&d.jobs.every(j=>
- j&&[j.id,j.title,j.client,j.contact,j.po,j.done].every(str)&&j.title&&j.client&&stages.includes(j.stage)&&num(j.amount)&&validMeta(j)&&validUrgent(j)&&(j.quoteCreated===undefined||dayValid(j.quoteCreated))
+ j&&[j.id,j.title,j.client,j.contact,j.po,j.done].every(str)&&(j.site===undefined||str(j.site))&&(j.folderUrl===undefined||str(j.folderUrl))&&j.title&&j.client&&stages.includes(j.stage)&&num(j.amount)&&validMeta(j)&&validUrgent(j)&&(j.quoteCreated===undefined||dayValid(j.quoteCreated))
  &&['invoices','receipts','costs'].every(k=>Array.isArray(j[k])&&new Set(j[k].map(x=>x?.id)).size===j[k].length)
  &&j.invoices.every(i=>i&&[i.id,i.ref,i.date,i.due].every(str)&&i.ref&&num(i.net)&&num(i.tax)&&(i.partnerRate===undefined||num(i.partnerRate)&&i.partnerRate<=10000)&&typeof i.received==='boolean'&&(i.documentUrl===undefined||str(i.documentUrl)&&(i.documentUrl===''||!!safeUrl(i.documentUrl)))&&(i.vatMode===undefined||['percent','manual'].includes(i.vatMode))&&(i.vatPct===undefined||num(i.vatPct)&&i.vatPct<=10000))
  &&j.receipts.every(r=>r&&[r.id,r.invoice,r.date,r.ref].every(str)&&j.invoices.some(i=>i.id===r.invoice)&&num(r.amount)&&r.amount>0)
@@ -1374,7 +1374,7 @@ const dangerBtn=(label,action,id='')=>'<button class="danger" data-action="'+act
 const primary=(label,action,id)=>'<button class="primary" data-action="'+action+'"'+(id===undefined?'':' data-id="'+esc(id)+'"')+'>'+label+'</button>';
 const views=[['all','كل العروض'],['sent','بانتظار رد'],['verbal','قبول شفهي'],['formal','صدر PO'],['low','أولوية منخفضة'],['po','منفذ بدون PO'],['bill','جاهز للفوترة'],['late','تحصيل متأخر']];
 const matches=(j,m)=> (filter==='all'||({po:m.doneWithoutPO,bill:m.ready,late:m.overdue>0,low:lowPriorityQuote(j)})[filter]||qState(j)===filter)
- &&searchSales([j.title,j.client,j.po,j.contact,j.quoteRef,j.pr,...j.invoices.map(i=>i.ref)].join(' '),query);
+ &&searchSales([j.title,j.client,j.site||'',j.po,j.contact,j.quoteRef,j.pr,...j.invoices.map(i=>i.ref)].join(' '),query);
 const scoped=()=>db.jobs.filter(j=>co(j)===activeCompany).slice().sort((a,b)=>salesPriority(a)-salesPriority(b)).map(j=>({j,m:metrics(j)}));
 const mark=(label,tone='')=>'<span class="badge '+tone+'">'+esc(label)+'</span>';
 const link=(url,label)=>safeUrl(url)?'<a href="'+esc(safeUrl(url))+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':'';
@@ -1482,12 +1482,12 @@ function home(){
 function jobRows(entries){
  const states=entries.map(({j,m})=>workSignal(j,m));
  if(!entries.length)return empty(db.jobs.some(x=>co(x)===activeCompany)?'مفيش شغل مطابق للبحث الحالي.':'ابدأ بإضافة أول شغلانة.');
- return columns(['الشغلانة','العميل','رقم العرض','المرحلة الحالية','التنفيذ','أمر التوريد','المتبقي للتحصيل','إجمالي العرض'],entries.map(({j,m},i)=>[button(esc(j.title),'open',j.id),esc(j.client),esc(j.quoteRef||'—'),salesPill(states[i])+alertBadgeForJob(j),esc(j.stage),esc(j.po||'—'),m.inv.length?fmt(m.balance):'—',grossQuote(j)]),states.map(x=>'flow-row flow-'+salesStatus[x][1]));
+ return columns(['الشغلانة','العميل','رقم العرض','المرحلة الحالية','التنفيذ','أمر التوريد','المتبقي للتحصيل','إجمالي العرض'],entries.map(({j,m},i)=>[button(esc(j.title),'open',j.id),esc(j.client)+(j.site?'<br><small class="muted">'+esc(j.site)+'</small>':''),esc(j.quoteRef||'—'),salesPill(states[i])+alertBadgeForJob(j),esc(j.stage),esc(j.po||'—'),m.inv.length?fmt(m.balance):'—',grossQuote(j)]),states.map(x=>'flow-row flow-'+salesStatus[x][1]));
 }
 function detail(j){
  const m=metrics(j), linked=j.po?db.jobs.filter(x=>co(x)===co(j)&&x.client.trim().toLowerCase()===j.client.trim().toLowerCase()&&x.po===j.po):[];
  const q=hasQuoteMeta(j)?sale(j.offerBase,j.discountKind,j.discountValue,j.vatRate):null;
- $('app').innerHTML='<div id="detail"><div class="bar">'+button('كل الشغل','home')+button('تعديل بيانات الشغل','edit')+(!j.invoices.length&&!j.receipts.length?dangerBtn('حذف الشغلانة','delJob',j.id):'')+(!j.urgent&&!lowPriorityQuote(j)?button('تعليم كعاجل','markUrgent',j.id):'')+'</div><h1>'+esc(j.title)+'</h1><p class="muted">'+[j.client,j.contact,j.stage,j.done?fmtDay(j.done):'',j.po?'PO '+j.po:''].filter(Boolean).map(esc).join(' · ')+'</p>'+urgentPanels(j)+
+ $('app').innerHTML='<div id="detail"><div class="bar">'+button('كل الشغل','home')+button('تعديل بيانات الشغل','edit')+(!j.invoices.length&&!j.receipts.length?dangerBtn('حذف الشغلانة','delJob',j.id):'')+(j.folderUrl?link(j.folderUrl,'فولدر الشغلانة'):'')+(!j.urgent&&!lowPriorityQuote(j)?button('تعليم كعاجل','markUrgent',j.id):'')+'</div><h1>'+esc(j.title)+'</h1><p class="muted">'+[j.client+(j.site?' – '+j.site:''),j.contact,j.stage,j.done?fmtDay(j.done):'',j.po?'PO '+j.po:''].filter(Boolean).map(esc).join(' · ')+'</p>'+urgentPanels(j)+
  '<section class="panel" data-sec="quote"><div class="bar"><strong>سجل عرض السعر</strong>'+salesPill(workSignal(j,m))+mark(qLabel(j),qState(j)==='verbal'?'warn':'')+'</div>'+
  '<p>'+[j.quoteRef?'عرض '+j.quoteRef:'',j.sentDate?'أُرسل '+fmtDay(j.sentDate):'',j.pr?'PR '+j.pr:'',j.poDate?'تاريخ PO '+fmtDay(j.poDate):''].filter(Boolean).map(esc).join(' | ')+'</p>'+
  (q?'<p>القيمة قبل الخصم: '+fmt(j.offerBase)+' | الخصم: '+fmt(q.discount)+' | الضريبة: '+fmt(q.vat)+' | الإجمالي: <b>'+fmt(q.gross)+'</b></p>':'')+
@@ -1571,7 +1571,8 @@ function saveJob(j,row,completingQuote=false){
  if(['sent','verbal','formal','rejected','parked'].includes(row.quoteState)&&!(isUrgent&&row.quoteState==='formal')&&(!row.quoteRef||!row.sentDate)){alert('سجّل رقم العرض وتاريخ إرساله.');return false;}
  if(['rejected','parked'].includes(row.quoteState)&&(row.stage!=='عرض سعر'||row.done||j?.invoices.length)){alert('لا يمكن إغلاق شغل بدأ أو اتفوتر كعرض مرفوض.');return false;}
  if(!row.po&&(row.stage!=='عرض سعر'||row.done)&&!(isUrgent&&['draft','sent'].includes(row.quoteState))&&!['verbal','legacy'].includes(row.quoteState)){alert('سجّل قبولًا شفهيًا قبل بدء التنفيذ من غير أمر توريد.');return false;}
- if([row.quoteUrl,row.poUrl].some(x=>x&&!safeUrl(x))){alert('استخدم رابط HTTPS للملف.');return false;}
+ row.site=String(row.site??'').trim();if(!row.site)delete row.site;row.folderUrl=String(row.folderUrl??'').trim();if(!row.folderUrl)delete row.folderUrl;
+ if([row.quoteUrl,row.poUrl,row.folderUrl].some(x=>x&&!safeUrl(x))){alert('استخدم رابط HTTPS للملف.');return false;}
  if(!validateChangedDocument(row.quoteUrl,j?.quoteUrl,company)||!validateChangedDocument(row.poUrl,j?.poUrl,company))return false;
  if(row.quoteRef&&db.jobs.some(x=>co(x)===company&&x.id!==j?.id&&x.quoteRef?.toLowerCase()===row.quoteRef.toLowerCase())){alert('رقم العرض موجود لنفس الشركة.');return false;}
  const next=structuredClone(db), updated={...row,amount:v.net,company,...(startsQuote?{quoteCreated:today()}:{})};
@@ -1592,12 +1593,12 @@ function jobForm(j,linking=false,completingQuote=false){
  if(completingQuote){seed.quoteState=j?.po?'formal':'sent';seed.sentDate=dayValid(j?.sentDate)?j.sentDate:today();}
  const states=Object.entries(qStates).filter(([k])=>k!=='legacy'||j&&qState(j)==='legacy');
  form(j?(completingQuote?'تسجيل عرض السعر المرسل':linking?'ربط أمر توريد':'تعديل العرض والشغلانة'):'إضافة عرض سعر',
- [F('title','اسم الشغلانة','text',true),clientField(),F('contact','مهندس العميل'),
+ [F('title','اسم الشغلانة','text',true),clientField(),{...F('site','المصنع / الفرع (اختياري)'),list:[...new Set(db.jobs.filter(x=>co(x)===activeCompany&&x.site).map(x=>x.site.trim()))].sort((a,b)=>a.localeCompare(b,'ar'))},F('contact','مهندس العميل'),
  F('quoteRef','رقم عرض السعر'),F('sentDate','تاريخ إرسال العرض','date'),pick('quoteState','موقف عرض السعر',states),
  money('offerBase','قيمة العرض قبل الخصم والضريبة',true),pick('discountKind','نوع الخصم',[['none','بدون خصم'],['amount','مبلغ بالجنيه'],['percent','نسبة %']]),
  money('discountValue','قيمة الخصم حسب النوع'),money('vatRate','نسبة الضريبة %'),
  F('quoteUrl','رابط ملف العرض (اختياري)','url'), F('pr','رقم طلب الشراء PR'),
- F('po','رقم أمر التوريد PO'),F('poDate','تاريخ أمر التوريد','date'),F('poUrl','رابط ملف أمر التوريد (اختياري)','url'),
+ F('po','رقم أمر التوريد PO'),F('poDate','تاريخ أمر التوريد','date'),F('poUrl','رابط ملف أمر التوريد (اختياري)','url'),F('folderUrl','رابط فولدر الشغلانة على OneDrive (اختياري)','url'),
  pick('stage','وضع التنفيذ',stages),F('done','تاريخ التنفيذ أو الاستلام','date')],seed,row=>saveJob(j,row,completingQuote));
 }
 const cfg={
