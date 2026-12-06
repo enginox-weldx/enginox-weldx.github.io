@@ -3506,6 +3506,8 @@ function waNameLine(l){
  let time=null,units=null;
  const uw=/\s*[-–—:|(]\s*((?:ب)?(?:يومين ونصف?|يومين|يوم ونصف?|(?:تلات|ثلاث|3)\s*(?:ايام|أيام|يوم)))\s*\)?\s*$/.exec(waLat(s));
  if(uw){units=waUnitWords(uw[1]);s=s.slice(0,uw.index);}
+ let ot=0;const hm=!uw&&/\s*[-–—|(]?\s*(?:سهر\s*)?(?:نصف|نص)\s*يوم\s*\)?\s*$/.exec(waLat(s));
+ if(hm){ot=0.5;s=s.slice(0,hm.index);}
  const un=!uw&&/\s*[-–—|(]\s*(1\.5|2\.5|[123])\s*\)?\s*$/.exec(waLat(s));
  if(un){units=Number(un[1]);s=s.slice(0,un.index);}
  const tm=/\s*[-–—:|]\s*(\d{1,2}(?:\s*[:.]\s*\d{1,2})?\s*(?:م|مساء|مساءا|pm|ص)?)\s*$/i.exec(s)||/\s+(\d{1,2}\s*[:.]\s*\d{1,2}\s*(?:م|مساء|pm)?)\s*$/i.exec(s)||/\s+((?:[4-9]|1[0-2])\s*(?:م|مساء|pm)?)\s*$/i.exec(waLat(s));
@@ -3513,7 +3515,7 @@ function waNameLine(l){
  s=s.replace(/[.،,:]+$/,'').trim();
  if(!s||/\d/.test(s)||s.split(' ').length>5||s.length<3)return null;
  if(/^(?:عن|يوم|في|يتم|تم|برجاء|الحضور|حضور|سهر|مصروف|مواصلات|اسماء|الاسماء)(?:\s|$)/.test(waNorm(s)))return null;
- return {name:s,time,hasTime:!!tm,units};
+ return {name:s,time,hasTime:!!tm,units,ot};
 }
 function waAmount(t){const m=/(\d[\d,]*(?:\.\d+)?)/.exec(waLat(t).replace(/(\d),(\d{3})/g,'$1$2'));return m?cents(m[1]):0;}
 function waClassify(m){
@@ -3521,6 +3523,10 @@ function waClassify(m){
  const base=m.at.slice(0,10),head=lines[0],all=waNorm(lines.join(' '));
  const bon=lines.map(l=>/(?:اضافه|زياده|يضاف)\s*(\d[\d,]*)\s*(?:جنيه|جنيها|ج)?\s*(?:ل|لـ)\s*(.+?)\s+(?:عجز|مكاف|فرق)/.exec(waNorm(l))).filter(Boolean).map(x=>({amount:cents(x[1].replace(/,/g,'')),name:x[2].trim(),kind:/مكاف/.test(x[0])?'bonus':'shortfall'}));
  if(bon.length)return {type:'bonus',m,date:base,items:bon};
+ {const tl=lines.slice(1).map(l=>/^(.+?)\s+(\d[\d,]*)\s*(?:ج|جنيه)?\s*(?:مواصلات|انتقالات|انتقال)\s*$/.exec(waLat(l).trim())).filter(Boolean);
+  if(/^(?:مصروف|مصاريف|مصروفات|مواصلات)/.test(waNorm(head))&&tl.length&&tl.length===lines.slice(1).filter(l=>!/^\s*[\d٠-٩]{1,2}\s*\/\s*[\d٠-٩]{1,2}\s*$/.test(l)).length){
+   const per=tl.map(x=>({name:waNameLine(x[1])?.name??x[1].trim(),amount:cents(x[2].replace(/,/g,''))})).filter(x=>x.name&&x.amount>0);
+   if(per.length)return {type:'transportEach',m,date:waDateIn(lines.join(' '),base),items:per};}}
  const expLines=lines.filter(l=>/^مصروف/.test(waNorm(l)));
  if(expLines.length||/^(?:مصاريف|مصروفات)/.test(waNorm(head))){
   let items=expLines.length?expLines:lines.slice(1);
@@ -3567,6 +3573,7 @@ function waModel(start){
   if(p.type==='list'){if(p.date>=moveDay(start,-1)&&p.date<=end)lists.set(p.date+'|'+waSenderKey(p.m.sender),p);}
   else if(p.type==='ot'){if(p.date>=start&&p.date<=end)ots.push(p);else if(p.date===moveDay(start,-1)&&p.extra)carries.push(p);}
   else if(p.type==='transport'){if(md>=start&&md<=end)trans.push(p);}
+  else if(p.type==='transportEach'){if(md>=start&&md<=end)for(const it of p.items)trans.push({m:p.m,amount:it.amount,names:[{name:it.name}]});}
   else if(p.type==='bonus'){if(md>=start&&md<=end)p.items.forEach((it,k)=>{const r=waMatch(it.name,people);bons.push({...it,m:p.m,k,id:r.id&&r.id!=='skip'?r.id:'',key:'bon-'+p.m.at.replace(/\D/g,'')+'-'+k});});}
   else if(p.type==='expense'){if(md>=start&&md<=end)p.items.forEach((it,k)=>exps.push({...it,m:p.m,date:p.date,k}));}
   else if(md>=start&&md<=end&&p.m.text.trim())others.push(p);
@@ -3578,6 +3585,7 @@ function waModel(start){
  for(let i=0;i<7;i++)for(const p of listsOn(moveDay(start,i))){
   for(const n of p.names){const row=rowFor(n.name);let u,needs=false;
    if(n.units!=null)u=n.units;
+   else if(n.ot)u=(i===0?1.5:1)+n.ot;
    else if(i===0){u=n.hasTime&&n.time>17*60?null:1.5;needs=u===null;}
    else{u=n.hasTime?waSuggest(n.time):1;needs=u===null;}
    row.cells[i]={u,src:'list',needs,time:n.time};}}
