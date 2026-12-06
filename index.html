@@ -698,10 +698,19 @@ const earned=(kind,r)=>{
  return payrollTotal(r);
 };
 const rowPaid=r=>sum(r.payments,p=>p.amount)+(r.loanRepay??0);
+/* job costing: weekly rows tagged with a job feed that job's actual cost */
+const jobLabel=j=>[j.quoteRef,j.client+(j.site?' – '+j.site:''),j.title].filter(Boolean).join(' · ');
+const jobOptions=company=>[['','— مصروف عام (مش على شغلانة) —'],...(db.jobs??[]).filter(j=>co(j)===company&&qState(j)!=='parked').map(j=>[j.id,jobLabel(j)])];
+function weeklyJobCost(j,d=db){
+ const out={payroll:0,materials:0,general:0,total:0,rows:[]};
+ for(const w of companyWeeks(d,co(j)))for(const k of Object.keys(weekCats))for(const r of w.docs[k].rows)if(r.job===j.id){const v=earned(k,r);out[k]+=v;out.total+=v;out.rows.push({week:w.start,kind:k,label:r.label,date:r.date,ref:r.ref,amount:v});}
+ return out;
+}
 const companyWeeks=(d,company)=>(d.weeks??[]).filter(w=>w.company===company);
 const validPayment=p=>p&&str(p.id)&&p.id&&dayValid(p.date)&&num(p.amount)&&p.amount>0&&['direct','petty'].includes(p.account)&&str(p.ref)&&['advance','payment'].includes(p.kind);
 const validWeeklyRow=(kind,r)=>{
  if(!r||!str(r.id)||!r.id||!str(r.label)||!r.label.trim()||!str(r.note)||!str(r.ref)||!dayValid(r.date)||!Array.isArray(r.payments))return false;
+ if(r.job!==undefined&&!str(r.job))return false;
  if(kind==='payroll'){
   if(!['rate','dailyAllowance','extraHours','extraRate','bonus','deduction',...workdays.map((_,i)=>'d'+i)].every(k=>num(r[k])))return false;
   if(!attendanceRowValid(r)||r.extraHours>0&&!r.extraRate)return false;
@@ -1359,9 +1368,10 @@ function metrics(j,on=today()){
  const net=sum(inv,i=>i.net), billed=sum(inv,i=>i.gross);
  const paid=sum(inv,i=>i.paid), balance=billed-paid;
  const overdue=sum(inv.filter(i=>i.due&&i.due<on),i=>i.balance);
- const cost=sum(j.costs,c=>c.actual), open=sum(j.costs,c=>Math.max(0,c.order-c.actual));
+ const weekly=weeklyJobCost(j);
+ const cost=sum(j.costs,c=>c.actual)+weekly.total, open=sum(j.costs,c=>Math.max(0,c.order-c.actual));
  const complete=!!j.done||['تم التنفيذ','تم الاستلام'].includes(j.stage);
- return {inv,net,billed,paid,balance,overdue,cost,open,
+ return {inv,net,billed,paid,balance,overdue,cost,open,weekly,
   toBill:j.po?Math.max(0,j.amount-net):0,
   doneWithoutPO:complete&&!j.po,
   ready:complete&&!!j.po&&j.amount>net,
@@ -1502,7 +1512,8 @@ function detail(j){
  '<section class="panel" data-sec="bill"><div class="bar"><h2>دفعات العميل</h2>'+primary('تسجيل دفعة','receipt')+'</div>'+
  (j.receipts.length?columns(['التاريخ','الفاتورة','مرجع الدفعة','المبلغ',''],j.receipts.map(r=>[esc(fmtDay(r.date)),esc(j.invoices.find(i=>i.id===r.invoice)?.ref),esc(r.ref||'—'),fmt(r.amount),button('تعديل','editReceipt',r.id)+dangerBtn('حذف','delReceipt',r.id)])):empty('لسه مفيش دفعات مسجلة.'))+'</section>'+
  '<section class="panel" data-sec="cost"><div class="bar"><h2>تكاليف الشغل التقديرية</h2>'+primary('تسجيل تكلفة أو أمر شراء','cost')+'</div>'+
- (j.costs.length?columns(['البند أو أمر المورد','الفئة','التاريخ','قيمة الأمر','تكلفة فعلية',''],j.costs.map(c=>[esc(c.ref),esc(c.category),esc(fmtDay(c.date)),fmt(c.order),fmt(c.actual),button('تعديل','editCost',c.id)+dangerBtn('حذف','delCost',c.id)])):empty('لسه مفيش تكاليف مسجلة.'))+'</section></div>';
+ (j.costs.length?columns(['البند أو أمر المورد','الفئة','التاريخ','قيمة الأمر','تكلفة فعلية',''],j.costs.map(c=>[esc(c.ref),esc(c.category),esc(fmtDay(c.date)),fmt(c.order),fmt(c.actual),button('تعديل','editCost',c.id)+dangerBtn('حذف','delCost',c.id)])):empty('لسه مفيش تكاليف مسجلة.'))+
+ '<h3>من الكشوف الأسبوعية</h3>'+(m.weekly.rows.length?cards([['عمالة',fmt(m.weekly.payroll)],['خامات',fmt(m.weekly.materials)],['مصاريف',fmt(m.weekly.general)],['الإجمالي',fmt(m.weekly.total)]])+columns(['الأسبوع','النوع','البند','المرجع','المبلغ'],m.weekly.rows.map(r=>[esc(fmtDay(r.week)),esc(weekCats[r.kind]),esc(r.label),esc(r.ref||'—'),fmt(r.amount)])):empty('مفيش بنود في الكشوف الأسبوعية متربطة بالشغلانة دي. من الكشف: تعديل البند ← اختار الشغلانة.'))+'</section></div>';
 }
 const F=(name,label,type='text',required=false)=>({name,label,type,required});
 const pick=(name,label,options)=>({name,label,options,required:true});
@@ -1514,7 +1525,7 @@ function form(title,fields,record,save,help=''){
  $('form').innerHTML=fields.map(f=>{
   const value=record[f.name]??'';
   return '<label>'+esc(f.label)+(f.options?
-   '<select name="'+f.name+'" required>'+f.options.map(entry=>{const [key,label]=Array.isArray(entry)?entry:[entry,entry];return '<option value="'+esc(key)+'" '+(String(key)===String(value)?'selected':'')+'>'+esc(label)+'</option>';}).join('')+'</select>':
+   '<select name="'+f.name+'"'+(f.required===false?'':' required')+'>'+f.options.map(entry=>{const [key,label]=Array.isArray(entry)?entry:[entry,entry];return '<option value="'+esc(key)+'" '+(String(key)===String(value)?'selected':'')+'>'+esc(label)+'</option>';}).join('')+'</select>':
    '<input name="'+f.name+'" type="'+f.type+'" '+(f.list?'list="list-'+f.name+'" autocomplete="off" ':'')+(f.required?'required ':'')+(f.type==='number'?(f.allowNegative?'':'min="0" ')+'step="0.01" ':'')+'value="'+esc(f.type==='number'&&value!==''?value/100:value)+'">')+'</label>'+(f.list?'<datalist id="list-'+f.name+'">'+f.list.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>':'');
  }).join('')+'<div class="group"><button class="primary" type="submit">حفظ</button><button type="button" id="cancel">إلغاء</button></div>'+help;
  $('cancel').onclick=()=>$('dialog').close();
@@ -1748,7 +1759,8 @@ function docPage(w){
  const rows=doc.rows.map(r=>{
   const due=earned(k,r),paid=rowPaid(r);
   const descriptor=k==='payroll'?(sum(workdays.map((_,i)=>r['d'+i]),x=>x)/100)+' يومية · '+(r.dailyInputs?'أسعار الحضور محفوظة':fmt(r.rate)):esc(fmtDay(r.date))+(r.ref?' · '+esc(r.ref):'');
-  return [esc(r.label)+(r.note?'<br><small class="muted">'+esc(r.note)+'</small>':''),descriptor,fmt(due),fmt(paid),fmt(due-paid),
+  const jb=r.job&&db.jobs.find(x=>x.id===r.job);
+  return [esc(r.label)+(r.note?'<br><small class="muted">'+esc(r.note)+'</small>':'')+(jb?'<br><small class="muted">🔗 '+esc(jb.quoteRef||jb.title)+(jb.site?' – '+esc(jb.site):'')+'</small>':''),descriptor,fmt(due),fmt(paid),fmt(due-paid),
    (!doc.closed?weekBtn('تعديل البند','weekEdit',r.id)+(r.payments.length?'':dangerBtn('حذف','weekDel',r.id)):'')+(due>paid?weekBtn('تسجيل دفعة','weekPay',r.id):'')+(r.payments.length?weekBtn('الدفعات','weekPayments',r.id):'')];
  });
  $('app').innerHTML='<div class="bar">'+weekBtn('الأرشيف والمراجعة','gridArchive')+'<span class="muted">'+companyText()+'</span></div><div class="intro"><small>كشف أسبوعي</small><h1>'+esc(weekLabel(w.start))+'</h1><div class="group">'+cats+'</div></div>'+weekBar(w)+
@@ -1782,11 +1794,12 @@ function editWeekRow(old){
  if(!w||w.docs[k].closed)return;
  const names=k==='payroll'?[F('label','اسم الصنايعي','text',true),F('ref','كود أو مهنة (اختياري)'),F('note','ملاحظات أو المواقع'),
   money('rate','اليومية الأساسية بالجنيه',true),
-  money('dailyAllowance','بدل لكل يوم حضور'),money('extraHours','عدد ساعات الإضافي'),money('extraRate','أجر ساعة الإضافي'),money('bonus','مكافأة'),money('deduction','خصم غير السلفة')]:
-  [F('label',k==='materials'?'اسم المورد':'نوع المصروف','text',true),F('date','تاريخ الفاتورة أو المصروف','date',true),F('ref','رقم الفاتورة أو المرجع'),F('note','البيان'),money('amount','إجمالي المستحق بالجنيه',true)];
+  money('dailyAllowance','بدل لكل يوم حضور'),money('extraHours','عدد ساعات الإضافي'),money('extraRate','أجر ساعة الإضافي'),money('bonus','مكافأة'),money('deduction','خصم غير السلفة'),{name:'job',label:'الشغلانة (لحساب ربحيتها)',options:jobOptions(activeCompany),required:false}]:
+  [F('label',k==='materials'?'اسم المورد':'نوع المصروف','text',true),F('date','تاريخ الفاتورة أو المصروف','date',true),F('ref','رقم الفاتورة أو المرجع'),F('note','البيان'),money('amount','إجمالي المستحق بالجنيه',true),{name:'job',label:'الشغلانة (لحساب ربحيتها)',options:jobOptions(activeCompany),required:false}];
  const firstDate=today()<=moveDay(w.start,6)?today():moveDay(w.start,6);
  form(old?'تعديل بند · '+weekCats[k]:'إضافة بند · '+weekCats[k],names,old??{date:firstDate},row=>{
   const entry={...(k==='payroll'?Object.fromEntries(workdays.map((_,i)=>['d'+i,old?.['d'+i]??0])):{}),...(old??{}),...row,id:old?.id??uid(),date:k==='payroll'?(old?.date??w.start):row.date,payments:old?.payments??[]};
+  if(!entry.job)delete entry.job;
   if(entry.date<w.start||entry.date>moveDay(w.start,6)){alert('تاريخ البند لازم يكون جوّه نفس الأسبوع.');return false;}
   if(!validWeeklyRow(k,entry)){alert('راجع القيم أو الدفعات: أجر الإضافي مطلوب لو فيه ساعات، والمستحق لا يقل عن المدفوع.');return false;}
   return updateDoc((doc,_,next)=>{
