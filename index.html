@@ -4005,4 +4005,5 @@ document.addEventListener('click',e=>{
  if(t.dataset.action==='deskFull'){const j=db.jobs.find(x=>x.id===t.dataset.id);if(!j)return;salesCompany=co(j);saveCompanyPref(salesCompany);topTab='sales';current=j.id;render();window.scrollTo(0,0);}
 },true);
 document.addEventListener('submit',e=>{if(e.target.id!=='desk-quick-form')return;e.preventDefault();deskQuickSave(e.target);},true);
+try{if(topTab==='today')render();}catch(e){console.error(e);}
 </script><p class="muted" style="text-align:center;font-size:12px;margin:24px 0 12px">تعليمات تشغيل النظام (لأي حد أو أي AI قبل ما يشتغل): <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/00%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85.md" target="_blank" rel="noopener noreferrer">دليل النظام</a> · <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/System" target="_blank" rel="noopener noreferrer">فولدر System</a></p></html>
