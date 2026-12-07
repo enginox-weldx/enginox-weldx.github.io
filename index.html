@@ -713,12 +713,15 @@ const earned=(kind,r)=>{
 const rowPaid=r=>sum(r.payments,p=>p.amount)+(r.loanRepay??0);
 /* client receipt: cash + the part the client withheld at source and paid to the tax authority (form 41) */
 const settled=r=>r.amount+(r.withheld??0);
+/* weekly row cost for profit: input VAT on supplier tax invoices is reclaimable, so it is not a cost */
+const inputVat=(k,r)=>k==='payroll'?0:(r.vat??0);
+const costOf=(k,r)=>earned(k,r)-inputVat(k,r);
 /* job costing: weekly rows tagged with a job feed that job's actual cost */
 const jobLabel=j=>[j.quoteRef,j.client+(j.site?' – '+j.site:''),j.title].filter(Boolean).join(' · ');
 const jobOptions=()=>[['','— مصروف عام (مش على شغلانة) —'],...(db.jobs??[]).filter(j=>qState(j)!=='parked').map(j=>[j.id,(co(j)==='WELDX'?'ويلدكس':'إنجينوكس')+' · '+jobLabel(j)])];
 function weeklyJobCost(j,d=db){
  const out={payroll:0,materials:0,general:0,total:0,rows:[]};
- for(const w of companyWeeks(d,'ENGINOX'))for(const k of Object.keys(weekCats))for(const r of w.docs[k].rows)if(r.job===j.id){const v=earned(k,r);out[k]+=v;out.total+=v;out.rows.push({week:w.start,kind:k,label:r.label,date:r.date,ref:r.ref,amount:v});}
+ for(const w of companyWeeks(d,'ENGINOX'))for(const k of Object.keys(weekCats))for(const r of w.docs[k].rows)if(r.job===j.id){const v=costOf(k,r);out[k]+=v;out.total+=v;out.rows.push({week:w.start,kind:k,label:r.label,date:r.date,ref:r.ref,amount:v});}
  return out;
 }
 const companyWeeks=(d,company)=>(d.weeks??[]).filter(w=>w.company===company);
@@ -730,7 +733,7 @@ const validWeeklyRow=(kind,r)=>{
   if(!['rate','dailyAllowance','extraHours','extraRate','bonus','deduction',...workdays.map((_,i)=>'d'+i)].every(k=>num(r[k])))return false;
   if(!attendanceRowValid(r)||r.extraHours>0&&!r.extraRate)return false;
   if(r.shortfall!==undefined&&!num(r.shortfall)||r.carry!==undefined&&!num(r.carry)||r.transport!==undefined&&!num(r.transport)||r.waDed!==undefined&&!num(r.waDed))return false;
- }else if(!num(r.amount))return false;
+ }else if(!num(r.amount)||r.vat!==undefined&&(!num(r.vat)||r.vat>r.amount))return false;
  const due=earned(kind,r);return num(due)&&(due>0||kind==='payroll'&&(!!r.dailyInputs||Array.isArray(r.gridZeros)))&&r.payments.every(validPayment)&&new Set(r.payments.map(p=>p.id)).size===r.payments.length&&rowPaid(r)<=due;
 };
 const validWeekly=d=>{
@@ -821,9 +824,10 @@ function partnerFigures(d,c,end=today()){
    vatEstimate+=partition.vat;internalPlanned+=partition.planned;internalHeld+=partition.held;heldCash+=Math.max(0,partition.held-(whByInvoice.get(i.id)??0));
   }
  }
- const totalCosts=sum(companyWeeks(d,c).flatMap(w=>Object.keys(weekCats).flatMap(k=>w.docs[k].rows.filter(r=>r.date<=end).map(r=>earned(k,r)))),x=>x);
+ const costRows=companyWeeks(d,c).flatMap(w=>Object.keys(weekCats).flatMap(k=>w.docs[k].rows.filter(r=>r.date<=end).map(r=>[k,r])));
+ const totalCosts=sum(costRows,([k,r])=>costOf(k,r)),inputVatPaid=sum(costRows,([k,r])=>inputVat(k,r));
  const netCollected=f.collected+f.withheld-vatEstimate,profit=billedNet-totalCosts,partnerProfit=profit-internalPlanned,collectedProfit=netCollected-totalCosts-internalHeld;
- const capital=s?.capital??0,extras=s?.reserve??0,vatHold=s?.vatMode==='manual'?s.vatReserve:vatEstimate,openCosts=Math.max(0,f.payables);
+ const capital=s?.capital??0,extras=s?.reserve??0,vatHold=s?.vatMode==='manual'?s.vatReserve:Math.max(0,vatEstimate-inputVatPaid),openCosts=Math.max(0,f.payables);
  const taxTaken=sum(taxMovesFor(d,c,end),x=>x.amount),taxDue=vatHold+heldCash,taxHeldNow=Math.max(0,taxDue-taxTaken),taxOver=Math.max(0,taxTaken-taxDue);
  const totalDraws=sum(moves,partnerSigned),cash=f.balance-totalDraws;
  const originalCashRoom=f.balance-capital-openCosts-taxHeldNow-extras;
@@ -833,7 +837,7 @@ function partnerFigures(d,c,end=today()){
   const lines=moves.filter(x=>x.partner===id),drawn=sum(lines,partnerSigned),claimed=each-drawn;
   return [id,{id,name:names[id],capital:capital/2,profitPart:Math.sign(partnerProfit)*Math.floor(Math.abs(partnerProfit)/2),each,drawn,available:Math.max(0,Math.min(claimed,room)),over:Math.max(0,-claimed),lines}];
  }));
- return {f,s,names,billedNet,netCollected,totalCosts,profit,partnerProfit,collectedProfit,internalPlanned,internalHeld,capital,extras,vatEstimate,vatHold,taxTaken,taxHeldNow,taxOver,openCosts,pool,each,room,cash,totalDraws,partners,available:sum(Object.values(partners),p=>p.available)};
+ return {f,s,names,billedNet,netCollected,totalCosts,inputVatPaid,profit,partnerProfit,collectedProfit,internalPlanned,internalHeld,capital,extras,vatEstimate,vatHold,taxTaken,taxHeldNow,taxOver,openCosts,pool,each,room,cash,totalDraws,partners,available:sum(Object.values(partners),p=>p.available)};
 }
 const ledgerCurrentYear=()=>today().slice(0,4);
 const ledgerYearValid=y=>typeof y==='string'&&/^\d{4}$/.test(y)&&y>='1900'&&y<=ledgerCurrentYear();
@@ -1385,7 +1389,8 @@ function metrics(j,on=today()){
  const paid=sum(inv,i=>i.paid), balance=billed-paid;
  const overdue=sum(inv.filter(i=>i.due&&i.due<on),i=>i.balance);
  const weekly=weeklyJobCost(j);
- const cost=sum(j.costs,c=>c.actual)+weekly.total, open=sum(j.costs,c=>Math.max(0,c.order-c.actual));
+ /* actual cost = what is recorded in the weekly sheets (net of input VAT); job-page costs are expected commitments not yet in the sheets */
+ const cost=weekly.total, open=sum(j.costs,c=>Math.max(c.order,c.actual));
  const complete=!!j.done||['تم التنفيذ','تم الاستلام'].includes(j.stage);
  return {inv,net,billed,paid,balance,overdue,cost,open,weekly,
   toBill:j.po?Math.max(0,j.amount-net):0,
@@ -1522,14 +1527,14 @@ function detail(j){
  '</section>'+poSummary(j)+
  (m.doneWithoutPO?'<p class="flag">الشغل اتنفذ ولسه مستني أمر العميل.</p>':'')+
  (m.net>j.amount&&j.po&&(!j.urgent||j.amount||issuedWorkQuote(j))?'<p class="flag">صافي الفواتير أعلى من قيمة الاتفاق المسجلة.</p>':'')+
- cards([[j.po?'قيمة الاتفاق قبل الضريبة':'قيمة عرض السعر قبل الضريبة',j.urgent&&!j.amount&&!issuedWorkQuote(j)?'لم تُحدد':fmt(j.amount)],['باقي الاتفاق للفوترة',j.po?fmt(m.toBill):'—'],['رصيد الفواتير',fmt(m.balance)],['تكلفة فعلية',fmt(m.cost)],['شراء ملتزم به ولسه مفتوح',fmt(m.open)],['هامش مباشر بعد الالتزامات',j.po&&(!j.urgent||j.amount||issuedWorkQuote(j))?fmt(m.margin):'—']])+
+ cards([[j.po?'قيمة الاتفاق قبل الضريبة':'قيمة عرض السعر قبل الضريبة',j.urgent&&!j.amount&&!issuedWorkQuote(j)?'لم تُحدد':fmt(j.amount)],['باقي الاتفاق للفوترة',j.po?fmt(m.toBill):'—'],['رصيد الفواتير',fmt(m.balance)],['تكلفة فعلية (من الكشوف)',fmt(m.cost)],['التزامات متوقعة لسه ما اتسجلتش',fmt(m.open)],['هامش مباشر بعد الالتزامات',j.po&&(!j.urgent||j.amount||issuedWorkQuote(j))?fmt(m.margin):'—']])+
  '<section class="panel" data-sec="bill"><div class="bar"><h2>فواتير العميل وتسوية الشراكة</h2>'+(j.po?primary('إضافة فاتورة','invoice'):'<small class="muted">ربط PO مطلوب لإضافة فاتورة جديدة</small>')+'</div>'+
  (m.inv.length?columns(['رقم الفاتورة / الملف','الإجمالي للعميل','الضريبة العامة','الاستحقاق','تسجيل العميل','التحصيل','المتبقي','إجراء'],m.inv.map(i=>[esc(i.ref)+sharedNote(j,i)+'<br>'+sharePointRecordControl(j,'invoice',i),fmt(i.gross)+'<br><small class="muted">أصل '+fmt(i.net)+' · VAT '+fmt(i.tax)+'</small>',i.internal.rate?('<b>'+payStr(i.internal.rate)+'٪</b><br><small class="muted">'+fmt(i.internal.planned)+'</small>'):'—',esc(fmtDay(i.due)),i.received?'تم التسجيل':'في الانتظار',salesPill(i.balance===0?'paid':i.paid?'partpay':'due'),fmt(i.balance),(salesClosed(db,activeCompany,i.date)?'<span class="muted">مقفولة</span>':button('تعديل','editInvoice',i.id)+(i.paid===0&&!j.receipts.some(r=>r.invoice===i.id)?dangerBtn('حذف','delInvoice',i.id):''))+(i.balance>0?button('دفعة','collect',i.id)+button('سداد كامل','collectFull',i.id):'')])):empty('لسه مفيش فواتير مسجلة.'))+'</section>'+
  '<section class="panel" data-sec="bill"><div class="bar"><h2>دفعات العميل</h2>'+primary('تسجيل دفعة','receipt')+'</div>'+
  (j.receipts.length?columns(['التاريخ','الفاتورة','مرجع الدفعة','المبلغ اللي وصل','خصم من المنبع',''],j.receipts.map(r=>[esc(fmtDay(r.date)),esc(j.invoices.find(i=>i.id===r.invoice)?.ref),esc(r.ref||'—'),fmt(r.amount),r.withheld?fmt(r.withheld)+(r.form41?'<br><small class="muted">نموذج 41: '+esc(r.form41)+'</small>':''):'—',button('تعديل','editReceipt',r.id)+dangerBtn('حذف','delReceipt',r.id)])):empty('لسه مفيش دفعات مسجلة.'))+'</section>'+
- '<section class="panel" data-sec="cost"><div class="bar"><h2>تكاليف الشغل التقديرية</h2>'+primary('تسجيل تكلفة أو أمر شراء','cost')+'</div>'+
+ '<section class="panel" data-sec="cost"><div class="bar"><h2>التزامات ومشتريات متوقعة</h2>'+primary('تسجيل التزام أو أمر شراء','cost')+'</div><p class="muted">هنا اللي لسه هيتصرف على الشغلانة (أمر مورد، تقدير). أول ما يتدفع سجّله في الكشف الأسبوعي واربطه بالشغلانة، وامسحه من هنا عشان مايتحسبش مرتين.</p>'+
  (j.costs.length?columns(['البند أو أمر المورد','الفئة','التاريخ','قيمة الأمر','تكلفة فعلية',''],j.costs.map(c=>[esc(c.ref),esc(c.category),esc(fmtDay(c.date)),fmt(c.order),fmt(c.actual),button('تعديل','editCost',c.id)+dangerBtn('حذف','delCost',c.id)])):empty('لسه مفيش تكاليف مسجلة.'))+
- '<h3>من الكشوف الأسبوعية</h3>'+(m.weekly.rows.length?cards([['عمالة',fmt(m.weekly.payroll)],['خامات',fmt(m.weekly.materials)],['مصاريف',fmt(m.weekly.general)],['الإجمالي',fmt(m.weekly.total)]])+columns(['الأسبوع','النوع','البند','المرجع','المبلغ'],m.weekly.rows.map(r=>[esc(fmtDay(r.week)),esc(weekCats[r.kind]),esc(r.label),esc(r.ref||'—'),fmt(r.amount)])):empty('مفيش بنود في الكشوف الأسبوعية متربطة بالشغلانة دي. من الكشف: تعديل البند ← اختار الشغلانة.'))+'</section></div>';
+ '<h3>من الكشوف الأسبوعية</h3>'+(m.weekly.rows.length?cards([['عمالة',fmt(m.weekly.payroll)],['خامات',fmt(m.weekly.materials)],['مصاريف',fmt(m.weekly.general)],['الإجمالي',fmt(m.weekly.total)]])+columns(['الأسبوع','النوع','البند','المرجع','التكلفة (من غير VAT)'],m.weekly.rows.map(r=>[esc(fmtDay(r.week)),esc(weekCats[r.kind]),esc(r.label),esc(r.ref||'—'),fmt(r.amount)])):empty('مفيش بنود في الكشوف الأسبوعية متربطة بالشغلانة دي. من الكشف: تعديل البند ← اختار الشغلانة.'))+'</section></div>';
 }
 const F=(name,label,type='text',required=false)=>({name,label,type,required});
 const pick=(name,label,options)=>({name,label,options,required:true});
@@ -1778,7 +1783,7 @@ function docPage(w){
  const cats=Object.entries(weekCats).map(([key,label])=>'<button data-action="weekCat" data-id="'+key+'" aria-pressed="'+(k===key)+'">'+label+' · '+(w.docs[key].closed?'مقفول':'مفتوح')+'</button>').join('');
  const rows=doc.rows.map(r=>{
   const due=earned(k,r),paid=rowPaid(r);
-  const descriptor=k==='payroll'?(sum(workdays.map((_,i)=>r['d'+i]),x=>x)/100)+' يومية · '+(r.dailyInputs?'أسعار الحضور محفوظة':fmt(r.rate)):esc(fmtDay(r.date))+(r.ref?' · '+esc(r.ref):'');
+  const descriptor=k==='payroll'?(sum(workdays.map((_,i)=>r['d'+i]),x=>x)/100)+' يومية · '+(r.dailyInputs?'أسعار الحضور محفوظة':fmt(r.rate)):esc(fmtDay(r.date))+(r.ref?' · '+esc(r.ref):'')+(r.vat?'<br><small class="muted">منها VAT '+fmt(r.vat)+'</small>':'');
   const jb=r.job&&db.jobs.find(x=>x.id===r.job);
   return [esc(r.label)+(r.note?'<br><small class="muted">'+esc(r.note)+'</small>':'')+(jb?'<br><small class="muted">🔗 '+esc(jb.quoteRef||jb.title)+(jb.site?' – '+esc(jb.site):'')+'</small>':''),descriptor,fmt(due),fmt(paid),fmt(due-paid),
    (!doc.closed?weekBtn('تعديل البند','weekEdit',r.id)+(r.payments.length?'':dangerBtn('حذف','weekDel',r.id)):'')+(due>paid?weekBtn('تسجيل دفعة','weekPay',r.id):'')+(r.payments.length?weekBtn('الدفعات','weekPayments',r.id):'')];
@@ -1815,11 +1820,13 @@ function editWeekRow(old){
  const names=k==='payroll'?[F('label','اسم الصنايعي','text',true),F('ref','كود أو مهنة (اختياري)'),F('note','ملاحظات أو المواقع'),
   money('rate','اليومية الأساسية بالجنيه',true),
   money('dailyAllowance','بدل لكل يوم حضور'),money('extraHours','عدد ساعات الإضافي'),money('extraRate','أجر ساعة الإضافي'),money('bonus','مكافأة'),money('deduction','خصم غير السلفة'),{name:'job',label:'الشغلانة (لحساب ربحيتها)',options:jobOptions(activeCompany),required:false}]:
-  [F('label',k==='materials'?'اسم المورد':'نوع المصروف','text',true),F('date','تاريخ الفاتورة أو المصروف','date',true),F('ref','رقم الفاتورة أو المرجع'),F('note','البيان'),money('amount','إجمالي المستحق بالجنيه',true),{name:'job',label:'الشغلانة (لحساب ربحيتها)',options:jobOptions(activeCompany),required:false}];
+  [F('label',k==='materials'?'اسم المورد':'نوع المصروف','text',true),F('date','تاريخ الفاتورة أو المصروف','date',true),F('ref','رقم الفاتورة أو المرجع'),F('note','البيان'),money('amount','إجمالي المستحق بالجنيه',true),money('vat','منها ضريبة قيمة مضافة (لو فاتورة ضريبية · صفر لو مفيش)'),{name:'job',label:'الشغلانة (لحساب ربحيتها)',options:jobOptions(activeCompany),required:false}];
  const firstDate=today()<=moveDay(w.start,6)?today():moveDay(w.start,6);
  form(old?'تعديل بند · '+weekCats[k]:'إضافة بند · '+weekCats[k],names,old??{date:firstDate},row=>{
   const entry={...(k==='payroll'?Object.fromEntries(workdays.map((_,i)=>['d'+i,old?.['d'+i]??0])):{}),...(old??{}),...row,id:old?.id??uid(),date:k==='payroll'?(old?.date??w.start):row.date,payments:old?.payments??[]};
   if(!entry.job)delete entry.job;
+  if(k!=='payroll'&&!entry.vat)delete entry.vat;
+  if(k!=='payroll'&&entry.vat>entry.amount){alert('الضريبة أكبر من إجمالي الفاتورة.');return false;}
   if(entry.date<w.start||entry.date>moveDay(w.start,6)){alert('تاريخ البند لازم يكون جوّه نفس الأسبوع.');return false;}
   if(!validWeeklyRow(k,entry)){alert('راجع القيم أو الدفعات: أجر الإضافي مطلوب لو فيه ساعات، والمستحق لا يقل عن المدفوع.');return false;}
   return updateDoc((doc,_,next)=>{
@@ -2866,7 +2873,7 @@ function taxPanel(z){
  const manual=z.s?.vatMode==='manual';
  return '<section class="panel"><div class="bar"><h2>فلوس الضرايب · ملك '+esc(owner)+'</h2>'+primary('سحب فلوس ضرايب','taxNew')+'</div>'+
  '<p class="muted">ضريبة 14٪ اللي العميل دفعها، والضريبة العامة اللي اتخصمت من أصل الفواتير على الشريكين. '+esc(owner)+' هو اللي بيسدّدها للضرايب، فالفلوس دي برا قسمة الشراكة، وسحبها مش بيتحسب من مسحوباته.</p>'+
- cards([['ضريبة 14٪ اتحصّلت من العملاء',fmt(z.vatEstimate)],['الضريبة العامة على الفواتير',fmt(z.internalHeld)],['سحبها '+esc(owner),fmt(z.taxTaken)],[manual?'المحجوز للضرايب (يدوي)':'باقية في رصيد الشركة',fmt(z.taxHeldNow)]])+
+ cards([['ضريبة 14٪ اتحصّلت من العملاء',fmt(z.vatEstimate)],['ضريبة مدفوعة على المشتريات (بتتخصم)',fmt(z.inputVatPaid??0)],['الضريبة العامة على الفواتير',fmt(z.internalHeld)],['سحبها '+esc(owner),fmt(z.taxTaken)],[manual?'المحجوز للضرايب (يدوي)':'باقية في رصيد الشركة',fmt(z.taxHeldNow)]])+
  (z.taxOver>0?'<p class="flag">المسحوب للضرايب أكبر من اللي اتحصّل بمقدار '+fmt(z.taxOver)+'؛ الفرق بيتحسب من سيولة الشركة.</p>':'')+
  (list.length?'<details><summary>حركات سحب الضرايب ('+list.length+')</summary>'+columns(['التاريخ','المبلغ','بيان',''],list.map(x=>[esc(fmtDay(x.date)),fmt(x.amount),esc(x.note||'—'),button('تعديل','taxEdit',x.id)+dangerBtn('حذف','taxDel',x.id)]))+'</details>':'')+
  '</section>';
@@ -3969,7 +3976,7 @@ function deskView(){
  h+='<h3>الفواتير والتحصيل</h3>'+(m.inv.length?columns(['الفاتورة','التاريخ','الإجمالي','المحصّل','خصم من المنبع','الباقي','الاستحقاق'],m.inv.map(i=>[esc(i.ref),esc(fmtDay(i.date)),fmt(i.gross),fmt(i.paid-(i.withheld??0)),i.withheld?fmt(i.withheld):'—',fmt(i.balance),esc(i.due?fmtDay(i.due):'—')])):'<p class="muted">لسه مفيش فواتير.</p>');
  if(j.receipts.length)h+=columns(['تاريخ الدفعة','الفاتورة','المرجع','المبلغ اللي وصل'],j.receipts.map(r=>[esc(fmtDay(r.date)),esc(j.invoices.find(i=>i.id===r.invoice)?.ref??'—'),esc(r.ref||'—'),fmt(r.amount)]));
  const wk=m.weekly;
- h+='<h3>التكاليف</h3>'+(wk.rows.length||j.costs.length?cards([['عمالة من الكشوف',fmt(wk.payroll)],['خامات من الكشوف',fmt(wk.materials)],['مصاريف من الكشوف',fmt(wk.general)],['تكاليف مسجلة على الشغلانة',fmt(sum(j.costs,c=>c.actual))]]):'<p class="muted">مفيش تكاليف متربطة بالشغلانة دي لسه. من «إضافة سريعة» تحت تقدر تربط المصروف بيها.</p>');
+ h+='<h3>التكاليف</h3>'+(wk.rows.length||j.costs.length?cards([['عمالة من الكشوف',fmt(wk.payroll)],['خامات من الكشوف',fmt(wk.materials)],['مصاريف من الكشوف',fmt(wk.general)],['التزامات متوقعة',fmt(m.open)]]):'<p class="muted">مفيش تكاليف متربطة بالشغلانة دي لسه. من «إضافة سريعة» تحت تقدر تربط المصروف بيها.</p>');
  return h+'</section>';
 }
 function deskQuick(){
@@ -3984,18 +3991,20 @@ function deskQuick(){
   '<label>اتدفع؟</label><select name="paid"><option value="direct"'+(d.paid==='direct'||!d.paid?' selected':'')+'>أيوه، اتدفع (كاش / تحويل)</option><option value="petty"'+(d.paid==='petty'?' selected':'')+'>أيوه، من العهدة</option><option value="none"'+(d.paid==='none'?' selected':'')+'>لسه ما اتدفعش (يتسجل مستحق)</option></select>'+
   '<label>الشغلانة (اختياري، عشان الربحية)</label><select name="job"><option value="">— مصروف عام —</option>'+jobs.map(j=>'<option value="'+esc(j.id)+'"'+(d.job===j.id?' selected':'')+'>'+esc(deskCo(co(j))+' · '+jobLabel(j))+'</option>').join('')+'</select>'+
   '<div class="dq-row"><div><label>ملاحظة (اختياري)</label><input name="note" value="'+esc(d.note??'')+'"></div>'+(isM?'<div><label>رقم فاتورة المورد</label><input name="ref" value="'+esc(d.ref??'')+'"></div>':'<div></div>')+'</div>'+
+  '<label>منها ضريبة قيمة مضافة (لو فاتورة ضريبية)</label><input name="vat" type="number" min="0" step="0.01" value="'+esc(d.vat??'')+'" placeholder="سيبها فاضية لو مفيش">'+
   '<button type="submit" class="dq-save">✓ سجّل '+(isM?'الخامة':'المصروف')+'</button>'+
   (deskState.msg?'<p class="dq-msg '+(deskState.ok?'dq-ok':'dq-err')+'" role="status">'+esc(deskState.msg)+'</p>':'')+
   '</form></section>';
 }
 function deskQuickSave(form){
  const raw=new FormData(form),k=deskState.kind==='materials'?'materials':'general';
- const label=String(raw.get('label')??'').trim(),amount=cents(raw.get('amount')),date=String(raw.get('date')??''),paid=String(raw.get('paid')??'direct'),job=String(raw.get('job')??''),note=String(raw.get('note')??'').trim(),ref=String(raw.get('ref')??'').trim();
- deskState.draft={label,amount:raw.get('amount'),date,paid,job,note,ref};
+ const label=String(raw.get('label')??'').trim(),amount=cents(raw.get('amount')),date=String(raw.get('date')??''),paid=String(raw.get('paid')??'direct'),job=String(raw.get('job')??''),note=String(raw.get('note')??'').trim(),ref=String(raw.get('ref')??'').trim(),vat=cents(raw.get('vat')||0);
+ deskState.draft={label,amount:raw.get('amount'),date,paid,job,note,ref,vat:raw.get('vat')};
  const fail=m=>{deskState.msg=m;deskState.ok=false;render();return false;};
  if(!label)return fail('اكتب نوع المصروف أو اسم المورد.');
  if(!num(amount)||amount<=0)return fail('اكتب مبلغ أكبر من صفر.');
  if(!dayValid(date)||date>today())return fail('التاريخ لازم يكون النهارده أو قبله.');
+ if(!num(vat)||vat>amount)return fail('الضريبة لازم تكون أقل من إجمالي الفاتورة.');
  if(!['direct','petty','none'].includes(paid))return fail('اختار هل اتدفع ولا لأ.');
  if(job&&!db.jobs.some(j=>j.id===job))return fail('الشغلانة دي مش موجودة.');
  const start=weekOf(date),next=structuredClone(db);
@@ -4005,6 +4014,7 @@ function deskQuickSave(form){
  if(k==='materials'&&ref&&companyWeeks(next,LEDGER).some(x=>x.docs.materials.rows.some(r=>r.label===label&&r.ref===ref)))return fail('نفس رقم الفاتورة متسجل للمورد ده قبل كده.');
  const row={id:uid(),label,date,ref,note,amount,payments:[]};
  if(job)row.job=job;
+ if(vat)row.vat=vat;
  if(paid!=='none')row.payments.push({id:uid(),date,amount,account:paid,ref:'',kind:'payment'});
  if(!validWeeklyRow(k,row))return fail('راجع البيانات.');
  w.docs[k].rows.push(row);w.docs[k].updated=ts();
