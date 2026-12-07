@@ -711,6 +711,8 @@ const earned=(kind,r)=>{
  return payrollTotal(r);
 };
 const rowPaid=r=>sum(r.payments,p=>p.amount)+(r.loanRepay??0);
+/* client receipt: cash + the part the client withheld at source and paid to the tax authority (form 41) */
+const settled=r=>r.amount+(r.withheld??0);
 /* job costing: weekly rows tagged with a job feed that job's actual cost */
 const jobLabel=j=>[j.quoteRef,j.client+(j.site?' – '+j.site:''),j.title].filter(Boolean).join(' · ');
 const jobOptions=company=>[['','— مصروف عام (مش على شغلانة) —'],...(db.jobs??[]).filter(j=>co(j)===company&&qState(j)!=='parked').map(j=>[j.id,jobLabel(j)])];
@@ -754,12 +756,12 @@ const cashFigures=(d,company,end=today())=>{
  const pays=docs.flatMap(g=>g.rows.flatMap(r=>r.payments.filter(p=>p.date<=end).map(p=>({...p,category:g.k}))));
  const obligations=docs.flatMap(g=>g.rows.filter(r=>r.date<=end).map(r=>({due:earned(g.k,r),paid:sum(r.payments.filter(p=>p.date<=end),p=>p.amount)+(g.k==='payroll'?r.loanRepay??0:0)})));
  const funding=(d.funding??[]).filter(x=>x.company===company&&x.date<=end);
- const invoiced=sum(invoices,i=>i.net+i.tax),collected=sum(receipts,r=>r.amount),paid=sum(pays,p=>p.amount),opening=d.opening?.[company]??0;
+ const invoiced=sum(invoices,i=>i.net+i.tax),collected=sum(receipts,r=>r.amount),withheld=sum(receipts,r=>r.withheld??0),paid=sum(pays,p=>p.amount),opening=d.opening?.[company]??0;
  const loanMoves=(d.workerLoans??[]).filter(x=>x.company===company&&x.date<=end),loanOut=sum(loanMoves.filter(x=>x.kind==='loan'),x=>x.amount),loanIn=sum(loanMoves.filter(x=>x.kind==='repay'),x=>x.amount);
  const loanOffset=sum(docs.filter(g=>g.k==='payroll').flatMap(g=>g.rows.filter(r=>r.date<=end)),r=>r.loanRepay??0);
  const petty=sum(funding,p=>p.amount)-sum(pays.filter(p=>p.account==='petty'),p=>p.amount)-sum(loanMoves.filter(x=>x.account==='petty'),x=>x.kind==='loan'?x.amount:-x.amount);
  const work=sum(jobs.filter(j=>j.po&&['تم التنفيذ','تم الاستلام'].includes(j.stage)&&(!j.done||j.done<=end)),j=>j.amount);
- return {opening,work,invoiced,collected,paid,receivables:invoiced-collected,payables:sum(obligations,r=>r.due-r.paid),balance:opening+collected-paid-loanOut+loanIn-sum(taxMovesFor(d,company,end),x=>x.amount),petty,receipts,pays,loanOut,loanIn,loansOpen:loanOut-loanIn-loanOffset};
+ return {opening,work,invoiced,collected,withheld,paid,receivables:invoiced-collected-withheld,payables:sum(obligations,r=>r.due-r.paid),balance:opening+collected-paid-loanOut+loanIn-sum(taxMovesFor(d,company,end),x=>x.amount),petty,receipts,pays,loanOut,loanIn,loansOpen:loanOut-loanIn-loanOffset};
 };
 
 function scaledCents(value,numerator,denominator){
@@ -781,7 +783,7 @@ function internalFormPreview(j,prev){
  live.className='weekly-estimate invoice-internal-preview';live.setAttribute('aria-live','polite');
  if(!formEl.lastElementChild||!formEl.insertBefore)return;
  formEl.insertBefore(live,formEl.lastElementChild);
- const paid=prev?sum(j.receipts.filter(r=>r.invoice===prev.id),r=>r.amount):0;
+ const paid=prev?sum(j.receipts.filter(r=>r.invoice===prev.id),settled):0;
  const refresh=()=>{
   const input=new FormData(formEl),net=cents(input.get('net')),tax=invoiceVat(input.get('vatMode')||'manual',cents(input.get('vatPct')),cents(input.get('tax')),net),rate=cents(input.get('partnerRate'));
   if(!num(net)||!num(tax)||!num(rate)||rate>10000){live.textContent='النسبة الداخلية بين صفر و100٪، والمبالغ غير سالبة.';return;}
@@ -808,20 +810,21 @@ function paidVatPart(amount,vat,gross){
 }
 function partnerFigures(d,c,end=today()){
  const f=cashFigures(d,c,end), s=partnerSetup(d,c), names=partnerNames(s), moves=partnerLines(d,c,end);
- let billedNet=0,vatEstimate=0,internalPlanned=0,internalHeld=0;
+ let billedNet=0,vatEstimate=0,internalPlanned=0,internalHeld=0,heldCash=0;
  for(const j of d.jobs.filter(x=>c===LEDGER||co(x)===c)){
   const paidByInvoice=new Map();
-  for(const p of j.receipts){if(p.date&&p.date<=end)paidByInvoice.set(p.invoice,(paidByInvoice.get(p.invoice)??0)+p.amount);}
+  const whByInvoice=new Map();
+  for(const p of j.receipts){if(p.date&&p.date<=end){paidByInvoice.set(p.invoice,(paidByInvoice.get(p.invoice)??0)+settled(p));whByInvoice.set(p.invoice,(whByInvoice.get(p.invoice)??0)+(p.withheld??0));}}
   for(const i of j.invoices.filter(x=>x.date&&x.date<=end)){
    billedNet+=i.net;
    const partition=invoiceInternal(i,paidByInvoice.get(i.id)??0);
-   vatEstimate+=partition.vat;internalPlanned+=partition.planned;internalHeld+=partition.held;
+   vatEstimate+=partition.vat;internalPlanned+=partition.planned;internalHeld+=partition.held;heldCash+=Math.max(0,partition.held-(whByInvoice.get(i.id)??0));
   }
  }
  const totalCosts=sum(companyWeeks(d,c).flatMap(w=>Object.keys(weekCats).flatMap(k=>w.docs[k].rows.filter(r=>r.date<=end).map(r=>earned(k,r)))),x=>x);
- const netCollected=f.collected-vatEstimate,profit=billedNet-totalCosts,partnerProfit=profit-internalPlanned,collectedProfit=netCollected-totalCosts-internalHeld;
+ const netCollected=f.collected+f.withheld-vatEstimate,profit=billedNet-totalCosts,partnerProfit=profit-internalPlanned,collectedProfit=netCollected-totalCosts-internalHeld;
  const capital=s?.capital??0,extras=s?.reserve??0,vatHold=s?.vatMode==='manual'?s.vatReserve:vatEstimate,openCosts=Math.max(0,f.payables);
- const taxTaken=sum(taxMovesFor(d,c,end),x=>x.amount),taxDue=vatHold+internalHeld,taxHeldNow=Math.max(0,taxDue-taxTaken),taxOver=Math.max(0,taxTaken-taxDue);
+ const taxTaken=sum(taxMovesFor(d,c,end),x=>x.amount),taxDue=vatHold+heldCash,taxHeldNow=Math.max(0,taxDue-taxTaken),taxOver=Math.max(0,taxTaken-taxDue);
  const totalDraws=sum(moves,partnerSigned),cash=f.balance-totalDraws;
  const originalCashRoom=f.balance-capital-openCosts-taxHeldNow-extras;
  const pool=s?Math.max(0,Math.min(partnerProfit,collectedProfit,originalCashRoom)):0;
@@ -1351,9 +1354,9 @@ const valid=d=>d?.version===1&&validWeekly(d)&&validWorkforce(d)&&validLoans(d)&
  j&&[j.id,j.title,j.client,j.contact,j.po,j.done].every(str)&&(j.site===undefined||str(j.site))&&(j.folderUrl===undefined||str(j.folderUrl))&&j.title&&j.client&&stages.includes(j.stage)&&num(j.amount)&&validMeta(j)&&validUrgent(j)&&(j.quoteCreated===undefined||dayValid(j.quoteCreated))
  &&['invoices','receipts','costs'].every(k=>Array.isArray(j[k])&&new Set(j[k].map(x=>x?.id)).size===j[k].length)
  &&j.invoices.every(i=>i&&[i.id,i.ref,i.date,i.due].every(str)&&i.ref&&num(i.net)&&num(i.tax)&&(i.partnerRate===undefined||num(i.partnerRate)&&i.partnerRate<=10000)&&typeof i.received==='boolean'&&(i.documentUrl===undefined||str(i.documentUrl)&&(i.documentUrl===''||!!safeUrl(i.documentUrl)))&&(i.vatMode===undefined||['percent','manual'].includes(i.vatMode))&&(i.vatPct===undefined||num(i.vatPct)&&i.vatPct<=10000))
- &&j.receipts.every(r=>r&&[r.id,r.invoice,r.date,r.ref].every(str)&&j.invoices.some(i=>i.id===r.invoice)&&num(r.amount)&&r.amount>0)
+ &&j.receipts.every(r=>r&&[r.id,r.invoice,r.date,r.ref].every(str)&&j.invoices.some(i=>i.id===r.invoice)&&num(r.amount)&&(r.withheld===undefined||num(r.withheld))&&(r.form41===undefined||str(r.form41))&&settled(r)>0)
  &&j.costs.every(c=>c&&[c.id,c.ref,c.date].every(str)&&c.ref&&types.includes(c.category)&&num(c.actual)&&num(c.order))
- &&j.invoices.every(i=>sum(j.receipts.filter(r=>r.invoice===i.id),r=>r.amount)<=i.net+i.tax));
+ &&j.invoices.every(i=>sum(j.receipts.filter(r=>r.invoice===i.id),settled)<=i.net+i.tax));
 let db=template(), current=null, filter='all', query='', writeBlocked=false, activeCompany=readCompanyPref(), demoSnapshot=null, topTab='today';
 let lastRaw=null;
 try{const raw=localStorage.getItem(KEY);lastRaw=raw;if(raw){const data=JSON.parse(decodePayrollStore(raw));if(!valid(data))throw Error();db=data;}}catch{$('notice').textContent='تعذّر قراءة البيانات المحفوظة. استعد نسخة احتياطية قبل إدخال بيانات جديدة.';writeBlocked=true;}
@@ -1375,8 +1378,8 @@ function commit(next,restore=false,note=''){
 }
 function metrics(j,on=today()){
  const inv=j.invoices.map(i=>{
-  const paid=sum(j.receipts.filter(r=>r.invoice===i.id&&dayValid(r.date)&&r.date<=on),r=>r.amount);
-  const gross=i.net+i.tax,balance=gross-paid; return {...i,gross,paid,balance,internal:invoiceInternal(i,paid),payment:paid===0?'غير محصّلة':balance===0?'محصّلة بالكامل':'محصّلة جزئيًا'};
+  const mine=j.receipts.filter(r=>r.invoice===i.id&&dayValid(r.date)&&r.date<=on),paid=sum(mine,settled),withheld=sum(mine,r=>r.withheld??0);
+  const gross=i.net+i.tax,balance=gross-paid; return {...i,gross,paid,withheld,balance,internal:invoiceInternal(i,paid),payment:paid===0?'غير محصّلة':balance===0?'محصّلة بالكامل':'محصّلة جزئيًا'};
  });
  const net=sum(inv,i=>i.net), billed=sum(inv,i=>i.gross);
  const paid=sum(inv,i=>i.paid), balance=billed-paid;
@@ -1523,7 +1526,7 @@ function detail(j){
  '<section class="panel" data-sec="bill"><div class="bar"><h2>فواتير العميل وتسوية الشراكة</h2>'+(j.po?primary('إضافة فاتورة','invoice'):'<small class="muted">ربط PO مطلوب لإضافة فاتورة جديدة</small>')+'</div>'+
  (m.inv.length?columns(['رقم الفاتورة / الملف','الإجمالي للعميل','الضريبة العامة','الاستحقاق','تسجيل العميل','التحصيل','المتبقي','إجراء'],m.inv.map(i=>[esc(i.ref)+sharedNote(j,i)+'<br>'+sharePointRecordControl(j,'invoice',i),fmt(i.gross)+'<br><small class="muted">أصل '+fmt(i.net)+' · VAT '+fmt(i.tax)+'</small>',i.internal.rate?('<b>'+payStr(i.internal.rate)+'٪</b><br><small class="muted">'+fmt(i.internal.planned)+'</small>'):'—',esc(fmtDay(i.due)),i.received?'تم التسجيل':'في الانتظار',salesPill(i.balance===0?'paid':i.paid?'partpay':'due'),fmt(i.balance),(salesClosed(db,activeCompany,i.date)?'<span class="muted">مقفولة</span>':button('تعديل','editInvoice',i.id)+(i.paid===0&&!j.receipts.some(r=>r.invoice===i.id)?dangerBtn('حذف','delInvoice',i.id):''))+(i.balance>0?button('دفعة','collect',i.id)+button('سداد كامل','collectFull',i.id):'')])):empty('لسه مفيش فواتير مسجلة.'))+'</section>'+
  '<section class="panel" data-sec="bill"><div class="bar"><h2>دفعات العميل</h2>'+primary('تسجيل دفعة','receipt')+'</div>'+
- (j.receipts.length?columns(['التاريخ','الفاتورة','مرجع الدفعة','المبلغ',''],j.receipts.map(r=>[esc(fmtDay(r.date)),esc(j.invoices.find(i=>i.id===r.invoice)?.ref),esc(r.ref||'—'),fmt(r.amount),button('تعديل','editReceipt',r.id)+dangerBtn('حذف','delReceipt',r.id)])):empty('لسه مفيش دفعات مسجلة.'))+'</section>'+
+ (j.receipts.length?columns(['التاريخ','الفاتورة','مرجع الدفعة','المبلغ اللي وصل','خصم من المنبع',''],j.receipts.map(r=>[esc(fmtDay(r.date)),esc(j.invoices.find(i=>i.id===r.invoice)?.ref),esc(r.ref||'—'),fmt(r.amount),r.withheld?fmt(r.withheld)+(r.form41?'<br><small class="muted">نموذج 41: '+esc(r.form41)+'</small>':''):'—',button('تعديل','editReceipt',r.id)+dangerBtn('حذف','delReceipt',r.id)])):empty('لسه مفيش دفعات مسجلة.'))+'</section>'+
  '<section class="panel" data-sec="cost"><div class="bar"><h2>تكاليف الشغل التقديرية</h2>'+primary('تسجيل تكلفة أو أمر شراء','cost')+'</div>'+
  (j.costs.length?columns(['البند أو أمر المورد','الفئة','التاريخ','قيمة الأمر','تكلفة فعلية',''],j.costs.map(c=>[esc(c.ref),esc(c.category),esc(fmtDay(c.date)),fmt(c.order),fmt(c.actual),button('تعديل','editCost',c.id)+dangerBtn('حذف','delCost',c.id)])):empty('لسه مفيش تكاليف مسجلة.'))+
  '<h3>من الكشوف الأسبوعية</h3>'+(m.weekly.rows.length?cards([['عمالة',fmt(m.weekly.payroll)],['خامات',fmt(m.weekly.materials)],['مصاريف',fmt(m.weekly.general)],['الإجمالي',fmt(m.weekly.total)]])+columns(['الأسبوع','النوع','البند','المرجع','المبلغ'],m.weekly.rows.map(r=>[esc(fmtDay(r.week)),esc(weekCats[r.kind]),esc(r.label),esc(r.ref||'—'),fmt(r.amount)])):empty('مفيش بنود في الكشوف الأسبوعية متربطة بالشغلانة دي. من الكشف: تعديل البند ← اختار الشغلانة.'))+'</section></div>';
@@ -1626,7 +1629,7 @@ function jobForm(j,linking=false,completingQuote=false){
  pick('stage','وضع التنفيذ',stages),F('done','تاريخ التنفيذ أو الاستلام','date')],seed,row=>saveJob(j,row,completingQuote));
 }
 const cfg={
- invoice:{key:'invoices',label:'فاتورة العميل',fields:[F('ref','رقم الفاتورة','text',true),F('date','تاريخ الإصدار','date',true),F('due','تاريخ الاستحقاق','date'),money('net','أصل الفاتورة بدون VAT (بعد أي خصم تجاري)',true),pick('vatMode','طريقة VAT',[['percent','حساب تلقائي من النسبة'],['manual','مبلغ يدوي من الفاتورة']]),money('vatPct','نسبة VAT ٪ (14٪ افتراضيًا، اكتب صفر للمنطقة الحرة أو شغل الباطن)'),money('tax','مبلغ VAT في الوضع اليدوي فقط'),money('partnerRate','الضريبة العامة ٪ من أصل الفاتورة (1٪ افتراضيًا، على الشريكين)'),F('documentUrl','رابط ملف الفاتورة PDF (اختياري)','url'),pick('received','التسجيل عند العميل',[['false','في الانتظار'],['true','تم التسجيل']])]},
+ invoice:{key:'invoices',label:'فاتورة العميل',fields:[F('ref','رقم الفاتورة','text',true),F('date','تاريخ الإصدار','date',true),F('due','تاريخ الاستحقاق','date'),money('net','أصل الفاتورة بدون VAT (بعد أي خصم تجاري)',true),pick('vatMode','طريقة VAT',[['percent','حساب تلقائي من النسبة'],['manual','مبلغ يدوي من الفاتورة']]),money('vatPct','نسبة VAT ٪ (14٪ افتراضيًا، اكتب صفر للمنطقة الحرة أو شغل الباطن)'),money('tax','مبلغ VAT في الوضع اليدوي فقط'),money('partnerRate','الضريبة العامة / الخصم من المنبع ٪ من أصل الفاتورة (1٪ افتراضيًا، غيّرها لـ3 لو العميل بيخصم 3٪ · على الشريكين)'),F('documentUrl','رابط ملف الفاتورة PDF (اختياري)','url'),pick('received','التسجيل عند العميل',[['false','في الانتظار'],['true','تم التسجيل']])]},
  receipt:{key:'receipts',label:'دفعة العميل',fields:[]},
  cost:{key:'costs',label:'المشتريات والتكاليف',fields:[F('ref','اسم البند أو رقم أمر المورد','text',true),pick('category','فئة التكلفة',types),F('date','التاريخ','date'),money('order','قيمة أمر المورد قبل الضريبة'),money('actual','التكلفة الفعلية قبل الضريبة')]}
 };
@@ -1636,11 +1639,11 @@ function lineForm(j,type,id,selectedInvoice='',payFull=false){
  if(type==='invoice'&&prev&&salesClosed(db,co(j),prev.date)){alert('الفاتورة في سنة مقفولة. التحصيل متاح، والتعديل من بعد إعادة فتح السنة.');return;}
  if(type==='receipt'&&!j.invoices.length){alert('سجل فاتورة قبل تسجيل الدفعة.');return;}
  const sharedPay=type==='receipt'&&!id&&j.invoices.some(i=>(!selectedInvoice||i.id===selectedInvoice)&&invoiceParts(db,co(j),i.ref).length>1);
- const fields=type==='receipt'?[pick('invoice','الفاتورة',j.invoices.filter(i=>!selectedInvoice||i.id===selectedInvoice).map(i=>[i.id,i.ref])),...(sharedPay?[pick('spread','الدفعة دي على',[['all','الفاتورة كلها بكل أجزائها (تتوزع على الشغلانات حسب الباقي)'],['part','جزء الشغلانة دي بس']])]:[]),F('date','تاريخ التحصيل','date',true),F('ref','مرجع الدفعة'),money('amount','المبلغ المحصل',true)]:c.fields;
+ const fields=type==='receipt'?[pick('invoice','الفاتورة',j.invoices.filter(i=>!selectedInvoice||i.id===selectedInvoice).map(i=>[i.id,i.ref])),...(sharedPay?[pick('spread','الدفعة دي على',[['all','الفاتورة كلها بكل أجزائها (تتوزع على الشغلانات حسب الباقي)'],['part','جزء الشغلانة دي بس']])]:[]),F('date','تاريخ التحصيل','date',true),F('ref','مرجع الدفعة'),money('amount','المبلغ اللي وصل فعلًا (كاش/تحويل/شيك)',true),money('withheld','الخصم من المنبع اللي العميل خصمه (نموذج 41) — صفر لو مفيش'),F('form41','رقم نموذج 41 (اختياري)')]:c.fields;
  const invoice=selectedInvoice?metrics(j).inv.find(i=>i.id===selectedInvoice):null;
  if(selectedInvoice&&(!invoice||invoice.balance<=0))return;
  const groupLeft=sharedPay&&invoice?sum(invoiceParts(db,co(j),invoice.ref),p=>p.inv.balance):0;
- const seed=type==='invoice'?(prev?{...prev,vatMode:prev.vatMode??'manual',vatPct:prev.vatPct??1400,partnerRate:prev.partnerRate??0}:{date:today(),vatMode:'percent',vatPct:1400,partnerRate:100,received:'false'}):(prev??{date:today(),invoice:selectedInvoice,spread:'all',...(payFull&&invoice?{amount:sharedPay?groupLeft:invoice.balance}:{})});
+ const seed=type==='invoice'?(prev?{...prev,vatMode:prev.vatMode??'manual',vatPct:prev.vatPct??1400,partnerRate:prev.partnerRate??0}:{date:today(),vatMode:'percent',vatPct:1400,partnerRate:100,received:'false'}):(prev?{withheld:0,form41:'',...prev}:{date:today(),invoice:selectedInvoice,spread:'all',withheld:0,form41:'',...(payFull&&invoice?(()=>{const wh=sharedPay?0:Math.min(invoice.balance,Math.max(0,invoice.internal.planned-invoice.withheld));return {amount:(sharedPay?groupLeft:invoice.balance)-wh,withheld:wh};})():{})});
  form(invoice?(payFull?'سداد كامل لفاتورة ':'تحصيل فاتورة ')+invoice.ref+' | باقي '+fmt(invoice.balance):c.label,fields,seed,row=>{
   if(type==='invoice'){
    row.received=row.received==='true';
@@ -1663,7 +1666,11 @@ function lineForm(j,type,id,selectedInvoice='',payFull=false){
    }
    if(row.net+row.tax<=0||row.due&&row.due<row.date){alert('راجع قيمة الفاتورة وتاريخ الاستحقاق.');return false;}
   }
-  if(type==='receipt'&&(!num(row.amount)||row.amount<=0||!dayValid(row.date)||row.date>today())){alert('أدخل مبلغًا موجبًا وتاريخ تحصيل فعلي مش في المستقبل.');return false;}
+  if(type==='receipt'){row.withheld=num(row.withheld)?row.withheld:0;row.form41=String(row.form41??'').trim();}
+  if(type==='receipt'&&(!num(row.amount)||!num(row.withheld)||settled(row)<=0||!dayValid(row.date)||row.date>today())){alert('أدخل مبلغ (أو خصم من المنبع) موجب وتاريخ تحصيل فعلي مش في المستقبل.');return false;}
+  if(type==='receipt'&&!(row.spread==='all'&&(()=>{const ch=j.invoices.find(i=>i.id===row.invoice);return ch&&invoiceParts(db,co(j),ch.ref).filter(p=>p.inv.balance>0).length>1;})())){const inv=metrics(j).inv.find(i=>i.id===row.invoice),before=prev&&prev.invoice===row.invoice?settled(prev):0;if(inv&&settled(row)>inv.balance+before){alert('المبلغ + الخصم من المنبع أكبر من باقي الفاتورة ('+fmt(inv.balance+before)+').');return false;}}
+  if(type==='receipt'&&row.spread==='all'&&row.withheld>0&&(()=>{const ch=j.invoices.find(i=>i.id===row.invoice);return ch&&invoiceParts(db,co(j),ch.ref).filter(p=>p.inv.balance>0).length>1;})()){alert('الخصم من المنبع على فاتورة متقسمة على كذا شغلانة: سجّل الدفعة على «جزء الشغلانة دي بس» لكل جزء لوحده.');return false;}
+  if(type==='receipt'){if(!row.withheld)delete row.withheld;if(!row.form41)delete row.form41;}
   if(type==='receipt'&&row.spread==='all'){
    const chosen=j.invoices.find(i=>i.id===row.invoice),parts=chosen?invoiceParts(db,co(j),chosen.ref).filter(p=>p.inv.balance>0):[];
    if(parts.length>1){
@@ -3416,7 +3423,7 @@ document.addEventListener('click',e=>{
 },true);
 
 /* tax money: show where it came from */
-function vatFor(c){let v=0,g=0;for(const j of db.jobs.filter(x=>co(x)===c)){const paid=new Map();for(const p of j.receipts)if(p.date<=today())paid.set(p.invoice,(paid.get(p.invoice)??0)+p.amount);for(const i of j.invoices.filter(x=>x.date&&x.date<=today())){const r=invoiceInternal(i,paid.get(i.id)??0);v+=r.vat;g+=r.held;}}return {v,g};}
+function vatFor(c){let v=0,g=0;for(const j of db.jobs.filter(x=>co(x)===c)){const paid=new Map();const wh=new Map();for(const p of j.receipts)if(p.date<=today()){paid.set(p.invoice,(paid.get(p.invoice)??0)+settled(p));wh.set(p.invoice,(wh.get(p.invoice)??0)+(p.withheld??0));}for(const i of j.invoices.filter(x=>x.date&&x.date<=today())){const r=invoiceInternal(i,paid.get(i.id)??0);v+=r.vat;g+=Math.max(0,r.held-(wh.get(i.id)??0));}}return {v,g};}
 {
  const baseTax=taxPanel;
  taxPanel=function(z){const a=vatFor('ENGINOX'),b=vatFor('WELDX');return baseTax(z).replace('</section>','<p class="muted">منها: إنجينوكس '+fmt(a.v+a.g)+' · ويلدكس '+fmt(b.v+b.g)+'</p></section>');};
