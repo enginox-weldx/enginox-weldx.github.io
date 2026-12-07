@@ -3858,6 +3858,9 @@ document.head.insertAdjacentHTML('beforeend','<style id="desk-css">'+
 '.desk-tag{display:inline-block;font-size:.72rem;padding:.05rem .45rem;border-radius:999px;margin-inline-end:.3rem;border:1px solid}'+
 '.tg-quote{color:#1d4ed8;border-color:#bfd3fb;background:#eff5ff}.tg-po{color:#7c3aed;border-color:#ddd0fb;background:#f6f1ff}.tg-invoice{color:#b45309;border-color:#f4d9b4;background:#fff7ec}.tg-job{color:#475569;border-color:#d7dee6;background:#f6f8fa}'+
 '.tg-ENGINOX{color:#14532d;border-color:#b9e2c8;background:#ecf8f0}.tg-WELDX{color:#9a3412;border-color:#f5cdb6;background:#fff3ec}'+
+'.desk-near-h{margin:.6rem 0 .2rem;color:#9a6a00;font-size:.85rem;font-weight:700}'+
+'.desk-suggest h2{margin:.2rem 0 .3rem}.desk-suggest{display:grid;gap:.55rem}'+
+'.desk-sug{display:block;width:100%;text-align:start;border:1px solid #cfe7d8;background:#f6fcf8;border-radius:10px;padding:.75rem .9rem;cursor:pointer;font-size:1rem}.desk-sug:hover{border-color:#1f6b43;background:#e9f7ee}.desk-sug strong{display:block;font-size:1.1rem;margin:.2rem 0}.desk-sug small{color:#5b6b7b}'+
 '.desk-view{border:1px solid #dce6f1;background:#fff;border-radius:12px;padding:1rem 1.1rem;min-height:420px}'+
 '.desk-empty{display:grid;place-items:center;min-height:380px;color:#64748b;text-align:center}'+
 '.desk-view h1{font-size:1.45rem;margin:.2rem 0 .2rem}.desk-view h3{margin:1.1rem 0 .45rem;font-size:1.02rem;color:#1f3b2c;border-inline-start:4px solid #8cc9a0;padding-inline-start:.5rem}'+
@@ -3898,12 +3901,43 @@ function deskResults(){
  }
  return out.sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,80);
 }
-function deskHits(){
- const list=deskResults();
- if(!list.length)return '<p class="muted">'+(deskState.q.trim()?'مفيش نتايج مطابقة.':'لسه مفيش حاجة مسجلة.')+'</p>';
- return list.map(r=>'<button type="button" class="desk-hit" data-desk-open="'+esc(r.j.id)+'" aria-current="'+(deskState.sel===r.j.id)+'">'+
+/* typo-tolerant matching: best edit distance of the query against any part of a field */
+const deskNorm=x=>cleanName(digitText(x)).replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[\s\-_/.·]+/g,'');
+function deskDist(q,t){
+ if(!q||!t)return 99;if(t.includes(q))return 0;
+ const n=q.length;let prev=new Array(t.length+1).fill(0),best=99;
+ for(let i=1;i<=n;i++){const cur=[i];for(let j=1;j<=t.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(q[i-1]===t[j-1]?0:1));prev=cur;}
+ for(let j=0;j<=t.length;j++)best=Math.min(best,prev[j]);
+ return best;
+}
+function deskFuzzy(skip){
+ const q=deskNorm(deskState.q);if(q.length<2)return [];
+ const lim=Math.max(1,Math.floor(q.length/3)),T=deskState.type,out=[];
+ for(const j of db.jobs){
+  if(deskState.co!=='all'&&co(j)!==deskState.co)continue;
+  const cands=[];
+  if(T==='all'||T==='quote')cands.push(['quote',j.quoteRef,j.quoteRef],['quote',j.title,j.quoteRef],['quote',j.client,j.quoteRef],['quote',j.site,j.quoteRef]);
+  if((T==='all'||T==='po')&&j.po)cands.push(['po',j.po,j.po]);
+  if(T==='all'||T==='invoice')for(const i of j.invoices)cands.push(['invoice',i.ref,i.ref]);
+  let best=null;
+  for(const [kind,field,ref] of cands){if(!field)continue;const d=deskDist(q,deskNorm(field));if(d<=lim&&(!best||d<best.d))best={kind:T==='all'&&kind==='quote'&&j.po?'po':kind,ref:T==='all'&&kind==='quote'?(j.po||j.quoteRef||''):ref,j,d,date:deskDate(j),field};}
+  if(best&&!skip.has(j.id+'|'+best.ref))out.push(best);
+ }
+ return out.sort((a,b)=>a.d-b.d||String(b.date).localeCompare(String(a.date))).slice(0,8);
+}
+const deskHitBtn=r=>'<button type="button" class="desk-hit" data-desk-open="'+esc(r.j.id)+'" aria-current="'+(deskState.sel===r.j.id)+'">'+
   '<span class="desk-tag tg-'+r.kind+'">'+deskKinds[r.kind]+(r.ref?' '+esc(r.ref):'')+'</span><span class="desk-tag tg-'+co(r.j)+'">'+deskCo(co(r.j))+'</span>'+
-  '<strong>'+esc(r.j.title)+'</strong><small>'+esc(r.j.client+(r.j.site?' – '+r.j.site:''))+(r.date?' · '+esc(fmtDay(r.date)):'')+'</small></button>').join('');
+  '<strong>'+esc(r.j.title)+'</strong><small>'+esc(r.j.client+(r.j.site?' – '+r.j.site:''))+(r.date?' · '+esc(fmtDay(r.date)):'')+'</small></button>';
+function deskHits(){
+ const list=deskResults(),near=deskState.q.trim()&&list.length<3?deskFuzzy(new Set(list.map(r=>r.j.id+'|'+r.ref))):[];
+ if(!list.length&&!near.length)return '<p class="muted">'+(deskState.q.trim()?'مفيش نتايج مطابقة ولا قريبة.':'لسه مفيش حاجة مسجلة.')+'</p>';
+ return list.map(deskHitBtn).join('')+(near.length?'<p class="desk-near-h">'+(list.length?'وممكن تقصد:':'مفيش تطابق بالظبط، ممكن تقصد:')+'</p>'+near.map(deskHitBtn).join(''):'');
+}
+function deskSuggest(){
+ const q=deskState.q.trim();if(!q||deskState.sel)return '';
+ const exact=deskResults(),near=deskFuzzy(new Set(exact.map(r=>r.j.id+'|'+r.ref)));
+ const list=[...exact.slice(0,3),...near].slice(0,6);if(!list.length)return '';
+ return '<div class="desk-suggest"><h2>'+(exact.length?'نتايج «'+esc(q)+'»':'تقصد إيه بـ«'+esc(q)+'»؟')+'</h2><p class="muted">'+(exact.length?'دوس على اللي عايزه يفتح هنا.':'مفيش حاجة مكتوبة كده بالظبط، دي أقرب حاجات ليها:')+'</p>'+list.map(r=>'<button type="button" class="desk-sug" data-desk-open="'+esc(r.j.id)+'"><span class="desk-tag tg-'+r.kind+'">'+deskKinds[r.kind]+(r.ref?' '+esc(r.ref):'')+'</span><span class="desk-tag tg-'+co(r.j)+'">'+deskCo(co(r.j))+'</span><strong>'+esc(r.j.title)+'</strong><small>'+esc(r.j.client+(r.j.site?' – '+r.j.site:''))+'</small></button>').join('')+'</div>';
 }
 function deskTotals(start,k){const w=companyWeeks(db,LEDGER).find(x=>x.start===start);return w?sum(w.docs[k].rows,r=>earned(k,r)):0;}
 function deskTicker(){
@@ -3921,7 +3955,8 @@ function deskTicker(){
 }
 function deskView(){
  const j=deskState.sel&&db.jobs.find(x=>x.id===deskState.sel);
- if(!j)return '<section class="desk-view"><div class="desk-empty"><div><h2>اختار عرض سعر أو أمر توريد أو فاتورة من البحث</h2><p>التفاصيل كاملة هتظهر هنا.</p></div></div></section>';
+ if(!j&&deskSuggest())return '<section class="desk-view" id="desk-view">'+deskSuggest()+'</section>';
+ if(!j)return '<section class="desk-view" id="desk-view"><div class="desk-empty"><div><h2>اختار عرض سعر أو أمر توريد أو فاتورة من البحث</h2><p>التفاصيل كاملة هتظهر هنا.</p></div></div></section>';
  const m=metrics(j),q=hasQuoteMeta(j)?sale(j.offerBase,j.discountKind,j.discountValue,j.vatRate):null;
  const fact=(l,v)=>'<div><small>'+l+'</small>'+v+'</div>';
  const links=[link(j.quoteUrl,'ملف العرض'),link(j.poUrl,'ملف أمر التوريد'),link(j.folderUrl,'فولدر الشغلانة')].filter(Boolean).join(' · ');
@@ -3993,7 +4028,7 @@ todayPage=function(){
  const base=render;
  render=function(){document.querySelector('main')?.classList.toggle('desk-wide',topTab==='today');base();};
 }
-document.addEventListener('input',e=>{if(e.target.id!=='desk-q')return;deskState.q=e.target.value;const box=$('desk-results');if(box)box.innerHTML=deskHits();});
+document.addEventListener('input',e=>{if(e.target.id!=='desk-q')return;deskState.q=e.target.value;if(deskState.q.trim())deskState.sel=null;const box=$('desk-results');if(box)box.innerHTML=deskHits();const v=document.querySelector('.desk-view');if(v)v.outerHTML=deskView();});
 document.addEventListener('click',e=>{
  if(topTab!=='today')return;
  const t=e.target.closest('[data-desk-co],[data-desk-type],[data-desk-open],[data-desk-kind],[data-action="deskFull"]');if(!t)return;
