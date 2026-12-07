@@ -4093,6 +4093,8 @@ document.head.insertAdjacentHTML('beforeend','<style id="budget-css">'+
 '.split-panel table input{width:6rem;padding:.3rem .4rem;border:1px solid #c9d6e2;border-radius:7px}.split-sum{font-weight:700}.split-sum.bad{color:#b91c1c}'+
 '@media(max-width:700px){.bud-row{grid-template-columns:1fr}}'+
 '</style>');
+/* paused by Taha (7-12-2026) while the team learns the program: set to true to show budgets, the weekly labor split and their alerts again. Data and calculations stay intact. */
+let JOBCOST_UI=false;
 const budKinds=[['payroll','عمالة'],['materials','خامات'],['general','مصاريف']];
 const budTotal=b=>sum(budKinds,([k])=>b?.[k]??0);
 function budgetRows(j,m=metrics(j)){
@@ -4124,6 +4126,7 @@ function budgetEdit(j){
  const base=render;
  render=function(){
   base();
+  if(!JOBCOST_UI)return;
   if(topTab==='sales'&&current){
    const j=db.jobs.find(x=>x.id===current),sec=document.querySelector('#detail [data-sec="cost"]');
    if(j&&sec&&!sec.querySelector('.bud-wrap')){const h=sec.querySelector('.bar');const div=document.createElement('div');div.className='bud-wrap';div.innerHTML=budgetMarkup(j);h?h.after(div):sec.prepend(div);}
@@ -4164,6 +4167,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action="bu
  const baseItems=todayItems;
  todayItems=function(){
   const items=baseItems();
+  if(!JOBCOST_UI)return items;
   for(const j of db.jobs){
    const top=budgetRows(j).filter(r=>r.k!=='total'&&r.tone!=='ok').sort((a,b)=>b.pct-a.pct)[0];
    if(top)items.unshift({tone:top.tone==='over'?'hot':'warn',text:(co(j)==='WELDX'?'ويلدكس':'إنجينوكس')+' · «'+j.title+'»: '+top.l+' وصلت '+top.pct+'٪ من الميزانية ('+fmt(top.spent)+' من '+fmt(top.plan)+')',btn:button('فتح','workAlertOpen',j.id)});
@@ -4261,5 +4265,82 @@ function forecastPanel(){
 }
 window.deskTickerExtra=()=>{const f=cashForecast();return ['<span class="tk-item">الرصيد المتوقع بعد 4 أسابيع: <b>'+fmt(f.rows.at(-1).bal)+'</b></span>'];};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action="docsGo"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();topTab='today';render();document.querySelector('.docs-panel')?.scrollIntoView({behavior:'smooth',block:'center'});},true);
+try{render();}catch(e){console.error(e);}
+
+/* ===== 3.4: account statements — client (invoices/receipts) and supplier (purchases/payments) ===== */
+document.head.insertAdjacentHTML('beforeend','<style id="st-css">.st-panel .st-form{display:grid;grid-template-columns:1fr 1fr auto;gap:.6rem;align-items:end}.st-panel label{display:block;font-size:.85rem;color:#3d5a4b}.st-panel input,.st-panel select{width:100%;box-sizing:border-box;padding:.45rem .55rem;border:1px solid #c9d6e2;border-radius:8px}.st-out td.num{direction:ltr;text-align:end}@media(max-width:800px){.st-panel .st-form{grid-template-columns:1fr}}</style>');
+let stState={kind:'client',name:'',co:'all',out:''};
+const stNames=kind=>kind==='client'?[...new Set(db.jobs.map(j=>j.client.trim()).filter(Boolean))].sort():[...new Set(companyWeeks(db,LEDGER).flatMap(w=>w.docs.materials.rows.map(r=>r.label.trim())))].sort();
+function clientStatement(name,company){
+ const key=cleanName(name),lines=[];
+ for(const j of db.jobs.filter(j=>cleanName(j.client)===key&&(company==='all'||co(j)===company))){
+  const tag=(co(j)==='WELDX'?'ويلدكس':'إنجينوكس')+' · '+j.title;
+  for(const i of j.invoices)lines.push({o:0,date:i.date,text:'فاتورة '+i.ref,job:tag,debit:i.net+i.tax,credit:0});
+  for(const r of j.receipts){const inv=j.invoices.find(i=>i.id===r.invoice)?.ref??'';
+   if(r.amount)lines.push({o:1,date:r.date,text:'دفعة'+(r.ref?' '+r.ref:'')+(inv?' على فاتورة '+inv:''),job:tag,debit:0,credit:r.amount});
+   if(r.withheld)lines.push({o:1,date:r.date,text:'خصم من المنبع'+(r.form41?' (نموذج 41: '+r.form41+')':'')+(inv?' على فاتورة '+inv:''),job:tag,debit:0,credit:r.withheld});}
+ }
+ return stRun(lines);
+}
+function supplierStatement(name){
+ const key=cleanName(name),lines=[];
+ for(const w of companyWeeks(db,LEDGER))for(const r of w.docs.materials.rows.filter(r=>cleanName(r.label)===key)){
+  const jb=r.job&&db.jobs.find(x=>x.id===r.job);
+  lines.push({o:0,date:r.date,text:'فاتورة'+(r.ref?' '+r.ref:'')+(r.note?' · '+r.note:'')+(r.vat?' (منها VAT '+fmt(r.vat)+')':''),job:jb?jb.title:'',debit:0,credit:r.amount});
+  for(const p of r.payments)lines.push({o:1,date:p.date,text:'دفعة'+(p.account==='petty'?' من العهدة':'')+(p.ref?' '+p.ref:''),job:jb?jb.title:'',debit:p.amount,credit:0});
+ }
+ return stRun(lines,true);
+}
+function stRun(lines,supplier=false){
+ lines.sort((a,b)=>a.date.localeCompare(b.date)||a.o-b.o);
+ let bal=0;for(const l of lines){bal+=supplier?l.credit-l.debit:l.debit-l.credit;l.bal=bal;}
+ return {lines,debit:sum(lines,l=>l.debit),credit:sum(lines,l=>l.credit),bal};
+}
+function stTable(s,kind){
+ const h=kind==='client'?['التاريخ','البيان','الشغلانة','مدين (علي العميل)','دائن (دفعه)','الرصيد']:['التاريخ','البيان','الشغلانة','مدين (دفعناه)','دائن (فاتورته)','الرصيد'];
+ return '<table class="st-table"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+s.lines.map(l=>'<tr><td>'+esc(fmtDay(l.date))+'</td><td>'+esc(l.text)+'</td><td>'+esc(l.job)+'</td><td class="num">'+(l.debit?fmt(l.debit):'')+'</td><td class="num">'+(l.credit?fmt(l.credit):'')+'</td><td class="num"><b>'+fmt(l.bal)+'</b></td></tr>').join('')+
+ '</tbody><tfoot><tr><th colspan="3">الإجمالي</th><th class="num">'+fmt(s.debit)+'</th><th class="num">'+fmt(s.credit)+'</th><th class="num">'+fmt(s.bal)+'</th></tr></tfoot></table>';
+}
+function stBuild(){
+ const {kind,name,co:c}=stState;if(!name.trim())return '';
+ const s=kind==='client'?clientStatement(name,c):supplierStatement(name);
+ if(!s.lines.length)return '<p class="muted">مفيش حركات مسجلة باسم «'+esc(name)+'».</p>';
+ const who=kind==='client'?'كشف حساب عميل':'كشف حساب مورد';
+ return '<div class="st-out"><div class="bar"><h3>'+who+': '+esc(name)+(kind==='client'&&c!=='all'?' · '+(c==='WELDX'?'ويلدكس':'إنجينوكس'):'')+'</h3>'+primary('طباعة / حفظ PDF','stPrint')+'</div>'+
+  cards([[kind==='client'?'إجمالي الفواتير':'إجمالي فواتيره',fmt(kind==='client'?s.debit:s.credit)],[kind==='client'?'إجمالي اللي اتحصّل':'إجمالي اللي دفعناه',fmt(kind==='client'?s.credit:s.debit)],[kind==='client'?'الباقي على العميل':'الباقي له عندنا',fmt(s.bal)]])+
+  '<div class="scroll">'+stTable(s,kind)+'</div></div>';
+}
+function stPanel(){
+ const names=stNames(stState.kind);
+ return '<section class="panel st-panel"><div class="bar"><h2>🧾 كشوف الحساب</h2><div class="desk-chips">'+[['client','عميل'],['supplier','مورد']].map(([k,l])=>'<button type="button" data-st-kind="'+k+'" aria-pressed="'+(stState.kind===k)+'">'+l+'</button>').join('')+'</div></div>'+
+  '<form id="st-form" class="st-form" autocomplete="off"><div><label>'+(stState.kind==='client'?'اسم العميل':'اسم المورد')+'</label><input name="name" list="st-names" required value="'+esc(stState.name)+'"><datalist id="st-names">'+names.map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist></div>'+
+  (stState.kind==='client'?'<div><label>الشركة</label><select name="co">'+[['all','الشركتين'],['ENGINOX','إنجينوكس'],['WELDX','ويلدكس']].map(([v,l])=>'<option value="'+v+'"'+(stState.co===v?' selected':'')+'>'+l+'</option>').join('')+'</select></div>':'<div></div>')+
+  '<button type="submit" class="primary">عرض الكشف</button></form><div id="st-result">'+stBuild()+'</div></section>';
+}
+function stPrint(){
+ const {kind,name,co:c}=stState,s=kind==='client'?clientStatement(name,c):supplierStatement(name);
+ const company=kind==='client'&&c==='WELDX'?'WELDX':'ENGINOX',title=(kind==='client'?'كشف حساب عميل':'كشف حساب مورد')+' – '+name;
+ const w=window.open('','_blank');if(!w){alert('المتصفح منع فتح نافذة الطباعة. اسمح بالنوافذ المنبثقة للموقع.');return;}
+ w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font-family:Tahoma,Arial,sans-serif;color:#1c2b36;margin:24px}h1{font-size:20px;margin:0 0 4px}.sub{color:#5b6b7b;margin-bottom:14px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #d5dee6;padding:6px 8px}th{background:#eef6f1}td.num,th.num{direction:ltr;text-align:right;white-space:nowrap}tfoot th{background:#e2f1e7}.sum{display:flex;gap:18px;margin:10px 0 14px}.sum div{border:1px solid #cfe7d8;border-radius:8px;padding:8px 12px;background:#f6fcf8}.sum b{display:block;font-size:15px}@page{size:A4;margin:14mm}</style></head><body>'+
+  '<h1>'+(company==='WELDX'?'WELDX':'ENGINOX for Engineering Industries')+'</h1><div class="sub">'+esc(title)+(kind==='client'&&c==='all'?' (الشركتين)':'')+' · حتى '+esc(fmtDay(today()))+'</div>'+
+  '<div class="sum"><div>'+(kind==='client'?'إجمالي الفواتير':'إجمالي فواتيره')+'<b>'+fmt(kind==='client'?s.debit:s.credit)+'</b></div><div>'+(kind==='client'?'إجمالي المحصّل':'إجمالي المدفوع')+'<b>'+fmt(kind==='client'?s.credit:s.debit)+'</b></div><div>'+(kind==='client'?'الرصيد المستحق':'الرصيد له')+'<b>'+fmt(s.bal)+'</b></div></div>'+
+  stTable(s,kind)+'<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>');
+ w.document.close();
+}
+document.addEventListener('click',e=>{
+ const k=e.target.closest('[data-st-kind]');if(k){e.preventDefault();e.stopImmediatePropagation();stState={...stState,kind:k.dataset.stKind,name:'',out:''};const p=document.querySelector('.st-panel');if(p)p.outerHTML=stPanel();return;}
+ const pr=e.target.closest('[data-action="stPrint"]');if(pr){e.preventDefault();e.stopImmediatePropagation();stPrint();return;}
+ const op=e.target.closest('[data-action="stClient"]');if(op){e.preventDefault();e.stopImmediatePropagation();const j=db.jobs.find(x=>x.id===op.dataset.id);if(!j)return;stState={kind:'client',name:j.client,co:'all',out:''};topTab='cash';partnerSelected='';render();document.querySelector('.st-panel')?.scrollIntoView({block:'start'});}
+},true);
+document.addEventListener('submit',e=>{if(e.target.id!=='st-form')return;e.preventDefault();const f=new FormData(e.target);stState.name=String(f.get('name')??'').trim();stState.co=String(f.get('co')??'all');const r=$('st-result');if(r)r.innerHTML=stBuild();},true);
+{
+ const base=render;
+ render=function(){
+  base();
+  if(topTab==='cash'&&!partnerKeys.includes(partnerSelected)&&!document.querySelector('.st-panel'))$('app').insertAdjacentHTML('beforeend',stPanel());
+  if(topTab==='today'){const v=document.querySelector('.desk-view .bar .group'),id=deskState.sel;if(v&&id&&!v.querySelector('[data-action="stClient"]'))v.insertAdjacentHTML('afterbegin',button('كشف حساب العميل','stClient',id));}
+  if(topTab==='sales'&&current){const g=document.querySelector('#detail > .bar');if(g&&!g.querySelector('[data-action="stClient"]'))g.insertAdjacentHTML('beforeend',button('كشف حساب العميل','stClient',current));}
+ };
+}
 try{render();}catch(e){console.error(e);}
 </script><p class="muted" style="text-align:center;font-size:12px;margin:24px 0 12px">تعليمات تشغيل النظام (لأي حد أو أي AI قبل ما يشتغل): <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/00%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85.md" target="_blank" rel="noopener noreferrer">دليل النظام</a> · <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/System" target="_blank" rel="noopener noreferrer">فولدر System</a></p></html>
