@@ -721,7 +721,11 @@ const jobLabel=j=>[j.quoteRef,j.client+(j.site?' – '+j.site:''),j.title].filte
 const jobOptions=()=>[['','— مصروف عام (مش على شغلانة) —'],...(db.jobs??[]).filter(j=>qState(j)!=='parked').map(j=>[j.id,(co(j)==='WELDX'?'ويلدكس':'إنجينوكس')+' · '+jobLabel(j)])];
 function weeklyJobCost(j,d=db){
  const out={payroll:0,materials:0,general:0,total:0,rows:[]};
- for(const w of companyWeeks(d,'ENGINOX'))for(const k of Object.keys(weekCats))for(const r of w.docs[k].rows)if(r.job===j.id){const v=costOf(k,r);out[k]+=v;out.total+=v;out.rows.push({week:w.start,kind:k,label:r.label,date:r.date,ref:r.ref,amount:v});}
+ for(const w of companyWeeks(d,'ENGINOX')){
+  for(const k of Object.keys(weekCats))for(const r of w.docs[k].rows)if(r.job===j.id){const v=costOf(k,r);out[k]+=v;out.total+=v;out.rows.push({week:w.start,kind:k,label:r.label,date:r.date,ref:r.ref,amount:v});}
+  const sp=(w.docs.payroll.split??[]).find(q=>q.job===j.id);
+  if(sp){const pool=sum(w.docs.payroll.rows.filter(r=>!r.job),r=>earned('payroll',r)),v=Math.round(pool*sp.pct/10000);if(v){out.payroll+=v;out.total+=v;out.rows.push({week:w.start,kind:'payroll',label:'نصيبها من عمالة الأسبوع ('+(sp.pct/100)+'٪)',date:w.start,ref:'',amount:v});}}
+ }
  return out;
 }
 const companyWeeks=(d,company)=>(d.weeks??[]).filter(w=>w.company===company);
@@ -741,7 +745,7 @@ const validWeekly=d=>{
  if(d.funding!==undefined&&(!Array.isArray(d.funding)||!d.funding.every(p=>p&&str(p.id)&&p.id&&companies.includes(p.company)&&dayValid(p.date)&&num(p.amount)&&p.amount>0&&str(p.ref))||new Set(d.funding.map(p=>p.id)).size!==d.funding.length))return false;
  if(d.weeks===undefined)return true;
  if(!Array.isArray(d.weeks)||!d.weeks.every(w=>w&&companies.includes(w.company)&&dayValid(w.start)&&weekOf(w.start)===w.start&&w.docs&&Object.keys(weekCats).every(k=>{
-  const x=w.docs[k];return x&&typeof x.closed==='boolean'&&str(x.updated)&&Array.isArray(x.events)&&x.events.every(e=>e&&['قفل','إعادة فتح'].includes(e.action)&&str(e.at))&&Array.isArray(x.rows)&&x.rows.every(r=>validWeeklyRow(k,r)&&r.date>=w.start&&r.date<=moveDay(w.start,6))&&new Set(x.rows.map(r=>r.id)).size===x.rows.length;
+  const x=w.docs[k];return x&&typeof x.closed==='boolean'&&str(x.updated)&&Array.isArray(x.events)&&x.events.every(e=>e&&['قفل','إعادة فتح'].includes(e.action)&&str(e.at))&&Array.isArray(x.rows)&&x.rows.every(r=>validWeeklyRow(k,r)&&r.date>=w.start&&r.date<=moveDay(w.start,6))&&new Set(x.rows.map(r=>r.id)).size===x.rows.length&&(x.split===undefined||k==='payroll'&&Array.isArray(x.split)&&x.split.every(q=>q&&str(q.job)&&q.job&&Number.isInteger(q.pct)&&q.pct>0&&q.pct<=10000)&&new Set(x.split.map(q=>q.job)).size===x.split.length&&sum(x.split,q=>q.pct)<=10000);
  })))return false;
  return new Set(d.weeks.map(w=>w.company+'|'+w.start)).size===d.weeks.length;
 };
@@ -1356,6 +1360,7 @@ function readCompanyPref(){try{const c=localStorage.getItem(COMPANY_PREF);if(com
 function saveCompanyPref(c){try{localStorage.setItem(COMPANY_PREF,c);}catch{}}
 const valid=d=>d?.version===1&&validWeekly(d)&&validWorkforce(d)&&validLoans(d)&&validTaxMoves(d)&&validReports(d)&&validPartners(d)&&validAnnualPartnerLedgers(d)&&validSalesArchives(d)&&Array.isArray(d.jobs)&&new Set(d.jobs.map(j=>j?.id)).size===d.jobs.length&&d.jobs.every(j=>
  j&&[j.id,j.title,j.client,j.contact,j.po,j.done].every(str)&&(j.site===undefined||str(j.site))&&(j.folderUrl===undefined||str(j.folderUrl))&&j.title&&j.client&&stages.includes(j.stage)&&num(j.amount)&&validMeta(j)&&validUrgent(j)&&(j.quoteCreated===undefined||dayValid(j.quoteCreated))
+ &&(j.budget===undefined||!!j.budget&&typeof j.budget==='object'&&Object.entries(j.budget).every(([k,v])=>['payroll','materials','general'].includes(k)&&num(v)))
  &&['invoices','receipts','costs'].every(k=>Array.isArray(j[k])&&new Set(j[k].map(x=>x?.id)).size===j[k].length)
  &&j.invoices.every(i=>i&&[i.id,i.ref,i.date,i.due].every(str)&&i.ref&&num(i.net)&&num(i.tax)&&(i.partnerRate===undefined||num(i.partnerRate)&&i.partnerRate<=10000)&&typeof i.received==='boolean'&&(i.documentUrl===undefined||str(i.documentUrl)&&(i.documentUrl===''||!!safeUrl(i.documentUrl)))&&(i.vatMode===undefined||['percent','manual'].includes(i.vatMode))&&(i.vatPct===undefined||num(i.vatPct)&&i.vatPct<=10000))
  &&j.receipts.every(r=>r&&[r.id,r.invoice,r.date,r.ref].every(str)&&j.invoices.some(i=>i.id===r.invoice)&&num(r.amount)&&(r.withheld===undefined||num(r.withheld))&&(r.form41===undefined||str(r.form41))&&settled(r)>0)
@@ -4078,4 +4083,92 @@ document.head.insertAdjacentHTML('beforeend','<style id="wk-menu-css">.wk-menu{p
  document.addEventListener('keydown',e=>{if(menu&&e.key==='Escape'){close();tab?.focus();}});
  window.addEventListener('resize',close);
 }
+
+/* ===== 3.2: job budget (expected vs actual) + split of the week's labor across jobs ===== */
+document.head.insertAdjacentHTML('beforeend','<style id="budget-css">'+
+'.bud{display:grid;gap:.55rem;margin:.4rem 0 .8rem}.bud-row{display:grid;grid-template-columns:8.5rem 1fr 13rem;gap:.6rem;align-items:center}'+
+'.bud-bar{height:.75rem;border-radius:999px;background:#e8eef3;overflow:hidden}.bud-bar i{display:block;height:100%;border-radius:999px;background:#22c55e}'+
+'.bud-row.warn .bud-bar i{background:#f59e0b}.bud-row.over .bud-bar i{background:#dc2626}.bud-row small{color:#5b6b7b}.bud-row.over small b{color:#b91c1c}'+
+'.split-panel table input{width:6rem;padding:.3rem .4rem;border:1px solid #c9d6e2;border-radius:7px}.split-sum{font-weight:700}.split-sum.bad{color:#b91c1c}'+
+'@media(max-width:700px){.bud-row{grid-template-columns:1fr}}'+
+'</style>');
+const budKinds=[['payroll','عمالة'],['materials','خامات'],['general','مصاريف']];
+const budTotal=b=>sum(budKinds,([k])=>b?.[k]??0);
+function budgetRows(j,m=metrics(j)){
+ if(!j.budget||!budTotal(j.budget))return [];
+ return [...budKinds,['total','الإجمالي']].map(([k,l])=>{
+  const plan=k==='total'?budTotal(j.budget):(j.budget[k]??0),spent=k==='total'?m.weekly.total:m.weekly[k];
+  const pct=plan?Math.round(spent*100/plan):(spent?999:0);
+  return {k,l,plan,spent,pct,tone:pct>100?'over':pct>=80?'warn':'ok'};
+ }).filter(r=>r.plan||r.spent);
+}
+function budgetMarkup(j,m=metrics(j),withButton=true){
+ const rows=budgetRows(j,m);
+ const btn=withButton?button(rows.length?'تعديل الميزانية':'حط ميزانية للشغلانة','budgetEdit',j.id):'';
+ if(!rows.length)return '<div class="bar"><p class="muted">مفيش ميزانية متحطة للشغلانة دي. الميزانية بتنبهك قبل ما التكلفة تعدّي المتوقع.</p>'+btn+'</div>';
+ return '<div class="bar"><strong>الميزانية: المتوقع قصاد الفعلي</strong>'+btn+'</div><div class="bud">'+rows.map(r=>'<div class="bud-row '+r.tone+'"><span>'+r.l+'</span><div class="bud-bar"><i style="width:'+Math.min(100,r.pct)+'%"></i></div><small>'+fmt(r.spent)+' من '+(r.plan?fmt(r.plan):'—')+' · <b>'+(r.plan?r.pct+'٪':'من غير ميزانية')+'</b></small></div>').join('')+'</div>';
+}
+function budgetEdit(j){
+ form('ميزانية · '+j.title,[money('payroll','عمالة متوقعة بالجنيه'),money('materials','خامات متوقعة بالجنيه (من غير ضريبة)'),money('general','مصاريف متوقعة بالجنيه (نقل، أكل، مقاول باطن…)')],{payroll:j.budget?.payroll??0,materials:j.budget?.materials??0,general:j.budget?.general??0},row=>{
+  if(!budKinds.every(([k])=>num(row[k]))){alert('اكتب مبالغ صحيحة من غير سالب.');return false;}
+  const next=structuredClone(db),t=next.jobs.find(x=>x.id===j.id);if(!t)return false;
+  const b=Object.fromEntries(budKinds.map(([k])=>[k,row[k]]).filter(([,v])=>v>0));
+  if(Object.keys(b).length)t.budget=b;else delete t.budget;
+  if(!commit(next,false,'ميزانية الشغلانة · '+j.title))return false;
+  render();return true;
+ });
+}
+/* job page: budget block on top of the cost section */
+{
+ const base=render;
+ render=function(){
+  base();
+  if(topTab==='sales'&&current){
+   const j=db.jobs.find(x=>x.id===current),sec=document.querySelector('#detail [data-sec="cost"]');
+   if(j&&sec&&!sec.querySelector('.bud-wrap')){const h=sec.querySelector('.bar');const div=document.createElement('div');div.className='bud-wrap';div.innerHTML=budgetMarkup(j);h?h.after(div):sec.prepend(div);}
+  }
+  if(topTab==='today'){
+   const v=document.querySelector('.desk-view'),j=deskState.sel&&db.jobs.find(x=>x.id===deskState.sel);
+   const costH=v&&[...v.querySelectorAll('h3')].find(h=>h.textContent==='التكاليف');
+   if(j&&costH&&!v.querySelector('.bud-wrap')){const div=document.createElement('div');div.className='bud-wrap';div.innerHTML=budgetMarkup(j,metrics(j),false);costH.after(div);}
+  }
+  if(topTab==='weekly'&&weekCategory==='payroll'&&dayValid(weekSelected))splitPanel();
+ };
+}
+/* weekly labor split */
+function splitPanel(){
+ const w=gridWeek(db,weekSelected);if(!w||document.querySelector('.split-panel'))return;
+ const doc=w.docs.payroll,pool=sum(doc.rows.filter(r=>!r.job),r=>earned('payroll',r));
+ const jobs=db.jobs.filter(j=>qState(j)!=='parked'&&!j.done&&(j.po||['verbal','formal'].includes(qState(j))||(doc.split??[]).some(q=>q.job===j.id)));
+ const cur=new Map((doc.split??[]).map(q=>[q.job,q.pct]));
+ const total=sum([...cur.values()],x=>x);
+ const sec=document.createElement('section');sec.className='panel split-panel';
+ sec.innerHTML='<div class="bar"><h2>توزيع عمالة الأسبوع على الشغلانات</h2>'+(doc.closed?mark('مقفول','good'):'')+'</div>'+
+  '<p class="muted">إجمالي اليوميات اللي مش متربطة بشغلانة: <b>'+fmt(pool)+'</b>. اكتب نسبة تقريبية لكل شغلانة اشتغلوا فيها الأسبوع ده، والباقي بيتحسب مصاريف عامة على الورشة.</p>'+
+  (jobs.length?'<form id="split-form">'+columns(['الشغلانة','النسبة ٪','نصيبها'],jobs.map(j=>[esc((co(j)==='WELDX'?'ويلدكس':'إنجينوكس')+' · '+jobLabel(j)),'<input type="number" min="0" max="100" step="0.5" name="'+esc(j.id)+'" value="'+((cur.get(j.id)??0)/100||'')+'"'+(doc.closed?' disabled':'')+'>',fmt(Math.round(pool*(cur.get(j.id)??0)/10000))]))+
+  '<p>الموزّع: <span class="split-sum'+(total>10000?' bad':'')+'">'+(total/100)+'٪</span> · على الورشة (عام): '+(Math.max(0,10000-total)/100)+'٪</p>'+(doc.closed?'':'<button type="submit" class="primary">حفظ التوزيع</button>')+'</form>':'<p class="muted">مفيش شغلانات شغالة (عليها PO أو موافقة) عشان توزع عليها.</p>');
+ $('app').appendChild(sec);
+}
+function saveSplit(form){
+ const w=gridWeek(db,weekSelected);if(!w||w.docs.payroll.closed)return;
+ const raw=new FormData(form),split=[];
+ for(const [job,v] of raw.entries()){const x=String(v).trim();if(!x)continue;const n=Number(x);if(!Number.isFinite(n)||n<0||n>100){alert('النسبة لازم تكون من 0 لـ 100.');return;}const pct=Math.round(n*100);if(pct>0)split.push({job,pct});}
+ if(sum(split,q=>q.pct)>10000){alert('مجموع النسب أكبر من 100٪.');return;}
+ updateDoc(doc=>{if(doc.closed)return false;if(split.length)doc.split=split;else delete doc.split;return true;})&&render();
+}
+document.addEventListener('submit',e=>{if(e.target.id!=='split-form')return;e.preventDefault();saveSplit(e.target);},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action="budgetEdit"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const j=db.jobs.find(x=>x.id===b.dataset.id);if(j)budgetEdit(j);},true);
+/* alerts: budget at 80% / over */
+{
+ const baseItems=todayItems;
+ todayItems=function(){
+  const items=baseItems();
+  for(const j of db.jobs){
+   const top=budgetRows(j).filter(r=>r.k!=='total'&&r.tone!=='ok').sort((a,b)=>b.pct-a.pct)[0];
+   if(top)items.unshift({tone:top.tone==='over'?'hot':'warn',text:(co(j)==='WELDX'?'ويلدكس':'إنجينوكس')+' · «'+j.title+'»: '+top.l+' وصلت '+top.pct+'٪ من الميزانية ('+fmt(top.spent)+' من '+fmt(top.plan)+')',btn:button('فتح','workAlertOpen',j.id)});
+  }
+  return items;
+ };
+}
+try{render();}catch(e){console.error(e);}
 </script><p class="muted" style="text-align:center;font-size:12px;margin:24px 0 12px">تعليمات تشغيل النظام (لأي حد أو أي AI قبل ما يشتغل): <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/00%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85.md" target="_blank" rel="noopener noreferrer">دليل النظام</a> · <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/System" target="_blank" rel="noopener noreferrer">فولدر System</a></p></html>
