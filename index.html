@@ -1358,7 +1358,7 @@ function workAlertAction(action,id){
 const COMPANY_PREF='enginox-work-active-company-v1';
 function readCompanyPref(){try{const c=localStorage.getItem(COMPANY_PREF);if(companies.includes(c))return c;}catch{}return 'ENGINOX';}
 function saveCompanyPref(c){try{localStorage.setItem(COMPANY_PREF,c);}catch{}}
-const valid=d=>d?.version===1&&validWeekly(d)&&validWorkforce(d)&&validLoans(d)&&validTaxMoves(d)&&validReports(d)&&validPartners(d)&&validAnnualPartnerLedgers(d)&&validSalesArchives(d)&&Array.isArray(d.jobs)&&new Set(d.jobs.map(j=>j?.id)).size===d.jobs.length&&d.jobs.every(j=>
+const valid=d=>d?.version===1&&validDocs(d)&&validWeekly(d)&&validWorkforce(d)&&validLoans(d)&&validTaxMoves(d)&&validReports(d)&&validPartners(d)&&validAnnualPartnerLedgers(d)&&validSalesArchives(d)&&Array.isArray(d.jobs)&&new Set(d.jobs.map(j=>j?.id)).size===d.jobs.length&&d.jobs.every(j=>
  j&&[j.id,j.title,j.client,j.contact,j.po,j.done].every(str)&&(j.site===undefined||str(j.site))&&(j.folderUrl===undefined||str(j.folderUrl))&&j.title&&j.client&&stages.includes(j.stage)&&num(j.amount)&&validMeta(j)&&validUrgent(j)&&(j.quoteCreated===undefined||dayValid(j.quoteCreated))
  &&(j.budget===undefined||!!j.budget&&typeof j.budget==='object'&&Object.entries(j.budget).every(([k,v])=>['payroll','materials','general'].includes(k)&&num(v)))
  &&['invoices','receipts','costs'].every(k=>Array.isArray(j[k])&&new Set(j[k].map(x=>x?.id)).size===j[k].length)
@@ -3962,6 +3962,7 @@ function deskTicker(){
  const all=sum(['payroll','general','materials'],k=>deskTotals(cur,k)),allPrev=sum(['payroll','general','materials'],k=>deskTotals(prev,k));
  parts.push('<span class="tk-item">إجمالي تكاليف الأسبوع: <b>'+fmt(all)+'</b> · <small>اللي فات</small> '+fmt(allPrev)+'</span>');
  try{const z=partnerFigures(db,LEDGER);parts.push('<span class="tk-item">باقي على العملاء: <b>'+fmt(z.f.receivables)+'</b></span>','<span class="tk-item">مستحقات لسه ما اتدفعتش: <b>'+fmt(z.f.payables)+'</b></span>','<span class="tk-item">المتاح للشريكين: <b>'+fmt(z.available)+'</b></span>');}catch{}
+ try{parts.push(...(window.deskTickerExtra?.()??[]));}catch{}
  const row=parts.join('');
  return '<div class="desk-ticker" aria-label="ملخص سريع"><span class="tk-label">ملخص سريع</span><div class="tk-view"><div class="tk-track">'+row+row+'</div></div></div>';
 }
@@ -4170,5 +4171,95 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action="bu
   return items;
  };
 }
+try{render();}catch(e){console.error(e);}
+
+/* ===== 3.3: cash forecast (next 4 weeks) + papers & certificates expiry ===== */
+document.head.insertAdjacentHTML('beforeend','<style id="fc-css">'+
+'.fc-table td.neg{color:#b91c1c;font-weight:700}.fc-table td.low{color:#b45309;font-weight:700}.fc-note{font-size:.85rem;color:#5b6b7b}'+
+'.docs-panel li{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.45rem .6rem;border:1px solid #e3eaf0;border-radius:8px;margin-bottom:.35rem;background:#fbfdff}'+
+'.docs-panel ul{list-style:none;margin:0;padding:0}.docs-panel .d-exp{color:#b91c1c;font-weight:700}.docs-panel .d-soon{color:#b45309;font-weight:700}.docs-panel .d-ok{color:#15803d}'+
+'</style>');
+
+/* ---------- papers & certificates ---------- */
+function validDocs(d){
+ const x=d?.docExpiry;
+ return x===undefined||Array.isArray(x)&&new Set(x.map(e=>e?.id)).size===x.length&&x.every(e=>e&&str(e.id)&&e.id&&str(e.name)&&e.name.trim()&&dayValid(e.date)&&str(e.note??''));
+}
+const docDays=e=>Math.round((Date.parse(e.date+'T00:00:00Z')-Date.parse(today()+'T00:00:00Z'))/864e5);
+const docTone=e=>{const n=docDays(e);return n<0?'exp':n<=30?'soon':'ok';};
+const knownDocs=[['السجل التجاري – إنجينوكس','2031-11-08','مكتب استثمار بنها'],['البطاقة الضريبية – إنجينوكس','2031-11-23','مأمورية القناطر'],['شهادة تسجيل القيمة المضافة – إنجينوكس','2031-12-01',''],['شهادة كفاءة Hot Work – CPS مصر (طه)','2027-01-06','ComplyWorks · تجديد قبلها']];
+function docsPanel(){
+ const list=(db.docExpiry??[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
+ return '<section class="panel docs-panel"><div class="bar"><h2>📄 الورق والشهادات</h2><div class="group">'+(list.length?'':button('ضيف الورق المعروف','docsSeed'))+primary('إضافة','docAdd')+'</div></div>'+
+  (list.length?'<ul>'+list.map(e=>{const n=docDays(e),t=docTone(e);return '<li><span><b>'+esc(e.name)+'</b>'+(e.note?' <small class="muted">· '+esc(e.note)+'</small>':'')+'</span><span><span class="d-'+t+'">'+esc(fmtDay(e.date))+' · '+(n<0?'منتهي من '+(-n)+' يوم':n===0?'بينتهي النهارده':'باقي '+n+' يوم')+'</span> '+button('تعديل','docEdit',e.id)+dangerBtn('حذف','docDel',e.id)+'</span></li>';}).join('')+'</ul>':'<p class="muted">سجّل تواريخ انتهاء السجل والبطاقة الضريبية والشهادات، والبرنامج هينبهك قبلها بشهر.</p>')+'</section>';
+}
+function docForm(old){
+ form(old?'تعديل · '+old.name:'إضافة ورقة أو شهادة',[F('name','الاسم','text',true),F('date','تاريخ الانتهاء','date',true),F('note','ملاحظة (اختياري)')],old??{},row=>{
+  if(!row.name||!dayValid(row.date)){alert('اكتب الاسم وتاريخ صحيح.');return false;}
+  const next=structuredClone(db),list=(next.docExpiry??=[]),e={id:old?.id??uid(),name:row.name,date:row.date,note:row.note??''};
+  const i=list.findIndex(x=>x.id===e.id);if(i>=0)list[i]=e;else list.push(e);
+  if(!commit(next,false,'ورق وشهادات: '+e.name))return false;render();return true;
+ });
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action="docAdd"],[data-action="docEdit"],[data-action="docDel"],[data-action="docsSeed"]');if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();const a=b.dataset.action,old=(db.docExpiry??[]).find(x=>x.id===b.dataset.id);
+ if(a==='docAdd')docForm(null);
+ else if(a==='docEdit'&&old)docForm(old);
+ else if(a==='docDel'&&old){if(!confirm('تمسح «'+old.name+'» من المتابعة؟'))return;const next=structuredClone(db);next.docExpiry=next.docExpiry.filter(x=>x.id!==old.id);if(commit(next,false,'حذف متابعة: '+old.name))render();}
+ else if(a==='docsSeed'){const next=structuredClone(db);next.docExpiry=[...(next.docExpiry??[]),...knownDocs.map(([name,date,note])=>({id:uid(),name,date,note}))];if(commit(next,false,'إضافة تواريخ الورق المعروفة'))render();}
+},true);
+{
+ const baseItems=todayItems;
+ todayItems=function(){
+  const items=baseItems();
+  for(const d of (db.docExpiry??[]).filter(x=>docTone(x)!=='ok').sort((a,b)=>a.date.localeCompare(b.date))){const n=docDays(d);items.unshift({tone:n<0?'hot':'warn',text:'📄 «'+d.name+'» '+(n<0?'منتهي من '+(-n)+' يوم':'بينتهي '+fmtDay(d.date)+' (باقي '+n+' يوم)')+' — جدّده',btn:button('الورق','docsGo')});}
+  return items;
+ };
+}
+
+/* ---------- cash forecast ---------- */
+function cashForecast(weeks=4){
+ const z=partnerFigures(db,LEDGER),t=today(),cur=weekOf(t),cats=['payroll','materials','general'];
+ const past=[1,2,3,4].map(i=>moveDay(cur,-7*i)).filter(s=>companyWeeks(db,LEDGER).some(w=>w.start===s&&weekHasRows(w)));
+ const base=past.length?past:[cur];
+ const avg=Math.round(sum(base,s=>sum(cats,k=>deskTotals(s,k)))/base.length);
+ const thisWeekSoFar=sum(cats,k=>deskTotals(cur,k));
+ const open=[];let overdue=0;
+ for(const j of db.jobs)for(const i of metrics(j).inv)if(i.balance>0){
+  const due=i.due||moveDay(i.date,30);
+  if(due<t)overdue+=i.balance;else open.push({due,amount:i.balance,label:i.ref+' · '+j.client});
+ }
+ let bal=z.cash;const rows=[];
+ for(let n=0;n<weeks;n++){
+  const start=moveDay(cur,7*n),end=moveDay(start,6);
+  const inflow=sum(open.filter(x=>x.due>=start&&x.due<=end),x=>x.amount);
+  const outflow=(n===0?Math.max(0,avg-thisWeekSoFar)+Math.max(0,z.f.payables):avg);
+  bal+=inflow-outflow;
+  rows.push({start,end,inflow,outflow,bal,ins:open.filter(x=>x.due>=start&&x.due<=end)});
+ }
+ return {now:z.cash,capital:z.capital,avg,overdue,rows,basis:base.length,later:sum(open.filter(x=>x.due>moveDay(cur,7*weeks-1)),x=>x.amount)};
+}
+function forecastPanel(){
+ const f=cashForecast();
+ const cls=v=>v<0?'neg':v<f.capital?'low':'';
+ return '<section class="panel"><div class="bar"><h2>📈 توقع الكاش للأربع أسابيع الجاية</h2></div>'+
+  cards([['الرصيد دلوقتي',fmt(f.now)],['متوسط الصرف الأسبوعي',fmt(f.avg)],['فواتير متأخرة (مش محسوبة)',fmt(f.overdue)],['الرصيد المتوقع بعد 4 أسابيع',fmt(f.rows.at(-1).bal)]])+
+  '<div class="fc-table">'+columns(['الأسبوع','داخل متوقع (فواتير مستحقة)','خارج متوقع','الرصيد آخر الأسبوع'],f.rows.map(r=>[esc(fmtDay(r.start)+' – '+fmtDay(r.end)),r.inflow?fmt(r.inflow)+'<br><small class="muted">'+r.ins.map(x=>esc(x.label)).join('، ')+'</small>':'—',fmt(r.outflow),'<span class="'+cls(r.bal)+'">'+fmt(r.bal)+'</span>']))+'</div>'+
+  '<p class="fc-note">الخارج = متوسط صرف آخر '+f.basis+' أسبوع (صنايعية + خامات + مصاريف)، والأسبوع الحالي فيه كمان المستحقات اللي لسه ما اتدفعتش. الداخل = الفواتير اللي ميعاد استحقاقها في الأسبوع (من غير تاريخ استحقاق = بعد 30 يوم من الفاتورة). الفواتير المتأخرة مش محسوبة لحد ما تتحصل. اللون البرتقالي = الرصيد تحت رأس المال، والأحمر = بالسالب.</p>'+
+  (f.later?'<p class="fc-note">وفيه '+fmt(f.later)+' فواتير مستحقة بعد الأربع أسابيع.</p>':'')+'</section>';
+}
+
+/* placement: cash tab (summary page) + desk; ticker gets the 4-week figure */
+{
+ const base=render;
+ render=function(){
+  base();
+  if(topTab==='cash'&&!partnerKeys.includes(partnerSelected)&&!document.querySelector('.fc-table')){$('app').insertAdjacentHTML('beforeend',forecastPanel());}
+  if(topTab==='today'&&!document.querySelector('.docs-panel')){const b=document.querySelector('.desk-bottom');if(b)b.insertAdjacentHTML('afterend',docsPanel());}
+ };
+}
+window.deskTickerExtra=()=>{const f=cashForecast();return ['<span class="tk-item">الرصيد المتوقع بعد 4 أسابيع: <b>'+fmt(f.rows.at(-1).bal)+'</b></span>'];};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action="docsGo"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();topTab='today';render();document.querySelector('.docs-panel')?.scrollIntoView({behavior:'smooth',block:'center'});},true);
 try{render();}catch(e){console.error(e);}
 </script><p class="muted" style="text-align:center;font-size:12px;margin:24px 0 12px">تعليمات تشغيل النظام (لأي حد أو أي AI قبل ما يشتغل): <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/00%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85.md" target="_blank" rel="noopener noreferrer">دليل النظام</a> · <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/System" target="_blank" rel="noopener noreferrer">فولدر System</a></p></html>
