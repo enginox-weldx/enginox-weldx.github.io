@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.0 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.1 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -547,7 +547,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.0</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.1</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -647,7 +647,22 @@ const validWorkforce=d=>d.workers===undefined||Array.isArray(d.workers)&&d.worke
 const dayRecordValid=r=>r&&num(r.rate)&&r.rate>0&&Object.hasOwn(allowanceTypes,r.allowanceKind)&&num(r.allowanceAmount)&&num(r.fallbackAllowance)&&str(r.allowanceLabel)&&typeof r.eligible==='boolean'&&str(r.time)&&str(r.site)&&str(r.sourceName)&&str(r.approved);
 const attendanceRowValid=r=> (r.workerId===undefined||str(r.workerId)&&r.workerId.length>0)&&
  (r.dailyInputs===undefined||r.dailyInputs&&typeof r.dailyInputs==='object'&&!Array.isArray(r.dailyInputs)&&Object.entries(r.dailyInputs).every(([k,s])=>/^d[0-6]$/.test(k)&&dayRecordValid(s)&&(s.blank===undefined||typeof s.blank==='boolean'&&(!s.blank||r[k]===0))));
+/* ===== payroll 3.0 formula: lives here (not in the payroll-3 script) so saved data is checked with it while loading ===== */
+function p3Units(r){return sum(workdays.map((_,i)=>r['d'+i]),x=>x);}
+function p3Present(r){return workdays.filter((_,i)=>r['d'+i]>0).length;}
+function p3Parts(r){
+ const p=r.pay,rate=r.rate,present=p3Present(r);
+ const wage=Math.round(p3Units(r)*rate/100);
+ const allowance=p.allowOn?present*p.allow:0;
+ const carryIn=p.carryIn?.amount??0,carryOut=p.carryOut?.amount??0;
+ const short=Math.round(p.shortDays*rate/100)+p.shortAmt+carryIn;
+ const bonus=Math.round(p.bonusDays*rate/100)+p.bonusAmt;
+ const t=p.tr,transport=t.mode==='perDay'?t.perDay*present:t.mode==='days'?Math.round(t.perDay*t.days/100):t.mode==='amount'?t.amount:0;
+ const deduction=r.deduction;
+ return {wage,allowance,short,bonus,transport,deduction,carryIn,carryOut,present,units:p3Units(r),due:wage+allowance+short+bonus+transport-deduction-carryOut};
+}
 function payrollTotal(r){
+ if(r?.pay?.v===2)return Math.max(0,p3Parts(r).due);
  let direct=0,directDays=0,snapshotPay=0,weeklyAllowance=0,weeklyFound=false;
  workdays.forEach((_,i)=>{
   const key='d'+i,n=r[key],x=r.dailyInputs?.[key];
@@ -4368,24 +4383,9 @@ try{render();}catch(e){console.error(e);}
  Data: each payroll row keeps its old fields untouched and gets row.pay (v:2). The old numbers are kept in row.pay.legacy.
  Old rows without row.pay are still computed by the old formula, so nothing changes until a row is converted. */
 const P3={src:{manual:'إنت',paste:'لصق',ai:'AI',wa:'واتساب',old:'قبل التحديث'}};
-const p3Units=r=>sum(workdays.map((_,i)=>r['d'+i]),x=>x);
-const p3Present=r=>workdays.filter((_,i)=>r['d'+i]>0).length;
 const p3Worker=r=>(db.workers??[]).find(w=>w.id===r.workerId);
-function p3Parts(r){
- const p=r.pay,rate=r.rate,present=p3Present(r);
- const wage=Math.round(p3Units(r)*rate/100);
- const allowance=p.allowOn?present*p.allow:0;
- const short=Math.round(p.shortDays*rate/100)+p.shortAmt;
- const bonus=Math.round(p.bonusDays*rate/100)+p.bonusAmt;
- const t=p.tr,transport=t.mode==='perDay'?t.perDay*present:t.mode==='days'?Math.round(t.perDay*t.days/100):t.mode==='amount'?t.amount:0;
- const deduction=r.deduction;
- return {wage,allowance,short,bonus,transport,deduction,present,units:p3Units(r),due:wage+allowance+short+bonus+transport-deduction};
-}
-{
- const legacyTotal=payrollTotal;
- P3.legacyTotal=legacyTotal;
- payrollTotal=function(r){return r?.pay?.v===2?Math.max(0,p3Parts(r).due):legacyTotal(r);};
-}
+/* payrollTotal + p3Parts are in the main script (rows with pay.v===2 use the 3.0 formula); this is the old formula, for before/after */
+P3.legacyTotal=r=>payrollTotal({...r,pay:undefined});
 const p3ValidPay=p=>p&&p.v===2&&typeof p.allowOn==='boolean'&&['allow','shortDays','shortAmt','bonusDays','bonusAmt'].every(k=>num(p[k]))&&p.tr&&['none','perDay','days','amount'].includes(p.tr.mode)&&['perDay','days','amount'].every(k=>num(p.tr[k]))&&p.src&&typeof p.src==='object';
 /* new empty pay block for a row (new worker this week) */
 function p3NewPay(r,w=p3Worker(r)){
@@ -4477,12 +4477,12 @@ payrollGrid=function(w){
    x?edit(p3Money(x.transport),'tr'):'—',
    '<b>'+(row?payStr(payrollTotal(row)):'—')+'</b>',
    row?(paidAll?weekBtn(payStr(paidAll),'weekPayments',id):'0')+(!closed?' '+weekBtn('+','gridAdvance',id):''):'—',
-   '<b>'+(row?payStr(payrollTotal(row)-paidAll):'—')+'</b>',
+   '<b>'+(row?payStr(payrollTotal(row)-paidAll):'—')+'</b>'+(x?.carryOut?'<small class="grid-role">اترحّل '+payStr(x.carryOut)+' للأسبوع اللي بعده</small>':''),
    row?gridActions3(row,closed):''];
  });
- const tools=closed?'':primary('📋 استيراد حضور يوم','p3Import')+weekBtn('📨 مراجعة اليوم للمشرف','p3Daily')+weekBtn('إضافة صنايعي','gridNewWorker');
+ const tools=(closed?'':primary('📋 استيراد حضور يوم','p3Import')+weekBtn('📨 مراجعة اليوم للمشرف','p3Daily')+weekBtn('إضافة صنايعي','gridNewWorker'))+weekBtn('🧾 سركي الصنايعية','p3Slips')+(sum(doc.rows,r=>payrollTotal(r)-rowPaid(r))>0?primary('💵 صرف المرتبات','p3PayAll'):'');
  $('app').innerHTML='<div class="intro grid-intro"><small>'+companyText()+' · المرتبات</small><div class="bar"><h1>كشف المرتبات الأسبوعي</h1><div class="group">'+weekBtn('الأسبوع الحالي','gridCurrent')+weekBtn('🗂️ مكتبة الأسابيع','weekBack')+'</div></div><p><b>'+esc(weekLabel(w.start))+'</b> · الأسبوع من الجمعة للخميس</p><div class="group">'+tabs+'</div></div>'+
- (P3.migrated?'<p class="safety-bar">اتحوّل الكشف للنظام الجديد: كل مبلغ في المستحق ليه خانة ظاهرة. الأرقام القديمة محفوظة جوه كل صف. '+weekBtn('قبل وبعد','p3Compare')+'</p>':'')+
+ p3CarryBar(w)+(P3.migrated?'<p class="safety-bar">اتحوّل الكشف للنظام الجديد: كل مبلغ في المستحق ليه خانة ظاهرة. الأرقام القديمة محفوظة جوه كل صف. '+weekBtn('قبل وبعد','p3Compare')+'</p>':'')+
  '<section class="panel payroll-grid p3"><div class="bar"><h2>الحضور والمرتبات '+mark(closed?'مقفول':'مفتوح',closed?'good':'warn')+'</h2><div class="group grid-tools">'+tools+weekBtn('دليل الصنايعية','gridDirectory')+'</div></div>'+
  (closed?'<p>الأسبوع مقفول. علشان تعدّل فيه اضغط «فتح الأسبوع للتعديل» تحت، ولما تقفله تاني الـPDF الجديد هيحل مكان القديم.</p>':'<p>اكتب في خانة اليوم: <b>1</b> يوم، <b>1.5</b> يوم + نص سهر، <b>2</b> يوم + سهر يوم، <b>0</b> غياب، والفاضي = لسه ما اتسجلش. اضغط على أي رقم في الأعمدة (اليومية، البدل، عجز، خصم، مكافأة، مواصلات) علشان تعدّله.</p>')+
  (rows.length?'<div class="grid-toolbar"><div class="grid-mini"><input id="p3-search" class="grid-search" type="search" placeholder="ابحث بالاسم أو المهنة" value="'+esc(p3Query)+'"><small id="grid-visible" data-total="'+rows.length+'">ظاهر '+rows.length+' من '+rows.length+'</small></div><span class="muted">المبالغ بالجنيه</span></div>':'')+
@@ -4797,9 +4797,26 @@ async function p3ReviewPDF(){
 }
 
 /* ---------- close / reopen ---------- */
-async function p3CloseWeek(start=weekSelected){
+function p3Warnings(w){
+ const out=[],doc=w.docs.payroll,last=moveDay(w.start,6)<today()?6:workdays.findIndex((_,i)=>moveDay(w.start,i)===today());
+ const prev=companyWeeks(db,LEDGER).find(x=>x.start===moveDay(w.start,-7));
+ for(const r of doc.rows){
+  if(r.pay?.v!==2)continue;
+  const blank=workdays.map((d,i)=>i<=last&&p3Cell(r,'d'+i)===''?d:'').filter(Boolean);
+  const any=workdays.some((_,i)=>r['d'+i]>0);
+  if(any&&blank.length)out.push(r.label+': أيام لسه فاضية (مش حضور ولا غياب) — '+blank.join('، '));
+  const big=workdays.map((d,i)=>r['d'+i]>200?d+' = '+r['d'+i]/100:'').filter(Boolean);
+  if(big.length)out.push(r.label+': رقم كبير في يوم واحد — '+big.join('، '));
+  const pr=prev?.docs.payroll.rows.find(x=>x.workerId&&x.workerId===r.workerId),now=payrollTotal(r),was=pr?payrollTotal(pr):0;
+  if(was>0&&now>was*1.5&&now-was>=50000)out.push(r.label+': مستحقه '+payStr(now)+' والأسبوع اللي فات كان '+payStr(was));
+  if(p3Parts(r).deduction>0&&!r.note)out.push(r.label+': عليه خصم '+payStr(r.deduction)+' من غير سبب مكتوب');
+ }
+ return out;
+}
+async function p3CloseWeek(start=weekSelected,checked=false){
  const w=gridWeek(db,start);
  if(!w||!weekHasRows(w)){alert('الأسبوع ده فاضي، مفيش حاجة تتقفل.');return;}
+ if(!checked){const warn=p3Warnings(w);if(warn.length){p3Dialog('⚠️ راجع دول قبل التقفيل','<p>لقيت '+warn.length+' حاجة تستاهل تبص عليها:</p><ul class="p3-warns">'+warn.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="muted">لو كله تمام دوس «قفل برضه».</p>',{ok:'قفل برضه',onOk:()=>{setTimeout(()=>void p3CloseWeek(start,true),0);}});return;}}
  const t=weekTotals(w),again=w.docs.payroll.events.some(e=>e.action==='قفل');
  if(!confirm('قفل أسبوع '+fmtDay(start)+' – '+fmtDay(moveDay(start,6))+'؟\n'+t.map(x=>'• '+weekCats[x.k]+': مستحق '+fmt(x.due)+' · مدفوع '+fmt(x.paid)).join('\n')+'\n\nهيتعمل PDF ويتحفظ في الأرشيف'+(again?' مكان النسخة القديمة.':'.')))return;
  const next=structuredClone(db),nw=companyWeeks(next,LEDGER).find(x=>x.start===start);
@@ -4848,6 +4865,138 @@ function p3Compare(){
  p3Dialog('قبل وبعد التحويل',rows.length?columns(['الأسبوع','الصنايعي','المستحق القديم','المستحق دلوقتي','الفرق'],rows)+'<p class="muted">الفرق جاي من البدل اللي ما كانش بيتحسب على الأيام اللي اتكتبت باليد. الأيام المرحّلة بقت «عجز» ظاهر، والمواصلات بقت في خانتها.</p>':'<p>مفيش صفوف اتحولت.</p>',{wide:true});
 }
 
+/* ---------- what's left from last week → «عجز» this week (moves the debt, doesn't pay it twice) ---------- */
+function p3PrevLeft(w){
+ const prev=companyWeeks(db,LEDGER).find(x=>x.start===moveDay(w.start,-7));
+ if(!prev)return {prev:null,list:[]};
+ const list=prev.docs.payroll.rows.filter(r=>r.workerId&&r.pay?.v===2&&!r.pay.carryOut).map(r=>({r,left:payrollTotal(r)-rowPaid(r)})).filter(x=>x.left>0);
+ return {prev,list};
+}
+function p3CarryBar(w){
+ if(w.docs.payroll.closed)return '';
+ const moved=w.docs.payroll.rows.filter(r=>r.pay?.carryIn);
+ if(moved.length)return '<p class="safety-bar">اترحّل باقي الأسبوع اللي فات لـ'+moved.length+' صنايعي في خانة «عجز» ('+payStr(sum(moved,r=>r.pay.carryIn.amount))+' ج). '+weekBtn('تراجع عن الترحيل','p3Uncarry')+'</p>';
+ const {list}=p3PrevLeft(w);
+ if(!list.length)return '';
+ return '<p class="safety-bar loan-bar">فيه '+list.length+' صنايعي ليهم باقي من الأسبوع اللي فات ما اتصرفش ('+payStr(sum(list,x=>x.left))+' ج): '+esc(list.slice(0,6).map(x=>x.r.label+' '+payStr(x.left)).join('، '))+(list.length>6?'…':'')+'. '+primary('نزّلهم «عجز» الأسبوع ده','p3Carry')+'</p>';
+}
+function p3Carry(){
+ const w=viewWeek();if(!w||w.docs.payroll.closed)return;
+ const {prev,list}=p3PrevLeft(w);if(!list.length)return;
+ if(!confirm('ترحيل باقي الأسبوع اللي فات ('+payStr(sum(list,x=>x.left))+' ج لـ'+list.length+' صنايعي) لخانة «عجز» في الأسبوع ده؟\nالمبلغ هيتشال من باقي الأسبوع اللي فات ويتضاف هنا، فمش هيتحسب مرتين.'))return;
+ const next=structuredClone(db),pw=companyWeeks(next,LEDGER).find(x=>x.start===prev.start),nw=p3Week(next,w.start);
+ for(const {r,left} of list){
+  const person=crew(next,LEDGER).find(p=>p.id===r.workerId);if(!person)continue;
+  const src=pw.docs.payroll.rows.find(x=>x.id===r.id),row=p3RowFor(nw.docs.payroll,person);if(!row.date)row.date=w.start;
+  src.pay.carryOut={amount:left,to:w.start,at:ts()};
+  row.pay.carryIn={amount:(row.pay.carryIn?.amount??0)+left,from:prev.start,at:ts()};
+ }
+ pw.docs.payroll.updated=ts();nw.docs.payroll.updated=ts();
+ if(commit(next,false,'ترحيل باقي أسبوع '+prev.start+' لعجز أسبوع '+w.start))render();
+}
+function p3Uncarry(){
+ const w=viewWeek();if(!w||w.docs.payroll.closed)return;
+ if(!confirm('ترجّع الترحيل؟ المبالغ هترجع «باقي» في الأسبوع اللي فات وتتشال من عجز الأسبوع ده.'))return;
+ const next=structuredClone(db),nw=p3Week(next,w.start);
+ for(const row of nw.docs.payroll.rows)if(row.pay?.carryIn){
+  const pw=companyWeeks(next,LEDGER).find(x=>x.start===row.pay.carryIn.from);
+  const src=pw?.docs.payroll.rows.find(x=>x.workerId===row.workerId&&x.pay?.carryOut?.to===w.start);
+  if(src)delete src.pay.carryOut;
+  delete row.pay.carryIn;
+  if(payrollTotal(row)<rowPaid(row))return alert('مش هينفع: '+row.label+' قبض جزء من المبلغ المترحّل.');
+ }
+ if(commit(next,false,'تراجع عن ترحيل الباقي لأسبوع '+w.start))render();
+}
+
+/* ---------- pay day: record what each one takes home, in one go ---------- */
+function p3PayAllOpen(){
+ const w=viewWeek();if(!w)return;
+ const rows=w.docs.payroll.rows.map(r=>({r,left:payrollTotal(r)-rowPaid(r)})).filter(x=>x.left>0).sort((a,b)=>a.r.label.localeCompare(b.r.label,'ar'));
+ if(!rows.length){alert('كله قبض.');return;}
+ const body='<div class="p3-two"><label>تاريخ القبض<input type="date" name="date" value="'+today()+'" max="'+today()+'"></label><label>الفلوس خرجت من<select name="account"><option value="direct">رصيد الشركة مباشرة</option><option value="petty">العهدة</option></select></label></div>'+
+  '<p class="muted">علّم على اللي قبض. اللي ما قبضش شيل العلامة، والباقي بتاعه هيفضل «متبقي» وتقدر ترحّله «عجز» الأسبوع الجاي.</p>'+
+  '<div class="scroll"><table class="p3-list"><thead><tr><th><input type="checkbox" id="p3-all" checked></th><th>الصنايعي</th><th>المتبقي (اللي في الظرف)</th></tr></thead><tbody>'+
+  rows.map(x=>'<tr><td><input type="checkbox" name="pay" value="'+esc(x.r.id)+'" checked></td><td>'+esc(x.r.label)+'</td><td><b>'+payStr(x.left)+'</b></td></tr>').join('')+'</tbody></table></div><p id="p3-paysum"></p>';
+ const d=p3Dialog('💵 صرف المرتبات · '+esc(weekLabel(w.start)),body,{ok:'تسجيل القبض',wide:true,onOk:d=>{
+  const date=d.querySelector('[name=date]').value,account=d.querySelector('[name=account]').value;
+  if(!dayValid(date)||date>today())return 'اختار تاريخ صحيح (مش في المستقبل).';
+  const ids=[...d.querySelectorAll('[name=pay]:checked')].map(x=>x.value);if(!ids.length)return 'علّم على صنايعي واحد على الأقل.';
+  const next=structuredClone(db),doc=companyWeeks(next,LEDGER).find(x=>x.start===w.start).docs.payroll;let total=0;
+  for(const id of ids){const r=doc.rows.find(x=>x.id===id),left=payrollTotal(r)-rowPaid(r);if(left>0){r.payments.push({id:uid(),date,kind:'payment',account,amount:left,ref:'قبض أسبوع '+w.start});total+=left;}}
+  doc.updated=ts();
+  if(!commit(next,false,'صرف مرتبات أسبوع '+w.start+' · '+ids.length+' صنايعي · '+payStr(total)))return 'ما اتحفظش.';
+  render();$('notice').textContent='اتسجل قبض '+ids.length+' صنايعي بإجمالي '+fmt(total)+'.';
+ }});
+ const upd=()=>{const ids=new Set([...d.querySelectorAll('[name=pay]:checked')].map(x=>x.value));$('p3-paysum').innerHTML='هيتسجل قبض <b>'+ids.size+'</b> صنايعي بإجمالي <b>'+payStr(sum(rows.filter(x=>ids.has(x.r.id)),x=>x.left))+'</b> ج.';};
+ d.addEventListener('change',e=>{if(e.target.id==='p3-all')d.querySelectorAll('[name=pay]').forEach(x=>{x.checked=e.target.checked;});upd();});upd();
+}
+
+/* ---------- payslip (سركي) per worker: 4 on an A4 page, cut and put each one in its envelope ---------- */
+P3.slipData=function(w,r){
+ const x=p3Parts(r),p=r.pay,paid=r.payments,adv=paid.filter(v=>v.kind==='advance'),pay=paid.filter(v=>v.kind==='payment');
+ const lines=[['الأجر',x.units/100+' يومية × '+payStr(r.rate),x.wage]];
+ if(x.allowance)lines.push(['البدل',x.present+' يوم حضور × '+payStr(p.allow),x.allowance]);
+ if(x.short)lines.push(['عجز (فلوس ليك من قبل كده)',[p.shortDays?p.shortDays/100+' يوم':'',p.shortAmt?payStr(p.shortAmt)+' ج':'',x.carryIn?'باقي الأسبوع اللي فات '+payStr(x.carryIn):''].filter(Boolean).join(' + '),x.short]);
+ if(x.bonus)lines.push(['مكافأة',[p.bonusDays?p.bonusDays/100+' يوم':'',p.bonusAmt?payStr(p.bonusAmt)+' ج':''].filter(Boolean).join(' + '),x.bonus]);
+ if(x.transport)lines.push(['مواصلات',p.tr.mode==='perDay'?x.present+' يوم × '+payStr(p.tr.perDay):p.tr.mode==='days'?p.tr.days/100+' يوم × '+payStr(p.tr.perDay):'مبلغ',x.transport]);
+ if(x.deduction)lines.push(['خصم',r.note||'',-x.deduction]);
+ if(x.carryOut)lines.push(['اترحّل للأسبوع الجاي','',-x.carryOut]);
+ const due=payrollTotal(r),out=[];
+ if(adv.length)out.push(['سلف خدتها الأسبوع ده',adv.map(v=>fmtDay(v.date)).join('، '),-sum(adv,v=>v.amount)]);
+ if(r.loanRepay)out.push(['قسط سلفة','',-r.loanRepay]);
+ if(pay.length)out.push(['اتصرف قبل كده',pay.map(v=>fmtDay(v.date)).join('، '),-sum(pay,v=>v.amount)]);
+ const loanLeft=r.workerId?loanBalance(db,w.company,r.workerId,w.start):0;
+ return {lines,due,out,net:due-sum(adv,v=>v.amount)-(r.loanRepay??0),paidAll:rowPaid(r),loanLeft,days:workdays.map((_,i)=>p3Cell(r,'d'+i))};
+};
+P3.paintSlip=function(g,X,Y,W,H,w,r){
+ const s=P3.slipData(w,r);
+ const rect=(x,y,ww,hh,c)=>{g.fillStyle=c;g.fillRect(x,y,ww,hh);};
+ const txt=(v,x,y,{size=19,bold=false,color='#172a43',align='right',max}={})=>{const t=String(v);g.font=(bold?'700 ':'400 ')+size+'px "Work Arabic", Tahoma, Arial, sans-serif';g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.direction=/[؀-ۿ]/.test(t)?'rtl':'ltr';max?g.fillText(t,x,y,max):g.fillText(t,x,y);};
+ g.save();g.setLineDash([10,8]);g.strokeStyle='#9aa9b8';g.lineWidth=2;g.strokeRect(X+6,Y+6,W-12,H-12);g.restore();
+ const R=X+W-30,L=X+30;let y=Y+36;
+ txt('إنجينوكس + ويلدكس · سركي القبض',R,y,{size:18,color:'#21578f',bold:true});txt(fmtDay(w.start)+' – '+fmtDay(moveDay(w.start,6)),L,y,{size:17,align:'left',color:'#415570'});
+ y+=38;txt(r.label,R,y,{size:28,bold:true});txt(r.ref+' · اليومية '+payStr(r.rate),L,y,{size:18,align:'left',color:'#415570'});
+ y+=36;const cw=(R-L)/7;
+ rect(L,y-16,R-L,32,'#eef4f9');rect(L,y+16,R-L,32,'#fff');
+ shortDays.forEach((d,i)=>{const cx=R-cw*i-cw/2;txt(d,cx,y,{size:16,align:'center',bold:true});txt(s.days[i]===''?'-':s.days[i]==='0'?'غ':s.days[i],cx,y+32,{size:19,align:'center'});});
+ g.strokeStyle='#d5e0ea';g.lineWidth=1;g.strokeRect(L,y-16,R-L,64);
+ y+=72;
+ const row=(a,b,v,{bold=false,color='#172a43',bg}={})=>{if(bg)rect(L,y-15,R-L,30,bg);txt(a,R-8,y,{size:18,bold});txt(b,R-250,y,{size:15,color:'#5b6b7b',max:R-L-420});txt((v<0?'− ':'')+payStr(Math.abs(v)),L+8,y,{size:18,align:'left',bold,color});y+=30;};
+ for(const [a,b,v] of s.lines)row(a,b,v,{color:v<0?'#a12d32':'#172a43'});
+ g.strokeStyle='#182f4e';g.lineWidth=2;g.beginPath();g.moveTo(L,y-14);g.lineTo(R,y-14);g.stroke();y+=2;
+ row('المستحق','',s.due,{bold:true});
+ for(const [a,b,v] of s.out)row(a,b,v,{color:'#a12d32'});
+ y+=4;row('الصافي في الظرف','',s.due-s.paidAll,{bold:true,bg:'#dbeee4'});
+ if(s.loanLeft>0){txt('باقي عليك سلفة: '+payStr(s.loanLeft)+' ج',R-8,y+4,{size:16,color:'#8a4b00'});}
+ txt('توقيع المستلم: ____________',L,Y+H-28,{size:16,align:'left',color:'#415570'});txt('لو عندك أي ملاحظة على الحساب كلّم المحاسب',R-8,Y+H-28,{size:14,color:'#6a7d94'});
+};
+P3.slipsPdf=async function(w,ids){
+ if(document.fonts){await Promise.all([document.fonts.load('400 20px "Work Arabic"'),document.fonts.load('700 20px "Work Arabic"')]);}
+ const rows=w.docs.payroll.rows.filter(r=>ids.includes(r.id)&&r.pay?.v===2).sort((a,b)=>a.label.localeCompare(b.label,'ar'));
+ const canvas=document.createElement('canvas'),W=1190,H=1684,images=[];canvas.width=W;canvas.height=H;
+ const g=canvas.getContext('2d',{alpha:false});
+ for(let i=0;i<rows.length;i+=3){
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  for(let j=0;j<3;j++)if(rows[i+j])P3.paintSlip(g,0,j*H/3,W,H/3,w,rows[i+j]);
+  const url=canvas.toDataURL('image/jpeg',.92),b=atob(url.split(',')[1]);images.push({data:Uint8Array.from(b,c=>c.charCodeAt(0)),width:W,height:H});
+ }
+ return wrapJpegPdf(images,[595.28,841.89]);
+};
+function p3SlipsOpen(){
+ const w=viewWeek();if(!w)return;
+ const rows=w.docs.payroll.rows.filter(r=>r.pay?.v===2&&payrollTotal(r)>0).sort((a,b)=>a.label.localeCompare(b.label,'ar'));
+ if(!rows.length){alert('مفيش حد ليه مستحق في الأسبوع ده.');return;}
+ const body='<p class="muted">سركي لكل صنايعي فيه أيامه وكل بند (الأجر، البدل، العجز، المكافأة، المواصلات، الخصم، السلف) والصافي اللي في الظرف. كل ورقة A4 فيها 3 سركي، تقصّها وتحط كل واحد في ظرفه.</p>'+
+  '<div class="scroll"><table class="p3-list"><thead><tr><th><input type="checkbox" id="p3-all" checked></th><th>الصنايعي</th><th>المستحق</th></tr></thead><tbody>'+
+  rows.map(r=>'<tr><td><input type="checkbox" name="slip" value="'+esc(r.id)+'" checked></td><td>'+esc(r.label)+'</td><td>'+payStr(payrollTotal(r))+'</td></tr>').join('')+'</tbody></table></div>';
+ const d=p3Dialog('🧾 سركي الصنايعية · '+esc(weekLabel(w.start)),body,{ok:'طباعة PDF',onOk:d=>{
+  const ids=[...d.querySelectorAll('[name=slip]:checked')].map(x=>x.value);if(!ids.length)return 'علّم على صنايعي واحد على الأقل.';
+  $('notice').textContent='بيجهز السركي…';
+  void P3.slipsPdf(w,ids).then(b=>{downloadBlob(b,'Week '+w.start+' - Payslips.pdf');$('notice').textContent='نزل ملف السركي ('+ids.length+' صنايعي).';},()=>{$('notice').textContent='تعذّر عمل ملف السركي.';});
+ }});
+ d.addEventListener('change',e=>{if(e.target.id==='p3-all')d.querySelectorAll('[name=slip]').forEach(x=>{x.checked=e.target.checked;});});
+}
+
 /* ---------- clicks ---------- */
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-p3],[data-action^="p3"]');if(!b)return;
@@ -4867,6 +5016,10 @@ document.addEventListener('click',e=>{
  else if(a==='p3OpenW')p3OpenWeek(id);
  else if(a==='p3CloseW')void p3CloseWeek(id);
  else if(a==='p3PdfW'){const w=gridWeek(db,id);if(w)void P3.pdf(w,weekClosed(w)?'close':'review').then(bl=>downloadBlob(bl,'Week '+id+' - Payroll'+(weekClosed(w)?'':' REVIEW')+'.pdf'));}
+ else if(a==='p3PayAll')p3PayAllOpen();
+ else if(a==='p3Slips')p3SlipsOpen();
+ else if(a==='p3Carry')p3Carry();
+ else if(a==='p3Uncarry')p3Uncarry();
  else if(a==='folder'){void P3.folderUrl().then(u=>{if(u)window.open(u,'_blank','noopener');else alert('افتح OneDrive ← Weekly Accounts.');});}
 },true);
 document.addEventListener('change',e=>{
@@ -4890,6 +5043,7 @@ document.head.insertAdjacentHTML('beforeend','<style id="p3-css">'+
 '.p3-two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.p3-radios{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-bottom:.4rem}.p3-radio{display:flex!important;align-items:center;gap:.35rem}.p3-radio input{width:auto}'+
 '.p3-err{color:#a12d32;font-weight:700;min-height:1em;margin:.2rem 0}.p3-warn{display:block;color:#8a4b00}.p3-bad td{background:#fff5f2}.p3-prev td{white-space:normal;vertical-align:top}.p3-prev select{max-width:12rem}'+
 '.p3-up{color:#1f6b45}.p3-down{color:#a12d32}.p3-wa{align-self:center;padding:.4rem .7rem}.p3-foot{justify-content:flex-start}'+
+'.p3-warns li{margin:.25rem 0}.p3-list td{white-space:normal}.p3-list input[type=checkbox]{width:auto}'+
 '@media(max-width:640px){.p3-two{grid-template-columns:1fr}}'+
 '</style>');
 {const m=document.querySelector('header #demo');if(m)m.hidden=true;}
