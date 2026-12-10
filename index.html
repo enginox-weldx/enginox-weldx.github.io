@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.11 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.12 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.11</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.12</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -4930,11 +4930,11 @@ async function p3CloseWeek(start=weekSelected,checked=false,cat=weekCategory){
   const cw=gridWeek(db,start),files=[];
   for(const k of cats)if(cw.docs[k].rows.length)files.push([p3File(start,k),k==='payroll'?await P3.pdf(cw,'close'):await catPDF(cw,k)]);
   let up=0;
-  for(const [name,blob] of files){let ok=null;try{ok=await P3.upload(blob,start,name);}catch{}if(ok)up++;else downloadBlob(blob,name);}
+  for(const [name,blob] of files){let ok=null;try{ok=await P3.upload(blob,start,name);}catch{}if(ok!=null)up++;else downloadBlob(blob,name);}
   if(up===files.length&&up)msg.push(done+' واتحفظ '+(up>1?up+' ملفات PDF':'الـPDF')+' في '+P3.where()+' ← Week '+start+(again?' (مكان النسخة القديمة)':'')+'.');
   else if(up)msg.push(done+'. '+up+' ملف اتحفظ في الأرشيف، والباقي نزل في Downloads.');
   else msg.push(done+' والـPDF نزل في Downloads'+(window.CLOUD?.test?' (وضع تجربة: مفيش رفع على OneDrive).':' (الرفع على OneDrive ما نجحش دلوقتي).'));
- }catch{msg.push(done+'، بس تعذّر عمل الـPDF. افتحه من مكتبة الأسابيع ونزّله تاني.');}
+ }catch{msg.push(done+'، بس تعذّر عمل الـPDF. افتحه من أرشيف الأسابيع.');}
  $('notice').textContent=msg.join(' ');
 }
 function p3OpenWeek(start=weekSelected,cat=weekCategory){
@@ -4943,7 +4943,7 @@ function p3OpenWeek(start=weekSelected,cat=weekCategory){
  if(!confirm('فتح '+(split?'كشف '+p3CatName[cat]+' لأسبوع':'أسبوع')+' '+fmtDay(start)+' – '+fmtDay(moveDay(start,6))+' للتعديل؟\nلما تخلّص اقفله تاني، والـPDF الجديد هيحل مكان القديم في الأرشيف.'))return;
  const next=structuredClone(db),nw=companyWeeks(next,LEDGER).find(x=>x.start===start);
  for(const k of cats){const d=nw.docs[k];if(d.closed){d.closed=false;d.events.push({action:'إعادة فتح',at:ts()});d.updated=ts();}}
- if(commit(next,false,'فتح '+(split?p3CatName[cat]+' ':'')+'أسبوع '+start+' للتعديل')){weekSelected=start;weekCategory=split?cat:'payroll';topTab='weekly';render();}
+ if(commit(next,false,'فتح '+(split?p3CatName[cat]+' ':'')+'أسبوع '+start+' للتعديل')){weekSelected=start;weekCategory=cat;topTab='weekly';render();}
 }
 closeWeek=()=>p3CloseWeek(weekSelected,false,weekCategory);
 openWeek=()=>p3OpenWeek(weekSelected,weekCategory);
@@ -4962,7 +4962,7 @@ docPDFAction=async function(){
  if(!w.docs[k].rows.length){$('notice').textContent='الكشف فاضي، مفيش حاجة تتحفظ.';return;}
  $('notice').textContent='جاري تجهيز الـPDF…';
  try{const blob=await catPDF(w,k),name=p3File(w.start,k);let ok=null;try{ok=await P3.upload(blob,w.start,name);}catch{}
-  if(ok)$('notice').textContent='الـPDF اتحفظ في '+P3.where()+' ← Week '+w.start+' باسم «'+name+'».';else{downloadBlob(blob,name);$('notice').textContent='الـPDF نزل في Downloads.';}}
+  if(ok!=null)$('notice').textContent='الـPDF اتحفظ في '+P3.where()+' ← Week '+w.start+' باسم «'+name+'».';else{downloadBlob(blob,name);$('notice').textContent='الـPDF نزل في Downloads.';}}
  catch{$('notice').textContent='تعذّر عمل الـPDF.';}
 };
 
@@ -4973,7 +4973,7 @@ payrollArchivePage=function(){
   const state=split?Object.keys(weekCats).map(k=>mark((w.docs[k].closed?'🔒 ':'')+({payroll:'مرتبات',general:'عمومية',materials:'خامات'})[k],w.docs[k].closed?'good':'warn')).join(' '):mark(closed?'🔒 مقفول':'مفتوح',closed?'good':'warn');
   return ['<b>'+esc(weekLabel(w.start))+'</b>'+(w.start===weekOf(today())?' '+mark('الأسبوع الحالي'):''),state,payStr(t.payroll.due),payStr(t.general.due),payStr(t.materials.due),'<b>'+payStr(t.payroll.due+t.general.due+t.materials.due)+'</b>',
    button('فتح','p3Go',w.start)+(split?'':closed?button('فتح للتعديل','p3OpenW',w.start):weekHasRows(w)?button('قفل','p3CloseW',w.start):'')+button('PDF المرتبات','p3PdfW',w.start)];});
- $('app').innerHTML='<div class="intro"><small>إنجينوكس + ويلدكس · المصاريف الأسبوعية</small><div class="bar"><h1>🗂️ مكتبة الأسابيع</h1><div class="group">'+weekBtn('الأسبوع الحالي','gridCurrent')+'<button type="button" data-p3="folder">فتح فولدر الأرشيف</button></div></div><p>كل أسبوع بيبدأ الجمعة. من أسبوع 11-12-2026 كل كشف (المرتبات، العمومية، الخامات) بيتقفل لوحده من صفحته. تقدر تفتح أي كشف قديم وتعدّله، ولما تقفله تاني الـPDF بتاعه بيحل مكان القديم في أرشيف الشركة ← Accounts ← Weekly ← Week (التاريخ).</p></div>'+
+ $('app').innerHTML='<div class="intro"><small>إنجينوكس + ويلدكس · المصاريف الأسبوعية</small><div class="bar"><h1>🗂️ أرشيف الأسابيع</h1><div class="group">'+weekBtn('الأسبوع الحالي','gridCurrent')+'<button type="button" data-p3="folder">فتح فولدر الأرشيف</button></div></div><p>كل أسبوع بيبدأ الجمعة. من أسبوع 11-12-2026 كل كشف (المرتبات، العمومية، الخامات) بيتقفل لوحده من صفحته. تقدر تفتح أي كشف قديم وتعدّله، ولما تقفله تاني الـPDF بتاعه بيحل مكان القديم في أرشيف الشركة ← Accounts ← Weekly ← Week (التاريخ).</p></div>'+
   '<section class="panel">'+(rows.length?columns(['الأسبوع','الحالة','المرتبات','المصاريف العمومية','الخامات','الإجمالي',''],rows):empty('لسه مفيش أسابيع.'))+'</section>';
 };
 
@@ -5695,32 +5695,97 @@ P3.allOpen=function(){
  }});
 };
 P3.allBtn=w=>{const open=Object.keys(weekCats).some(k=>w.docs[k].rows.length&&(!w.docs[k].closed||w.docs[k].rows.some(r=>P3.left(k,r)>0)));return open?primary('✅ تم الدفع وقفل الأسبوع','p3All'):'';};
-/* general / materials page: same toolbar as the payroll sheet */
+/* 3.12: one header for the three sheets — week arrows, «النهارده», «أرشيف الأسابيع», the three tabs, and the green week button */
+P3.sheetHead=function(w,k){
+ const doc=w.docs[k],closed=doc.closed,cur=weekOf(today()),prevW=moveDay(w.start,-7),nextW=moveDay(w.start,7);
+ const tabs=Object.entries(weekCats).map(([key,label])=>'<button data-action="weekCat" data-id="'+key+'" aria-pressed="'+(key===k)+'">'+label+(w.docs[key].closed?' 🔒':'')+'</button>').join('');
+ return '<div class="p3-head"><div class="p3-title"><small>'+companyText()+' · '+p3CatName[k]+'</small><h1>كشف '+p3CatName[k]+' '+mark(closed?'🔒 مقفول':'مفتوح',closed?'good':'warn')+'</h1></div>'+
+  '<div class="p3-weeknav"><button type="button" data-p3="wk" data-id="'+prevW+'" title="الأسبوع اللي فات">›</button><div><b>'+esc(weekLabel(w.start))+'</b><small>'+(w.start===cur?'الأسبوع الحالي':w.start<cur?'أسبوع قديم':'أسبوع جاي')+'</small></div><button type="button" data-p3="wk" data-id="'+nextW+'" title="الأسبوع اللي بعده"'+(nextW>cur?' disabled':'')+'>‹</button>'+(w.start!==cur?'<button type="button" data-p3="wk" data-id="'+cur+'" class="p3-now">النهارده</button>':'')+'<button type="button" data-action="weekBack" class="p3-lib">🗂️ أرشيف الأسابيع</button></div>'+
+  '<div class="p3-cats">'+tabs+'</div><div class="p3-allbar">'+P3.allBtn(w)+'</div></div>';
+};
 {
  const base=docPage;
  docPage=function(w){
   base(w);
   const k=weekCategory,doc=w.docs[k],split=p3Split(w);if(k==='payroll')return;
-  const btn=document.querySelector('#app [data-action="docPDF"]'),grp=btn?.closest('.group');
-  const left=sum(doc.rows,r=>Math.max(0,P3.left(k,r)));
+  const app=$('app');
+  app.querySelector(':scope > .bar')?.remove();
+  const intro=app.querySelector(':scope > .intro');if(intro)intro.outerHTML=P3.sheetHead(w,k);
+  app.querySelector(':scope > .week-bar')?.remove();
+  const btn=app.querySelector('[data-action="docPDF"]'),grp=btn?.closest('.group');
+  const left=sum(doc.rows,r=>Math.max(0,P3.left(k,r))),scope=split?p3CatName[k]:'الأسبوع';
   if(grp)grp.outerHTML='<div class="p3-toolbar" style="flex:1 1 100%"><div class="group">'+(!doc.closed?primary('＋ إضافة بند','weekRow'):'')+(left>0?primary('💵 تم دفع الكل','p3CatPay'):'')+'</div>'+
-   '<div class="group">'+weekBtn('📄 مراجعة PDF','p3CatReview')+(split?(doc.closed?button('🔓 فتح '+p3CatName[k]+' للتعديل','p3OpenCat'):primary('🔒 قفل '+p3CatName[k],'p3CloseCat')):'')+'<details class="p3-more"><summary>⋯</summary><div>'+weekBtn('طباعة الكشف','weekPrint')+'</div></details></div></div>';
-  const intro=document.querySelector('#app .intro .group');if(intro)intro.insertAdjacentHTML('afterend','<div class="p3-allbar">'+P3.allBtn(w)+'</div>');
+   '<div class="group">'+weekBtn('📄 مراجعة PDF','p3CatReview')+(doc.closed?button('🔓 فتح '+scope+' للتعديل','p3OpenCat'):primary('🔒 قفل '+scope,'p3CloseCat'))+'<details class="p3-more"><summary>⋯</summary><div>'+weekBtn('طباعة الكشف','weekPrint')+'</div></details></div></div>';
+  if(doc.closed)app.querySelector('.p3-toolbar')?.insertAdjacentHTML('afterend','<p class="p3-hint">🔒 الكشف مقفول: علشان تعدّل بند دوس «🔓 فتح '+esc(scope)+' للتعديل»، وبعد ما تخلّص اقفله تاني. تسجيل الدفع شغال وهو مقفول.</p>');
+  /* row actions: real buttons */
+  app.querySelectorAll('td [data-action="weekEdit"]').forEach(b=>{b.textContent='✏ تعديل';b.classList.add('p3-rb');});
+  app.querySelectorAll('td [data-action="weekDel"]').forEach(b=>b.classList.add('p3-rb'));
+  app.querySelectorAll('td [data-action="weekPayments"]').forEach(b=>{b.textContent='الدفعات';b.classList.add('p3-rb');});
+  app.querySelectorAll('td [data-action="weekPay"]').forEach(b=>{b.textContent='دفعة جزئية';b.classList.add('p3-rb');b.insertAdjacentHTML('beforebegin','<button type="button" class="primary p3-rb" data-action="p3RowPaid" data-id="'+esc(b.dataset.id)+'">✓ تم الدفع</button>');});
+  app.querySelectorAll('td').forEach(td=>{const l=td.querySelector('[data-action="weekPayments"]');if(l&&!td.querySelector('[data-action="p3RowPaid"]'))l.insertAdjacentHTML('beforebegin','<span class="p3-paid">✓ اتدفع</span>');});
  };
- const baseBar=weekBar;
- weekBar=function(w){
-  if(!p3Split(w)||weekCategory==='payroll')return baseBar(w);
-  const d=w.docs[weekCategory];
-  return '<div class="week-bar'+(d.closed?' is-closed':'')+'"><span>'+(d.closed?'🔒 كشف '+p3CatName[weekCategory]+' مقفول':'كشف '+p3CatName[weekCategory]+' مفتوح')+' · '+Object.keys(weekCats).filter(k=>k!==weekCategory).map(k=>p3CatName[k]+': '+(w.docs[k].closed?'مقفول':'مفتوح')).join(' · ')+'</span></div>';
- };
+ weekBar=function(){return '';};
+}
+P3.rowPaid=function(id){
+ const w=viewWeek(),k=weekCategory;if(!w)return;
+ const r=w.docs[k].rows.find(x=>x.id===id);if(!r)return;
+ const left=P3.left(k,r);if(left<=0)return;
+ if(!confirm('تم دفع «'+r.label+'» بالكامل؟\nالمبلغ: '+fmt(left)+'\nالتاريخ: النهارده · من رصيد الشركة\n\n(لو دفعت جزء بس أو من العهدة، استخدم «دفعة جزئية».)'))return;
+ const next=structuredClone(db),doc=companyWeeks(next,w.company).find(x=>x.start===w.start).docs[k];
+ const x=doc.rows.find(y=>y.id===id);x.payments.push({id:uid(),date:today(),kind:'payment',account:'direct',amount:left,ref:'تم الدفع'});doc.updated=ts();
+ if(commit(next,false,'تم دفع «'+r.label+'» · '+p3CatName[k]+' أسبوع '+w.start+' · '+payStr(left)))render();
+};
+/* the payroll page: same green button + «أرشيف الأسابيع» */
+{
  const baseGrid=payrollGrid;
  payrollGrid=function(...a){
   const out=baseGrid(...a);
-  const w=viewWeek(),head=document.querySelector('#app .p3-head .p3-cats');
-  if(w&&head&&!document.querySelector('#app .p3-allbar'))head.insertAdjacentHTML('afterend','<div class="p3-allbar">'+P3.allBtn(w)+'</div>');
+  const w=viewWeek(),head=document.querySelector('#app .p3-head');
+  if(w&&head&&!head.querySelector('.p3-allbar'))head.insertAdjacentHTML('beforeend','<div class="p3-allbar">'+P3.allBtn(w)+'</div>');
+  const lib=document.querySelector('#app .p3-lib');if(lib)lib.textContent='🗂️ أرشيف الأسابيع';
   return out;
  };
 }
+/* «أرشيف الأسابيع»: the week list + the PDF of each sheet to open */
+P3.weekFile=(start,k)=>'Weekly/Week '+start+'/'+p3File(start,k);
+P3.openSheetPdf=async function(start,k){
+ const w=gridWeek(db,start);if(!w||!w.docs[k].rows.length)return;
+ const closed=w.docs[k].closed,C=window.CLOUD;
+ if(closed&&C?.sp&&!C.test){
+  const tab=window.open('about:blank','_blank');
+  try{
+   let url=await C.folderUrl(P3.weekFile(start,k));
+   if(!url){const blob=k==='payroll'?await P3.pdf(w,'close'):await catPDF(w,k);await P3.upload(blob,start,p3File(start,k));url=await C.folderUrl(P3.weekFile(start,k));}
+   if(url&&tab){tab.location.href=url;return;}
+  }catch{}
+  tab?.close();
+ }
+ const blob=k==='payroll'?await P3.pdf(w,closed?'close':'review'):await catPDF(w,k);
+ downloadBlob(blob,p3File(start,k).replace(/\.pdf$/,closed?'.pdf':' REVIEW.pdf'));
+};
+{
+ const base=payrollArchivePage;
+ payrollArchivePage=function(){
+  base();
+  const app=$('app');
+  app.querySelectorAll('h1').forEach(h=>{if(h.textContent.includes('مكتبة الأسابيع'))h.textContent='🗂️ أرشيف الأسابيع';});
+  const weeks=companyWeeks(db,LEDGER).slice().sort((a,b)=>b.start.localeCompare(a.start));
+  const tbody=app.querySelector('section.panel tbody');if(!tbody)return;
+  const head=app.querySelector('section.panel thead tr');if(head)head.insertAdjacentHTML('beforeend','<th>ملفات PDF</th>');
+  [...tbody.rows].forEach((tr,i)=>{const w=weeks[i];if(!w)return;
+   tr.querySelectorAll('[data-action="p3PdfW"]').forEach(b=>b.remove());
+   const cell=Object.keys(weekCats).filter(k=>w.docs[k].rows.length).map(k=>'<button type="button" class="p3-rb" data-action="p3SheetPdf" data-id="'+w.start+'|'+k+'" title="'+(w.docs[k].closed?'النسخة المحفوظة في الأرشيف':'نسخة مراجعة (الكشف لسه مفتوح)')+'">📄 '+({payroll:'مرتبات',general:'عمومية',materials:'خامات'})[k]+(w.docs[k].closed?'':' (مراجعة)')+'</button>').join(' ');
+   tr.insertAdjacentHTML('beforeend','<td class="p3-pdfs">'+(cell||'—')+'</td>');});
+ };
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action="p3RowPaid"],[data-action="p3SheetPdf"]');if(!b)return;e.stopImmediatePropagation();
+ if(b.dataset.action==='p3RowPaid')P3.rowPaid(b.dataset.id);else{const [s,k]=b.dataset.id.split('|');void P3.openSheetPdf(s,k);}
+},true);
+P3.renameMenu=()=>document.querySelectorAll('[data-wk="archive"]').forEach(x=>{if(x.textContent.includes('مكتبة'))x.innerHTML='<span>🗂️</span>أرشيف الأسابيع';});
+{const r=render;render=function(){r();P3.renameMenu();};}
+document.addEventListener('click',()=>setTimeout(P3.renameMenu,0),true);
+document.head.insertAdjacentHTML('beforeend','<style>.p3-head .p3-allbar{flex:1 1 100%;margin:0}.p3-rb{text-decoration:none!important;border:1px solid #c9d6e2!important;border-radius:8px!important;padding:.2rem .6rem!important;min-height:0!important;font-size:.82rem;margin:.1rem}.p3-rb.primary{border-color:#1f6b45!important;background:#1f6b45!important;color:#fff!important}.p3-paid{color:#1f6b45;font-weight:700;font-size:.85rem;margin-inline-end:.4rem}.p3-hint{background:#fff8e6;border:1px solid #f0d58a;border-radius:10px;padding:.45rem .8rem;margin:.2rem 0 .6rem;font-size:.88rem}.p3-pdfs{white-space:nowrap}</style>');
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action="p3CatPay"],[data-action="p3CatReview"],[data-action="p3All"]');if(!b)return;e.stopImmediatePropagation();
  const a=b.dataset.action;
@@ -5749,7 +5814,7 @@ document.addEventListener('click',e=>{
  else if(a==='p3OpenW')p3OpenWeek(id,'payroll');
  else if(a==='p3CloseW')void p3CloseWeek(id,false,'payroll');
  else if(a==='p3PdfW'){const w=gridWeek(db,id);if(w)void P3.pdf(w,weekClosed(w)?'close':'review').then(bl=>downloadBlob(bl,'Week '+id+' - Payroll'+(weekClosed(w)?'':' REVIEW')+'.pdf'));}
- else if(a==='wk'){weekSelected=id;weekCategory='payroll';P3.scroll=null;render();}
+ else if(a==='wk'){weekSelected=id;P3.scroll=null;render();window.scrollTo(0,0);}
  else if(a==='flt'){P3.flt=id;document.querySelectorAll('.p3-chips button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.id===id)));p3Filter(p3Query);}
  else if(a==='p3PayAll')p3PayAllOpen();
  else if(a==='p3Slips')p3SlipsOpen();
