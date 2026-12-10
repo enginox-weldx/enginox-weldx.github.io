@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.8 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.9 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.8</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.9</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -5174,17 +5174,18 @@ P3.QDRIVES=[['ENGINOX','b!8thsMrtNc0SmOsiW2gESTWJ1PWDblolAi5df9RUIla_J0AImMmyCRr
 P3.newQuotes=[];
 P3.scanQuotes=async function(){
  const C=window.CLOUD;if(!C?.sp||!C.g)return;
- const found=[];
- for(const [company,drive,base] of P3.QDRIVES){
-  try{
-   const r=await C.g('https://graph.microsoft.com/v1.0/drives/'+drive+'/root:/Quotations:/children?$top=500');if(!r.ok)continue;
-   for(const f of (await r.json()).value||[]){
-    if(!f.file||!/\.json$/i.test(f.name))continue;
-    const ref=f.name.replace(/\.json$/i,'');
-    if((db.jobs??[]).some(j=>j.quoteRef===ref))continue;
-    try{const c=await fetch(f['@microsoft.graph.downloadUrl']);if(!c.ok)continue;const d=JSON.parse(await c.text());if(d.ref!==ref||d.company!==company)continue;found.push({ref,company,d,url:base+encodeURIComponent(ref)+'.pdf'});}catch{}
-   }
-  }catch{}
+ const found=[],G='https://graph.microsoft.com/v1.0/drives/';
+ const kids=async(drive,path)=>{try{const r=await C.g(G+drive+'/root:/'+P3.enc(path)+':/children?$top=500');return r.ok?((await r.json()).value||[]):[];}catch{return [];}};
+ for(const [company,drive] of P3.QDRIVES){
+  /* 3.9: every client/site folder «1 عروض أسعار/اتبعت - مستني رد» + the old flat Quotations folder */
+  const dirs=['Quotations'];
+  for(const top of ['العملاء','من الباطن'])for(const f of await kids(drive,top))if(f.folder)dirs.push(top+'/'+f.name+'/'+P3.KDIR.quote+'/'+P3.QDIR.sent);
+  for(const dir of dirs)for(const f of await kids(drive,dir)){
+   if(!f.file||!/\.json$/i.test(f.name))continue;
+   const ref=f.name.replace(/\.json$/i,'');
+   if((db.jobs??[]).some(j=>j.quoteRef===ref)||found.some(q=>q.ref===ref))continue;
+   try{const c=await fetch(f['@microsoft.graph.downloadUrl']);if(!c.ok)continue;const d=JSON.parse(await c.text());if(d.ref!==ref||d.company!==company)continue;found.push({ref,company,d,url:P3.pathUrl(company,dir+'/'+docFileName(ref))});}catch{}
+  }
  }
  P3.newQuotes=found;
  if(found.length&&topTab==='today')render();
@@ -5315,12 +5316,12 @@ P3.jobDo=function(act,id,v){
   f.onchange=async()=>{
    const file=f.files[0];if(!file)return;
    if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf'){alert('اختار ملف PDF.');return;}
-   const folder=sharePointKinds[kind].folder,name=docFileName(ref);
+   const name=docFileName(ref),path=P3.docPath(j,kind,name),folder=path.split('/').slice(0,-1).join(' ← ');
    P3.toast('⏳ بيرفع '+esc(name)+' على أرشيف '+esc(co(j))+' ← '+esc(folder)+'…');
    try{
-    const r=await window.CLOUD.g('https://graph.microsoft.com/v1.0/drives/'+drive+'/root:/'+encodeURIComponent(folder)+'/'+encodeURIComponent(name)+':/content?@microsoft.graph.conflictBehavior=replace',{method:'PUT',headers:{'Content-Type':'application/pdf'},body:file});
+    const r=await window.CLOUD.g('https://graph.microsoft.com/v1.0/drives/'+drive+'/root:/'+P3.enc(path)+':/content?@microsoft.graph.conflictBehavior=replace',{method:'PUT',headers:{'Content-Type':'application/pdf'},body:file});
     if(!r.ok)throw Error('upload '+r.status);
-    const url=autoDocUrl(co(j),kind,ref);
+    const url=P3.pathUrl(co(j),path);
     const n=structuredClone(db),x=n.jobs.find(y=>y.id===id),target=kind==='po'?x:x.invoices.find(i=>i.id===v);
     const before=target[sharePointKinds[kind].field];
     if(before&&before!==url)(x.docHistory??=[]).push({kind,ref,url:before,replaced:ts()});
@@ -5354,6 +5355,152 @@ document.addEventListener('click',e=>{
  const a=b.dataset.jx;
  if(['quote','state','po','inv','col'].includes(a))P3.jobAction(a,b.dataset.id);else P3.jobDo(a,b.dataset.id,b.dataset.v);
 },true);
+
+/* ---------- 3.9: archive by client and site — العملاء/<عميل - مصنع>/{1 عروض أسعار/<حالة>, 2 أوامر توريد, 3 فواتير, 4 ورق الشغلانات} ---------- */
+P3.SITES={ENGINOX:'ENGINOXArchive',WELDX:'WELDXArchive'};
+P3.KDIR={quote:'1 عروض أسعار',po:'2 أوامر توريد',invoice:'3 فواتير',job:'4 ورق الشغلانات'};
+P3.QDIR={sent:'اتبعت - مستني رد',done:'اتنفذ - صدر أمر توريد',off:'مرفوض أو متوقف'};
+P3.OLD={quote:'Quotations',po:'Purchase Orders',invoice:'Invoices'};
+P3.PARK_DAYS=30;
+P3.clean=s=>String(s??'').trim().replace(/[\\/:*?"<>|#%]+/g,'-').replace(/\s+/g,' ');
+P3.enc=path=>path.split('/').map(encodeURIComponent).join('/');
+P3.siteFolder=j=>j.sub?.contractor?'من الباطن/'+P3.clean(j.sub.contractor):'العملاء/'+(P3.clean(j.client)||'بدون عميل')+(P3.clean(j.site)?' - '+P3.clean(j.site):'');
+P3.qDir=j=>{const s=qState(j);return s==='formal'?P3.QDIR.done:s==='rejected'||s==='parked'?P3.QDIR.off:P3.QDIR.sent;};
+P3.docPath=(j,kind,file)=>P3.siteFolder(j)+'/'+P3.KDIR[kind]+(kind==='quote'?'/'+P3.qDir(j):'')+'/'+file;
+P3.pathUrl=(c,path)=>'https://'+sharePointHost+'/sites/'+(P3.SITES[c]||P3.SITES.ENGINOX)+'/Shared%20Documents/'+P3.enc(path);
+P3.docUrl=(j,kind,ref)=>String(ref??'').trim()?P3.pathUrl(co(j),P3.docPath(j,kind,docFileName(ref))):'';
+/* the path inside the library of a link the program manages (old flat folders or the new client folders); anything else is left alone */
+P3.urlPath=(c,url)=>{
+ try{
+  const u=new URL(url),pre='/sites/'+(P3.SITES[c]||'')+'/Shared%20Documents/';
+  if(u.hostname!==sharePointHost||!u.pathname.startsWith(pre))return null;
+  const path=u.pathname.slice(pre.length).split('/').map(decodeURIComponent).join('/');
+  const top=path.split('/')[0];
+  return ['العملاء','من الباطن',...Object.values(P3.OLD)].includes(top)&&/\.pdf$/i.test(path)?path:null;
+ }catch{return null;}
+};
+/* old links (Quotations/…, or a job opened from a ref only) point at the right client folder */
+{
+ const base=autoDocUrl;
+ autoDocUrl=function(c,kind,ref){
+  const r=String(ref??'').trim(),js=(db?.jobs??[]).filter(j=>co(j)===c);
+  const j=kind==='quote'?js.find(x=>x.quoteRef===r):kind==='po'?js.find(x=>x.po===r):js.find(x=>(x.invoices??[]).some(i=>i.ref===r));
+  return j&&r?P3.docUrl(j,kind,r):base(c,kind,r);
+ };
+}
+/* every save: each document link is put where its job and state say; the files follow after the save */
+P3.norm=function(next){
+ const moves=[];
+ for(const j of next?.jobs??[]){
+  const c=co(j);if(!P3.SITES[c])continue;
+  const fix=(obj,field,kind)=>{
+   const url=obj[field];if(!url)return;
+   const from=P3.urlPath(c,url);if(!from)return;
+   const to=P3.docPath(j,kind,from.split('/').pop());
+   if(to===from)return;
+   obj[field]=P3.pathUrl(c,to);moves.push({c,from,to,kind});
+  };
+  fix(j,'quoteUrl','quote');fix(j,'poUrl','po');
+  for(const i of j.invoices??[])fix(i,'documentUrl','invoice');
+ }
+ return moves;
+};
+P3.folderIds={};
+P3.ensureFolder=async function(drive,path){
+ const key=drive+'|'+path;if(P3.folderIds[key])return P3.folderIds[key];
+ const G='https://graph.microsoft.com/v1.0/drives/'+drive;
+ let r=await window.CLOUD.g(G+'/root:/'+P3.enc(path)+'?$select=id');
+ if(r.status===404){
+  const parts=path.split('/'),name=parts.pop(),parent=parts.length?await P3.ensureFolder(drive,parts.join('/')):'root';
+  r=await window.CLOUD.g(G+'/items/'+parent+'/children',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,folder:{},'@microsoft.graph.conflictBehavior':'fail'})});
+  if(r.status===409)r=await window.CLOUD.g(G+'/root:/'+P3.enc(path)+'?$select=id');
+ }
+ if(!r.ok)throw Error('folder '+r.status);
+ return P3.folderIds[key]=(await r.json()).id;
+};
+P3.moveFile=async function(c,from,to){
+ const drive=P3.QDRIVES.find(x=>x[0]===c)?.[1];if(!drive)return 'skip';
+ const G='https://graph.microsoft.com/v1.0/drives/'+drive;
+ const r0=await window.CLOUD.g(G+'/root:/'+P3.enc(from)+'?$select=id');
+ if(r0.status===404)return 'missing';
+ if(!r0.ok)throw Error('read '+r0.status);
+ const id=(await r0.json()).id,dir=to.split('/').slice(0,-1).join('/'),parent=await P3.ensureFolder(drive,dir);
+ const r=await window.CLOUD.g(G+'/items/'+id+'?@microsoft.graph.conflictBehavior=replace',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({parentReference:{id:parent},name:to.split('/').pop()})});
+ if(!r.ok)throw Error('move '+r.status);
+ return 'moved';
+};
+P3.moveQ=[];
+P3.runMoves=async function(moves){
+ if(!moves.length||!window.CLOUD?.sp||window.CLOUD.test)return;
+ P3.moveQ.push(...moves);if(P3.moving)return;P3.moving=true;
+ const done=[],bad=[];
+ try{
+  while(P3.moveQ.length){
+   const m=P3.moveQ.shift();
+   try{
+    const st=await P3.moveFile(m.c,m.from,m.to);
+    if(st==='moved')done.push(m);
+    if(m.kind==='quote'){const jf=m.from.replace(/\.pdf$/i,'.json'),jt=m.to.replace(/\.pdf$/i,'.json');try{await P3.moveFile(m.c,jf,jt);}catch{}}
+   }catch(e){bad.push(m);}
+  }
+ }finally{P3.moving=false;}
+ if(done.length)P3.toast('📁 اتنقل '+done.length+' ملف في الأرشيف: '+done.map(m=>esc(m.to.split('/').pop())+' ← '+esc(m.to.split('/').slice(-2,-1)[0])).join(' · '));
+ if(bad.length)P3.toast('⚠ ملف ما اتنقلش في الأرشيف ('+bad.map(m=>esc(m.from.split('/').pop())).join('، ')+'). هيتجرب تاني في الحفظ الجاي.');
+};
+{
+ const prev=commit;
+ commit=function(next,restore=false,note=''){
+  const moves=next&&!restore?P3.norm(next):[];
+  const ok=prev(next,restore,note);
+  if(ok&&moves.length)void P3.runMoves(moves);
+  return ok;
+ };
+}
+/* quotes with no reply for 30 days go to «مرفوض أو متوقف» on their own; Taha sees it in «محتاج منك» and can bring one back */
+P3.autoPark=function(){
+ const t=today(),late=(db.jobs??[]).filter(j=>qState(j)==='sent'&&!j.urgent&&dayValid(j.waitFrom||j.sentDate)&&P3.days(j.waitFrom||j.sentDate,t)>=P3.PARK_DAYS);
+ if(!late.length)return;
+ const n=structuredClone(db);
+ for(const x of n.jobs)if(late.some(j=>j.id===x.id)){x.quoteState='parked';x.autoParked=t;}
+ commit(n,false,'وقف متابعة تلقائي بعد '+P3.PARK_DAYS+' يوم من غير رد: '+late.map(j=>j.quoteRef||j.title).join('، '));
+};
+/* one-time: links saved before 3.9 point at the new client folders */
+P3.relinkAll=function(){
+ const n=structuredClone(db),moves=P3.norm(n);
+ if(moves.length)commit(n,false,'روابط الملفات على ترتيب الأرشيف الجديد (العميل/المصنع)');
+};
+{
+ const base=todayItems;
+ todayItems=function(){
+  const items=base(),t=today();
+  const parked=(db.jobs??[]).filter(j=>co(j)===activeCompany&&j.autoParked&&qState(j)==='parked'&&P3.days(j.autoParked,t)<=7).map(j=>({tone:'warn',text:'عرض '+(j.quoteRef||'')+' · '+j.client+(j.site?' – '+j.site:'')+' · '+j.title+' — عدّى '+P3.PARK_DAYS+' يوم من غير رد، فاتنقل لـ«مرفوض أو متوقف».',btn:button('رجّعه لـ«مستني رد»','p3Revive',j.id)}));
+  return [...parked,...items];
+ };
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action="p3Revive"]');if(!b)return;e.stopImmediatePropagation();
+ const n=structuredClone(db),x=n.jobs.find(y=>y.id===b.dataset.id);if(!x)return;
+ x.quoteState='sent';x.waitFrom=today();delete x.autoParked;
+ if(commit(n,false,'رجوع العرض لـ«مستني رد» '+(x.quoteRef||x.title)))render();
+},true);
+/* jobs page: filter by factory / site */
+P3.siteKey=j=>j.sub?.contractor?'من الباطن · '+j.sub.contractor:j.client+(j.site?' – '+j.site:'');
+P3.siteF='';
+{
+ const base=jobRows;
+ jobRows=function(entries){
+  const all=(db.jobs??[]).filter(j=>co(j)===activeCompany),keys=[...new Set(all.map(P3.siteKey))].sort((a,b)=>a.localeCompare(b,'ar'));
+  if(P3.siteF&&!keys.includes(P3.siteF))P3.siteF='';
+  const shown=P3.siteF?entries.filter(({j})=>P3.siteKey(j)===P3.siteF):entries;
+  const chips=keys.length>1?'<div class="p3-chips jx-sites"><button type="button" data-jsite="" aria-pressed="'+(!P3.siteF)+'">الكل ('+all.length+')</button>'+keys.map(k=>'<button type="button" data-jsite="'+esc(k)+'" aria-pressed="'+(P3.siteF===k)+'">'+esc(k)+' ('+all.filter(j=>P3.siteKey(j)===k).length+')</button>').join('')+'</div>':'';
+  return chips+(shown.length||!entries.length?base(shown):empty('مفيش شغل في «'+esc(P3.siteF)+'» مطابق للبحث.'));
+ };
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-jsite]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ P3.siteF=b.dataset.jsite;render();
+},true);
+if(window.CLOUD?.on&&window.CLOUD.ready)window.CLOUD.ready.then(()=>{if(window.CLOUD.synced&&!window.CLOUD.test&&!writeBlocked&&!demoSnapshot){P3.relinkAll();P3.autoPark();}});
 
 /* ---------- clicks ---------- */
 document.addEventListener('click',e=>{
@@ -5452,7 +5599,7 @@ document.head.insertAdjacentHTML('beforeend','<style id="p3-css">'+
 '.p3-err{color:#a12d32;font-weight:700;min-height:1em;margin:.2rem 0}.p3-warn{display:block;color:#8a4b00}.p3-bad td{background:#fff5f2}.p3-prev td{white-space:normal;vertical-align:top}.p3-prev select{max-width:12rem}'+
 '.p3-up{color:#1f6b45}.p3-down{color:#a12d32}.p3-wa{align-self:center;padding:.4rem .7rem}.p3-foot{justify-content:flex-start}'+
 '.flow-legend{display:none!important}.jx{width:100%;border-collapse:collapse}.jx th{background:#f3f7fa;font-size:.82rem;color:#2f4b5d;text-align:right;padding:.55rem .6rem;border-bottom:2px solid #cfdbe5}.jx td{padding:.6rem;border-bottom:1px solid #e8eef3;vertical-align:middle}'+
-'.jx-job button{border:0!important;background:transparent;padding:0!important;min-height:0!important;font-weight:700;font-size:.98rem;color:#102c3d;text-align:right;text-decoration:none!important;white-space:normal}.jx-job button:hover{text-decoration:underline!important}.jx-job small,.jx-amt{display:block;color:#6b8191;font-size:.76rem;margin-top:.15rem}'+
+'.jx-sites{margin:.1rem 0 .6rem}.jx-job button{border:0!important;background:transparent;padding:0!important;min-height:0!important;font-weight:700;font-size:.98rem;color:#102c3d;text-align:right;text-decoration:none!important;white-space:normal}.jx-job button:hover{text-decoration:underline!important}.jx-job small,.jx-amt{display:block;color:#6b8191;font-size:.76rem;margin-top:.15rem}'+
 '.jx-chip{display:inline-flex;align-items:center;gap:.35rem;border:1px solid #c9d6e2!important;border-radius:9px!important;padding:.35rem .65rem!important;background:#fff;font-weight:600;font-size:.84rem;white-space:nowrap;min-height:0!important;text-decoration:none!important;color:#123852}.jx-chip:hover{background:#eef6fb}.jx-chip.none{color:#9aabb8;font-weight:500;border-style:dashed!important}'+
 '.jx-chip.s-sent{background:#eef2ff;border-color:#c7d0f5!important;color:#3346a0}.jx-chip.s-verbal{background:#fff4dc;border-color:#f0c674!important;color:#7a4d00}.jx-chip.s-po{background:#e3f4ea;border-color:#8fcca8!important;color:#17603a}.jx-chip.s-urgent{background:#fdeaea;border-color:#efb0b0!important;color:#a12d32}.jx-chip.s-no{background:#f3f4f6;color:#6b7280}'+
 '.jx-chip.t-ok{color:#1f6b45}.jx-chip.t-warn{color:#9a5200;border-color:#f0c674!important}.jx-chip.t-late{color:#a12d32;border-color:#efb0b0!important;background:#fff5f5}.jx-chip.paid{background:#e3f4ea;border-color:#8fcca8!important;color:#17603a}'+
