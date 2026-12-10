@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.12 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.13 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.12</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.13</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -5792,6 +5792,108 @@ document.addEventListener('click',e=>{
  if(a==='p3CatPay')P3.catPayOpen();else if(a==='p3CatReview')void P3.catReview();else P3.allOpen();
 },true);
 document.head.insertAdjacentHTML('beforeend','<style>.p3-allbar{margin-top:.5rem}.p3-allbar:empty{display:none}.p3-allbar button{background:#1f6b45!important;border-color:#1f6b45!important}</style>');
+
+/* ---------- 3.13: an expense or material is paid when it is written (unless Taha says otherwise); what is still owed lives in «محتاج منك» ---------- */
+{
+ const base=editWeekRow;
+ editWeekRow=function(old){
+  const k=weekCategory,w=viewWeek();
+  if(k==='payroll'||!w||w.docs[k].closed)return base(old);
+  if(old){
+   /* editing: a row that was fully paid stays fully paid when its amount changes */
+   const o=structuredClone(old),wasPaid=rowPaid(old)>=earned(k,old)&&old.payments.length>0;
+   base(o);
+   if(!wasPaid)return;
+   const frm=$('form'),sub=frm.onsubmit;
+   frm.onsubmit=e=>{
+    const amt=cents(new FormData(frm).get('amount'));
+    if(amt>0&&amt!==old.amount){
+     const paid=rowPaid(old);
+     if(amt<paid){let cut=paid-amt;for(let i=o.payments.length-1;i>=0&&cut>0;i--){const p=o.payments[i],d=Math.min(p.amount,cut);p.amount-=d;cut-=d;}o.payments=o.payments.filter(p=>p.amount>0);}
+     else if(confirm('البند كان مدفوع بالكامل.\nالفرق ('+fmt(amt-paid)+') اتدفع هو كمان؟'))o.payments.push({id:uid(),date:today(),kind:'payment',account:'direct',amount:amt-paid,ref:'فرق تعديل المبلغ'});
+    }
+    return sub.call(frm,e);
+   };
+   return;
+  }
+  base();
+  const frm=$('form'),grp=frm.querySelector('button[type=submit]')?.closest('.group');if(!grp)return;
+  const box=document.createElement('fieldset');box.className='p3-att p3-paybox';
+  box.innerHTML='<legend>💵 الدفع</legend><div class="p3-att-opts">'+
+   '<label class="p3-radio"><input type="radio" name="p3pay" value="full" checked> ✓ اتدفع</label>'+
+   '<label class="p3-radio"><input type="radio" name="p3pay" value="part"> دفعت جزء</label>'+
+   '<label class="p3-radio"><input type="radio" name="p3pay" value="none"> لسه ما اتدفعش</label></div>'+
+   '<div class="p3-pay-part" hidden><label>المبلغ اللي اتدفع<input name="p3paid" inputmode="decimal" dir="ltr"></label></div>'+
+   '<label class="p3-pay-acc">الفلوس خرجت من <select name="p3acc"><option value="direct">رصيد الشركة مباشرة</option><option value="petty">العهدة</option></select></label>'+
+   '<small class="muted p3-pay-note">اللي لسه ما اتدفعش (أو باقي الدفعة الجزئية) بيطلع في «محتاج منك» لحد ما تدفعه.</small>';
+  grp.before(box);
+  box.addEventListener('change',()=>{const m=box.querySelector('[name=p3pay]:checked').value;box.querySelector('.p3-pay-part').hidden=m!=='part';box.querySelector('.p3-pay-acc').hidden=m==='none';});
+  const sub=frm.onsubmit;
+  frm.onsubmit=e=>{
+   const mode=box.querySelector('[name=p3pay]:checked').value,acc=box.querySelector('[name=p3acc]').value;
+   const total=cents(new FormData(frm).get('amount'));
+   let pay=0;
+   if(mode==='full')pay=total;
+   else if(mode==='part'){pay=parseUnits(box.querySelector('[name=p3paid]').value)??0;if(!(pay>0)||pay>=total){e.preventDefault();alert(pay>=total&&pay>0?'المبلغ ده هو الإجمالي كله — اختار «✓ اتدفع».':'اكتب المبلغ اللي اتدفع.');return;}}
+   const before=new Set(w.docs[k].rows.map(r=>r.id));
+   const orig=updateDoc;
+   updateDoc=edit=>orig((doc,a,next)=>{const r=edit(doc,a,next);if(r&&pay>0){const nr=doc.rows.find(x=>!before.has(x.id));if(nr){const d=nr.date&&nr.date<=today()?nr.date:today();nr.payments.push({id:uid(),date:d,kind:'payment',account:acc,amount:Math.min(pay,earned(k,nr)),ref:mode==='full'?'اتدفع وقت التسجيل':'دفعة وقت التسجيل'});}}return r;});
+   try{return sub.call(frm,e);}finally{updateDoc=orig;}
+  };
+ };
+}
+/* everything still owed: expenses / materials any time, payroll once its week is over or closed */
+P3.owed=function(c=activeCompany){
+ const out=[],cur=weekOf(today());
+ for(const w of companyWeeks(db,c).slice().sort((a,b)=>a.start.localeCompare(b.start)))for(const k of Object.keys(weekCats)){
+  if(k==='payroll'&&!w.docs.payroll.closed&&w.start>=cur)continue;
+  for(const r of w.docs[k].rows){const left=P3.left(k,r);if(left>0)out.push({w,k,r,left,paid:rowPaid(r)});}
+ }
+ return out;
+};
+{
+ const base=todayItems;
+ todayItems=function(){
+  const items=base().filter(x=>!String(x.text).startsWith('فيه مستحقات لسه ما اتدفعتش'));
+  const list=P3.owed();
+  const owe=list.map(x=>({tone:'warn',text:'💸 عليك '+fmt(x.left)+' · '+x.r.label+(x.r.note?' ('+x.r.note+')':'')+' · '+p3CatName[x.k]+' أسبوع '+fmtDay(x.w.start)+(x.paid>0?' · اتدفع منه '+fmt(x.paid):''),
+   btn:'<button class="primary" data-action="p3OwePaid" data-id="'+esc(x.w.start+'|'+x.k+'|'+x.r.id)+'">✓ تم الدفع</button> <button data-action="p3OwePart" data-id="'+esc(x.w.start+'|'+x.k+'|'+x.r.id)+'">دفعة</button>'}));
+  if(owe.length>1)owe.unshift({tone:'warn',text:'💸 عليك فلوس لسه ما اتدفعتش: '+owe.length+' بند · الإجمالي '+fmt(sum(list,x=>x.left)),btn:''});
+  return [...owe,...items];
+ };
+}
+P3.owePay=function(id,amount,date,account){
+ const [start,k,rid]=id.split('|');
+ const next=structuredClone(db),w=companyWeeks(next,activeCompany).find(x=>x.start===start),r=w?.docs[k].rows.find(x=>x.id===rid);if(!r)return false;
+ const left=P3.left(k,r);amount=Math.min(amount??left,left);if(amount<=0)return false;
+ r.payments.push({id:uid(),date,kind:'payment',account,amount,ref:amount===left?'تم الدفع':'دفعة'});w.docs[k].updated=ts();
+ return commit(next,false,(amount===left?'تم دفع':'دفعة')+' «'+r.label+'» · '+p3CatName[k]+' أسبوع '+start+' · '+payStr(amount));
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action="p3OwePaid"],[data-action="p3OwePart"]');if(!b)return;e.stopImmediatePropagation();
+ const x=P3.owed().find(o=>o.w.start+'|'+o.k+'|'+o.r.id===b.dataset.id);if(!x)return;
+ if(b.dataset.action==='p3OwePaid'){
+  if(!confirm('تم دفع «'+x.r.label+'» ('+p3CatName[x.k]+')؟\nالمبلغ: '+fmt(x.left)+' · النهارده · من رصيد الشركة'))return;
+  if(P3.owePay(b.dataset.id,null,today(),'direct')){render();$('notice').textContent='اتسجل دفع '+x.r.label+' ('+fmt(x.left)+').'+(x.w.docs[x.k].closed?' والـPDF في الأرشيف بيتحدّث لوحده.':'');}
+  return;
+ }
+ p3Dialog('دفعة · '+esc(x.r.label),'<p class="muted">'+esc(p3CatName[x.k])+' أسبوع '+esc(fmtDay(x.w.start))+' · الباقي '+fmt(x.left)+'</p><div class="p3-two"><label>المبلغ<input name="amt" inputmode="decimal" dir="ltr"></label><label>التاريخ<input name="date" type="date" value="'+today()+'" max="'+today()+'"></label></div><label>الفلوس خرجت من<select name="acc"><option value="direct">رصيد الشركة مباشرة</option><option value="petty">العهدة</option></select></label>',{ok:'تسجيل',onOk:d=>{
+  const amt=parseUnits(d.querySelector('[name=amt]').value),date=d.querySelector('[name=date]').value;
+  if(!(amt>0))return 'اكتب المبلغ.';if(amt>x.left)return 'المبلغ أكبر من الباقي ('+fmt(x.left)+').';if(!dayValid(date)||date>today())return 'اختار تاريخ صحيح.';
+  if(!P3.owePay(b.dataset.id,amt,date,d.querySelector('[name=acc]').value))return 'ما اتحفظش.';
+  render();
+ }});
+},true);
+/* the moving bar: «عليك لسه» only when something is owed */
+{
+ const base=deskTicker;
+ deskTicker=function(){
+  const html=base();
+  let owe=0;try{owe=partnerFigures(db,LEDGER).f.payables;}catch{}
+  return html.replace(/<span class="tk-item">مستحقات لسه ما اتدفعتش: <b>[^<]*<\/b><\/span>/g,owe>0?'<span class="tk-item tk-owe">💸 عليك لسه: <b>'+fmt(owe)+'</b></span>':'');
+ };
+}
+document.head.insertAdjacentHTML('beforeend','<style>.p3-paybox .p3-pay-part label,.p3-pay-acc{display:grid;gap:.2rem}.tk-owe b{color:#c0392b}</style>');
 
 /* ---------- clicks ---------- */
 document.addEventListener('click',e=>{
