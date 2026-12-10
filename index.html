@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.7 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.8 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.7</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.8</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -5197,7 +5197,7 @@ P3.quoteJob=function(q){
  const discountValue=disc?Math.round(Number(disc.value)*100):0;
  const vatRate=Math.round(Number(d.vat??14)*100);
  const amount=sale(sub,discountKind,discountValue,vatRate).net;
- return {title:pg.title||d.project,client:resolveClient(pg.client||d.client,q.company),contact:pg.contact||d.attention||'',quoteRef:q.ref,sentDate:d.date,quoteState:'sent',
+ return {title:d.project,client:resolveClient(pg.client||d.client,q.company),contact:pg.contact||d.attention||'',quoteRef:q.ref,sentDate:d.date,quoteState:'sent',
   offerBase:sub,discountKind,discountValue,vatRate,quoteUrl:q.url,pr:'',po:'',poDate:'',poUrl:'',stage:'عرض سعر',done:'',amount,company:q.company,id:uid(),quoteCreated:d.date,invoices:[],receipts:[],costs:[],...((pg.site||d.site)?{site:pg.site||d.site}:{})};
 };
 {
@@ -5218,6 +5218,13 @@ document.addEventListener('click',e=>{
  if(commit(next,false,'تسجيل عرض سعر '+q.ref+' من الأرشيف')){P3.newQuotes=P3.newQuotes.filter(x=>x.ref!==q.ref);render();$('notice').textContent='اتسجّل عرض '+q.ref+' في «الشغل».';}
 },true);
 if(window.CLOUD?.ready)window.CLOUD.ready.then(()=>setTimeout(()=>void P3.scanQuotes(),1500));
+P3.fixTitles=function(){
+ const fix={'ENG-26-002':['خط مياه ساخنة لتسييح الدهون (Fat Melting Hot Water Line)','Fat Melting Hot Water Line'],'ENG-26-003':['تعديلات خطوط مياه الدايفرسي (Diversey Water Lines)','Diversey Lines Modifications']};
+ if(!(db.jobs??[]).some(j=>fix[j.quoteRef]&&j.title===fix[j.quoteRef][0]))return;
+ const n=structuredClone(db);for(const j of n.jobs)if(fix[j.quoteRef]&&j.title===fix[j.quoteRef][0])j.title=fix[j.quoteRef][1];
+ commit(n,false,'اسم الشغلانة زي ما هو مكتوب في عرض السعر (ENG-26-002, ENG-26-003)');
+};
+if(window.CLOUD?.on&&window.CLOUD.ready)window.CLOUD.ready.then(()=>{if(window.CLOUD.synced&&!window.CLOUD.test)P3.fixTitles();});
 
 /* ---------- 3.7: «الشغل» = one row per job, every cell is a button that opens a small window ---------- */
 /* payment terms (days) per client — Taha 10-12-2026. Any other client: 30. An invoice «due» date overrides. */
@@ -5272,11 +5279,11 @@ P3.jobAction=function(act,id){
   if(j.sub){p3Dialog('من الباطن · '+esc(j.title),row('المقاول',esc(j.sub.contractor))+'<div class="jx-btns"><button type="button" data-jx="subEdit" data-id="'+esc(j.id)+'">تغيير اسم المقاول</button></div>',{});return;}
   if(!j.po){p3Dialog('أمر التوريد · '+esc(j.title),'<p>لسه مفيش أمر توريد.</p><div class="jx-btns"><button type="button" class="primary" data-jx="setState" data-v="po" data-id="'+esc(j.id)+'">وصل أمر توريد</button><button type="button" data-jx="setState" data-v="sub" data-id="'+esc(j.id)+'">شغل من الباطن</button></div>',{});return;}
   const url=j.poUrl||autoDocUrl(co(j),'po',j.po);
-  p3Dialog('📑 أمر التوريد '+esc(j.po),(j.poDate?row('التاريخ',fmtDay(j.poDate)):'')+(j.pr?row('PR',esc(j.pr)):'')+row('القيمة قبل الضريبة',fmt(j.amount))+row('مدة السداد',P3.terms(j)+' يوم')+'<div class="jx-btns">'+docBtn(url,'فتح الـPDF')+'<button type="button" data-jx="edit" data-id="'+esc(j.id)+'">تعديل الرقم أو التاريخ أو الملف</button></div>',{});
+  p3Dialog('📑 أمر التوريد '+esc(j.po),(j.poDate?row('التاريخ',fmtDay(j.poDate)):'')+(j.pr?row('PR',esc(j.pr)):'')+row('القيمة قبل الضريبة',fmt(j.amount))+row('مدة السداد',P3.terms(j)+' يوم')+'<div class="jx-btns">'+docBtn(url,'فتح الـPDF')+'<button type="button" data-jx="upPo" data-id="'+esc(j.id)+'">⬆ رفع ملف أمر التوريد من الكمبيوتر</button><button type="button" data-jx="edit" data-id="'+esc(j.id)+'">تعديل الرقم أو التاريخ</button></div>',{});
  }
  else if(act==='inv'){
   if(!j.po){alert(j.sub?'':'الفاتورة بتتضاف بعد ما أمر التوريد يوصل. سجّله الأول من خانة «أمر التوريد».');if(!j.sub)return;}
-  const list=m.inv.map(i=>'<div class="jx-kv"><span><span class="mono">'+esc(i.ref)+'</span> · '+fmtDay(i.date)+(i.direct?' · مباشر بدون ضريبة':'')+'</span><b>'+fmt(i.gross)+'</b></div><div class="jx-btns sm"><button type="button" data-jx="invEdit" data-id="'+esc(j.id)+'" data-v="'+esc(i.id)+'">تعديل</button>'+(i.documentUrl?docBtn(i.documentUrl,'فتح'):'')+'</div>').join('');
+  const list=m.inv.map(i=>'<div class="jx-kv"><span><span class="mono">'+esc(i.ref)+'</span> · '+fmtDay(i.date)+(i.direct?' · مباشر بدون ضريبة':'')+'</span><b>'+fmt(i.gross)+'</b></div><div class="jx-btns sm"><button type="button" data-jx="invEdit" data-id="'+esc(j.id)+'" data-v="'+esc(i.id)+'">تعديل</button>'+(i.documentUrl?docBtn(i.documentUrl,'فتح'):'')+(i.direct?'':'<button type="button" data-jx="upInv" data-id="'+esc(j.id)+'" data-v="'+esc(i.id)+'">⬆ رفع ملف الفاتورة</button>')+'</div>').join('');
   p3Dialog('🧾 الفواتير · '+esc(j.title),(list||'<p>لا يوجد فاتورة.</p>')+'<div class="jx-btns"><button type="button" class="primary" data-jx="invNew" data-id="'+esc(j.id)+'">＋ فاتورة ضريبية</button><button type="button" data-jx="invDirect" data-id="'+esc(j.id)+'">＋ تحصيل مباشر بدون ضريبة</button></div>',{});
  }
  else if(act==='col'){
@@ -5300,6 +5307,29 @@ P3.jobDo=function(act,id,v){
   save(x=>{x.quoteState=v;},'حالة العرض: '+qStates[v]);
  }
  else if(act==='subEdit'){const who=prompt('اسم المقاول:',j.sub?.contractor||'');if(!who||!who.trim())return;save(x=>{x.sub={contractor:who.trim()};x.po='باطن · '+who.trim();},'تغيير المقاول');}
+ else if(act==='upPo'||act==='upInv'){
+  const kind=act==='upPo'?'po':'invoice',inv=kind==='invoice'?j.invoices.find(i=>i.id===v):null,ref=kind==='po'?j.po:inv?.ref;if(!ref)return;
+  const drive=P3.QDRIVES.find(x=>x[0]===co(j))?.[1];
+  if(!window.CLOUD?.sp||!drive){alert('رفع الملفات بيشتغل لما البرنامج يكون على أرشيف الشركة.');return;}
+  const f=document.createElement('input');f.type='file';f.accept='application/pdf,.pdf';
+  f.onchange=async()=>{
+   const file=f.files[0];if(!file)return;
+   if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf'){alert('اختار ملف PDF.');return;}
+   const folder=sharePointKinds[kind].folder,name=docFileName(ref);
+   P3.toast('⏳ بيرفع '+esc(name)+' على أرشيف '+esc(co(j))+' ← '+esc(folder)+'…');
+   try{
+    const r=await window.CLOUD.g('https://graph.microsoft.com/v1.0/drives/'+drive+'/root:/'+encodeURIComponent(folder)+'/'+encodeURIComponent(name)+':/content?@microsoft.graph.conflictBehavior=replace',{method:'PUT',headers:{'Content-Type':'application/pdf'},body:file});
+    if(!r.ok)throw Error('upload '+r.status);
+    const url=autoDocUrl(co(j),kind,ref);
+    const n=structuredClone(db),x=n.jobs.find(y=>y.id===id),target=kind==='po'?x:x.invoices.find(i=>i.id===v);
+    const before=target[sharePointKinds[kind].field];
+    if(before&&before!==url)(x.docHistory??=[]).push({kind,ref,url:before,replaced:ts()});
+    target[sharePointKinds[kind].field]=url;
+    if(commit(n,false,'رفع ملف '+sharePointKinds[kind].title+' '+ref)){close();render();P3.toast('✅ اترفع '+esc(name)+' في أرشيف '+esc(co(j))+' ← '+esc(folder)+' واتربط بالشغلانة.');}
+   }catch(e){P3.toast('⚠ الرفع ما نجحش ('+esc(e.message)+').');}
+  };
+  f.click();
+ }
  else if(act==='invNew'){close();lineForm(j,'invoice');}
  else if(act==='invEdit'){close();lineForm(j,'invoice',v);}
  else if(act==='payFull'){close();lineForm(j,'receipt','',v,true);}
