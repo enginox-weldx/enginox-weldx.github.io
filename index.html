@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.4 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.5 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -25,13 +25,19 @@ if(TEST){
  P.setItem=function(k,v){return red(this,k)?s0.call(sessionStorage,'T:'+k,v):s0.call(this,k,v);};
  P.removeItem=function(k){return red(this,k)?r0.call(sessionStorage,'T:'+k):r0.call(this,k);};
 }
-const CFG={clientId:'5872f2fb-bc7a-44b7-8276-0d7658cba7a2',tenant:'enginox.onmicrosoft.com',folder:'ENGINOX App Data',file:'data.json',waFolder:'WhatsApp Attendance',
- scope:'openid profile offline_access User.Read Files.ReadWrite'};
+/* 3.5: data + archive live in the company archive on SharePoint (ENGINOX Archive / Accounts), switched once per browser with «cloud-store»=sp */
+const SP_DRIVE='b!8thsMrtNc0SmOsiW2gESTWJ1PWDblolAi5df9RUIla_J0AImMmyCRrZ2u33TXNim';
+const SP=localStorage.getItem('cloud-store')==='sp';
+const BASE_SCOPE='openid profile offline_access User.Read Files.ReadWrite';
+const scopeNow=()=>BASE_SCOPE+((localStorage.getItem('cloud-store')==='sp'||localStorage.getItem('cloud-sp-want'))?' Files.ReadWrite.All':'');
+const CFG={clientId:'5872f2fb-bc7a-44b7-8276-0d7658cba7a2',tenant:'enginox.onmicrosoft.com',folder:SP?'App Data':'ENGINOX App Data',file:'data.json',waFolder:'WhatsApp Attendance',
+ get scope(){return scopeNow();}};
 const KEYS=['enginox-work-annual-ledger-v11','enginox-wa-v1'];
 const on=location.protocol==='https:'&&!/^__/.test(CFG.clientId);
-const C=window.CLOUD={on,test:TEST,cfg:CFG,state:'off',synced:false,etag:null,last:'',msg:''};
+const C=window.CLOUD={on,test:TEST,sp:SP,cfg:CFG,state:'off',synced:false,etag:null,last:'',msg:''};
 if(!on)return;
-const G='https://graph.microsoft.com/v1.0/me/drive/root:/';
+const G_OD='https://graph.microsoft.com/v1.0/me/drive/root:/',G_SP='https://graph.microsoft.com/v1.0/drives/'+SP_DRIVE+'/root:/Accounts/';
+const G=SP?G_SP:G_OD;
 const AUTH='https://login.microsoftonline.com/'+CFG.tenant+'/oauth2/v2.0/';
 const redirect=location.origin+location.pathname;
 const enc=s=>encodeURIComponent(s).replace(/%2F/g,'/');
@@ -48,7 +54,8 @@ function ui(){
  if(!document.body){addEventListener('DOMContentLoaded',ui,{once:true});return;}
  if(!pill){pill=document.createElement('div');pill.id='cloud-pill';pill.style.cssText='position:fixed;left:.6rem;bottom:.6rem;z-index:9999;background:#173453;color:#fff;border-radius:999px;padding:.35rem .8rem;font:600 .8rem system-ui,sans-serif;box-shadow:0 2px 8px #0003;direction:rtl';document.body.appendChild(pill);}
  if(C.test){pill.textContent='🧪 وضع تجربة — مفيش أي تعديل بيتحفظ على OneDrive (اقفل التاب وكل حاجة ترجع)';pill.style.background='#6b2fa0';return;}
- const t={sync:'☁ بيحفظ على OneDrive…',ok:'☁ متزامن'+(C.last?' · '+C.last:''),off:'⚠ مش متصل — التعديلات هتتحفظ لما النت يرجع',err:'⚠ '+(C.msg||'مشكلة في الحفظ'),login:'☁ بيسجل الدخول…',load:'☁ بيحمّل البيانات…'}[C.state]||'';
+ const where=SP?'أرشيف الشركة':'OneDrive';
+ const t={sync:'☁ بيحفظ على '+where+'…',ok:'☁ متزامن'+(SP?' · أرشيف الشركة':'')+(C.last?' · '+C.last:''),off:'⚠ مش متصل — التعديلات هتتحفظ لما النت يرجع',err:'⚠ '+(C.msg||'مشكلة في الحفظ'),login:'☁ بيسجل الدخول…',load:'☁ بيحمّل البيانات…'}[C.state]||'';
  pill.textContent=t;pill.style.background=C.state==='ok'?'#1f6b45':C.state==='off'||C.state==='err'?'#9a4a00':'#173453';
 }
 let coverOn=false;
@@ -99,6 +106,42 @@ async function g(url,opt={}){
  return r;
 }
 C.g=g;
+/* upload any file into the company archive: Accounts/<rel> (replaces a file with the same name) */
+C.upload=async(rel,blob)=>{
+ if(!SP||TEST)return null;
+ const r=await g(G_SP+enc(rel)+':/content?@microsoft.graph.conflictBehavior=replace',{method:'PUT',headers:{'Content-Type':blob.type||'application/octet-stream'},body:blob});
+ if(!r.ok)throw new Error('upload '+r.status);
+ return (await r.json()).webUrl||'';
+};
+C.folderUrl=async rel=>{if(!SP)return '';try{const r=await g(G_SP+enc(rel)+'?$select=webUrl');return r.ok?(await r.json()).webUrl:'';}catch{return '';}};
+/* one-time switch: 'move' copies the latest data to the archive; 'join' just uses the archive (data already moved from another computer) */
+C.activateSP=mode=>{if(TEST||SP)return;lsSet('cloud-sp-want',mode==='join'?'join':'move');ss.removeItem('cloud-tok');void login();};
+async function spSwitch(mode){
+ if(mode==='move'){
+  const marker=await g(G_OD+enc('ENGINOX App Data/MOVED-TO-SHAREPOINT.txt'));
+  if(marker.ok)mode='join';
+ }
+ if(mode==='move'){
+  const r=await g(G_OD+enc('ENGINOX App Data/data.json'));
+  if(!r.ok)throw new Error('read OneDrive '+r.status);
+  const meta=await r.json();
+  let text;
+  if(ls.getItem('cloud-pending')&&ls.getItem('cloud-etag')===meta.eTag)text=JSON.stringify(bundle());
+  else{const c=await fetch(meta['@microsoft.graph.downloadUrl']);if(!c.ok)throw new Error('download');text=await c.text();}
+  JSON.parse(text);
+  const w=await g(G_SP+enc('App Data/data.json')+':/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:text});
+  if(!w.ok)throw new Error('write archive '+w.status);
+  await g(G_OD+enc('ENGINOX App Data/MOVED-TO-SHAREPOINT.txt')+':/content',{method:'PUT',headers:{'Content-Type':'text/plain'},body:'Data moved to SharePoint: ENGINOX Archive / Accounts / App Data on '+new Date().toISOString()+'. Do not edit data.json here.'});
+ }else{
+  const r=await g(G_SP+enc('App Data/data.json'));
+  if(!r.ok)throw new Error('read archive '+r.status);
+ }
+ lsSet('cloud-store','sp');
+ for(const k of ['cloud-sp-want','cloud-etag','cloud-pending','cloud-daily'])ls.removeItem(k);
+ ss.removeItem('cloud-boot');
+ location.replace(redirect);
+ await new Promise(()=>{});
+}
 
 /* ---- data file ---- */
 const bundle=()=>({app:'ENGINOX WELDX Work Manager',v:1,saved:new Date().toISOString(),keys:Object.fromEntries(KEYS.map(k=>[k,ls.getItem(k)]))});
@@ -155,9 +198,14 @@ C.waFiles=async()=>{
 /* ---- boot ---- */
 C.ready=(async()=>{
  const fresh=Date.now()-Number(ss.getItem('cloud-boot')||0)<20000;
- showCover('☁ بيفتح البرنامج من OneDrive…');
+ showCover(SP?'☁ بيفتح البرنامج من أرشيف الشركة…':'☁ بيفتح البرنامج من OneDrive…');
  try{
-  await finishLogin();
+  const justLoggedIn=await finishLogin();
+  const want=ls.getItem('cloud-sp-want');
+  if(want&&!TEST){
+   if(justLoggedIn){try{await spSwitch(want);}catch(e){ls.removeItem('cloud-sp-want');hideCover();alert('نقل الحفظ لأرشيف الشركة ما نجحش ('+e.message+').\nالبرنامج شغال زي ما هو على OneDrive، ومفيش حاجة اتغيرت.');}}
+   else ls.removeItem('cloud-sp-want');
+  }
   if(fresh){ss.removeItem('cloud-boot');C.etag=ls.getItem('cloud-etag')||null;C.synced=true;C.state='ok';C.last=stamp();
    if(ls.getItem('cloud-pending'))schedule();
    hideCover();ui();return;}
@@ -168,6 +216,7 @@ C.ready=(async()=>{
   const pending=!TEST&&ls.getItem('cloud-pending')&&ls.getItem('cloud-etag');
   if(pending&&p.etag!==ls.getItem('cloud-etag')){await conflict(JSON.stringify(bundle()));return;}
   if(pending){C.etag=p.etag;C.synced=true;hideCover();schedule();ui();return;}
+  if(!SP&&!TEST){try{const m=await g(G_OD+enc('ENGINOX App Data/MOVED-TO-SHAREPOINT.txt'));if(m.ok){showCover('📁 بيانات البرنامج اتنقلت لأرشيف الشركة على SharePoint.<br>دوس «كمّل» علشان الجهاز ده كمان يشتغل منه.<br><br><button id="sp-join" style="font:inherit;padding:.6rem 1.4rem;border-radius:9px;border:0;background:#18566f;color:#fff;cursor:pointer">كمّل</button>');document.getElementById('sp-join').onclick=()=>C.activateSP('join');return;}}catch{}}
   apply(p.data);lsSet('cloud-etag',p.etag);ss.setItem('cloud-boot',String(Date.now()));location.reload();
  }catch(e){
   if(String(e?.message)==='login')return;
@@ -547,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.4</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.5</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -4819,14 +4868,17 @@ P3.pdf=async function(w,kind){
  return wrapJpegPdf(images);
 };
 /* OneDrive «Weekly Accounts / Week yyyy-mm-dd» — same name every time, so a re-close replaces the old file */
+P3.where=()=>window.CLOUD?.sp?'أرشيف الشركة ← Accounts ← Weekly':'OneDrive ← Weekly Accounts';
 P3.upload=async function(blob,start,name){
  if(!window.CLOUD?.g||window.CLOUD.test||demoSnapshot)return null;
+ if(window.CLOUD.sp)return await window.CLOUD.upload('Weekly/Week '+start+'/'+name,blob);
  const path=encodeURIComponent('Week '+start)+'/'+encodeURIComponent(name);
  const r=await window.CLOUD.g('https://graph.microsoft.com/v1.0/me/drive/items/'+WEEKLY_CLOUD+':/'+path+':/content?@microsoft.graph.conflictBehavior=replace',{method:'PUT',headers:{'Content-Type':'application/pdf'},body:blob});
  if(!r.ok)throw Error('upload '+r.status);
  return (await r.json()).webUrl||name;
 };
 P3.folderUrl=async function(){
+ if(window.CLOUD?.sp)return await window.CLOUD.folderUrl('Weekly');
  try{const r=await window.CLOUD.g('https://graph.microsoft.com/v1.0/me/drive/items/'+WEEKLY_CLOUD+'?$select=webUrl');if(r.ok)return (await r.json()).webUrl;}catch{}
  return '';
 };
@@ -4879,7 +4931,7 @@ async function p3CloseWeek(start=weekSelected,checked=false,cat=weekCategory){
   for(const k of cats)if(cw.docs[k].rows.length)files.push([p3File(start,k),k==='payroll'?await P3.pdf(cw,'close'):await catPDF(cw,k)]);
   let up=0;
   for(const [name,blob] of files){let ok=null;try{ok=await P3.upload(blob,start,name);}catch{}if(ok)up++;else downloadBlob(blob,name);}
-  if(up===files.length&&up)msg.push(done+' واتحفظ '+(up>1?up+' ملفات PDF':'الـPDF')+' في OneDrive ← Weekly Accounts ← Week '+start+(again?' (مكان النسخة القديمة)':'')+'.');
+  if(up===files.length&&up)msg.push(done+' واتحفظ '+(up>1?up+' ملفات PDF':'الـPDF')+' في '+P3.where()+' ← Week '+start+(again?' (مكان النسخة القديمة)':'')+'.');
   else if(up)msg.push(done+'. '+up+' ملف اتحفظ في الأرشيف، والباقي نزل في Downloads.');
   else msg.push(done+' والـPDF نزل في Downloads'+(window.CLOUD?.test?' (وضع تجربة: مفيش رفع على OneDrive).':' (الرفع على OneDrive ما نجحش دلوقتي).'));
  }catch{msg.push(done+'، بس تعذّر عمل الـPDF. افتحه من مكتبة الأسابيع ونزّله تاني.');}
@@ -4910,7 +4962,7 @@ docPDFAction=async function(){
  if(!w.docs[k].rows.length){$('notice').textContent='الكشف فاضي، مفيش حاجة تتحفظ.';return;}
  $('notice').textContent='جاري تجهيز الـPDF…';
  try{const blob=await catPDF(w,k),name=p3File(w.start,k);let ok=null;try{ok=await P3.upload(blob,w.start,name);}catch{}
-  if(ok)$('notice').textContent='الـPDF اتحفظ في OneDrive ← Weekly Accounts ← Week '+w.start+' باسم «'+name+'».';else{downloadBlob(blob,name);$('notice').textContent='الـPDF نزل في Downloads.';}}
+  if(ok)$('notice').textContent='الـPDF اتحفظ في '+P3.where()+' ← Week '+w.start+' باسم «'+name+'».';else{downloadBlob(blob,name);$('notice').textContent='الـPDF نزل في Downloads.';}}
  catch{$('notice').textContent='تعذّر عمل الـPDF.';}
 };
 
@@ -4921,7 +4973,7 @@ payrollArchivePage=function(){
   const state=split?Object.keys(weekCats).map(k=>mark((w.docs[k].closed?'🔒 ':'')+({payroll:'مرتبات',general:'عمومية',materials:'خامات'})[k],w.docs[k].closed?'good':'warn')).join(' '):mark(closed?'🔒 مقفول':'مفتوح',closed?'good':'warn');
   return ['<b>'+esc(weekLabel(w.start))+'</b>'+(w.start===weekOf(today())?' '+mark('الأسبوع الحالي'):''),state,payStr(t.payroll.due),payStr(t.general.due),payStr(t.materials.due),'<b>'+payStr(t.payroll.due+t.general.due+t.materials.due)+'</b>',
    button('فتح','p3Go',w.start)+(split?'':closed?button('فتح للتعديل','p3OpenW',w.start):weekHasRows(w)?button('قفل','p3CloseW',w.start):'')+button('PDF المرتبات','p3PdfW',w.start)];});
- $('app').innerHTML='<div class="intro"><small>إنجينوكس + ويلدكس · المصاريف الأسبوعية</small><div class="bar"><h1>🗂️ مكتبة الأسابيع</h1><div class="group">'+weekBtn('الأسبوع الحالي','gridCurrent')+'<button type="button" data-p3="folder">فتح فولدر الأرشيف</button></div></div><p>كل أسبوع بيبدأ الجمعة. من أسبوع 11-12-2026 كل كشف (المرتبات، العمومية، الخامات) بيتقفل لوحده من صفحته. تقدر تفتح أي كشف قديم وتعدّله، ولما تقفله تاني الـPDF بتاعه بيحل مكان القديم في OneDrive ← Weekly Accounts ← Week (التاريخ).</p></div>'+
+ $('app').innerHTML='<div class="intro"><small>إنجينوكس + ويلدكس · المصاريف الأسبوعية</small><div class="bar"><h1>🗂️ مكتبة الأسابيع</h1><div class="group">'+weekBtn('الأسبوع الحالي','gridCurrent')+'<button type="button" data-p3="folder">فتح فولدر الأرشيف</button></div></div><p>كل أسبوع بيبدأ الجمعة. من أسبوع 11-12-2026 كل كشف (المرتبات، العمومية، الخامات) بيتقفل لوحده من صفحته. تقدر تفتح أي كشف قديم وتعدّله، ولما تقفله تاني الـPDF بتاعه بيحل مكان القديم في أرشيف الشركة ← Accounts ← Weekly ← Week (التاريخ).</p></div>'+
   '<section class="panel">'+(rows.length?columns(['الأسبوع','الحالة','المرتبات','المصاريف العمومية','الخامات','الإجمالي',''],rows):empty('لسه مفيش أسابيع.'))+'</section>';
 };
 
@@ -5064,6 +5116,58 @@ function p3SlipsOpen(){
  d.addEventListener('change',e=>{if(e.target.id==='p3-all')d.querySelectorAll('[name=slip]').forEach(x=>{x.checked=e.target.checked;});});
 }
 
+/* ---------- 3.5: every file the program makes goes to the company archive (Accounts/…) instead of Downloads ---------- */
+P3.route=function(name){
+ const n=String(name);let m;
+ if((m=n.match(/^Week (\d{4}-\d{2}-\d{2})/)))return 'Weekly/Week '+m[1]+'/'+n;
+ if((m=n.match(/Payroll (\d{4}-\d{2}-\d{2})/)))return 'Weekly/Week '+m[1]+'/'+n;
+ if(/backup|نسخة|safety|أمان/i.test(n)&&/\.json$/i.test(n))return 'App Data/manual backups/'+n;
+ if(/مسحوبات|partner/i.test(n))return 'Partners/'+n;
+ if(/كشف حساب|statement/i.test(n))return 'Statements/'+n;
+ return 'Exports/'+today()+'/'+n;
+};
+P3.toast=function(html){
+ document.getElementById('p3-toast')?.remove();
+ const t=document.createElement('div');t.id='p3-toast';t.className='p3-toast';t.innerHTML=html+'<button type="button" class="p3-x" aria-label="قفل">×</button>';
+ document.body.appendChild(t);t.querySelector('.p3-x').onclick=()=>t.remove();setTimeout(()=>t.remove(),20000);
+};
+{
+ const rawClick=HTMLAnchorElement.prototype.click;
+ HTMLAnchorElement.prototype.click=function(){
+  const C=window.CLOUD;
+  if(!this.download||!/^blob:/.test(this.href)||!C?.sp||C.test||this.dataset.local)return rawClick.call(this);
+  const name=this.download,href=this.href,rel=P3.route(name);
+  P3.toast('⏳ بيتحفظ في أرشيف الشركة: <b>'+esc(rel)+'</b>');
+  void (async()=>{
+   try{
+    const blob=await (await fetch(href)).blob();
+    const url=await C.upload(rel,blob);
+    const local=URL.createObjectURL(blob);
+    P3.toast('✅ اتحفظ في أرشيف الشركة ← Accounts ← '+esc(rel.split('/').slice(0,-1).join(' ← '))+'<br><b>'+esc(name)+'</b><div class="p3-tb">'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">فتح / طباعة</a>':'')+'<a href="'+local+'" download="'+esc(name)+'" data-local="1">تنزيل نسخة هنا</a></div>');
+    setTimeout(()=>URL.revokeObjectURL(local),120000);
+   }catch(e){
+    P3.toast('⚠ ما اتحفظش في الأرشيف ('+esc(e.message)+')، فنزل في Downloads.');
+    const a=document.createElement('a');a.href=href;a.download=name;a.dataset.local='1';document.body.append(a);rawClick.call(a);a.remove();
+   }
+  })();
+ };
+}
+/* one-time switch banner (until this browser saves to the company archive) */
+{
+ const base=render;
+ render=function(){
+  base();
+  const C=window.CLOUD;
+  if(!C?.on||C.sp||C.test||!C.synced||document.getElementById('sp-move'))return;
+  $('app').insertAdjacentHTML('afterbegin','<div id="sp-move" class="p3-spbar"><b>📁 خطوة مرة واحدة:</b> انقل حفظ بيانات البرنامج والملفات لأرشيف الشركة على SharePoint (ENGINOX Archive ← Accounts). Microsoft هيطلب موافقة على صلاحية الأرشيف أول مرة.<button type="button" class="primary" data-p3="spmove">انقل دلوقتي</button></div>');
+ };
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-p3="spmove"]');if(!b)return;
+ if(!confirm('نقل حفظ البيانات لأرشيف الشركة؟\n• آخر نسخة من بياناتك هتتنسخ لـ ENGINOX Archive ← Accounts ← App Data.\n• الملفات القديمة في OneDrive هتفضل زي ما هي.\n• Microsoft هيطلب منك تسجيل دخول وموافقة مرة واحدة.\n\nاقفل أي نافذة تانية للبرنامج قبل ما تكمّل.'))return;
+ window.CLOUD.activateSP('move');
+},true);
+
 /* ---------- clicks ---------- */
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-p3],[data-action^="p3"]');if(!b)return;
@@ -5091,7 +5195,7 @@ document.addEventListener('click',e=>{
  else if(a==='p3Slips')p3SlipsOpen();
  else if(a==='p3Carry')p3Carry();
  else if(a==='p3Uncarry')p3Uncarry();
- else if(a==='folder'){void P3.folderUrl().then(u=>{if(u)window.open(u,'_blank','noopener');else alert('افتح OneDrive ← Weekly Accounts.');});}
+ else if(a==='folder'){void P3.folderUrl().then(u=>{if(u)window.open(u,'_blank','noopener');else alert('افتح '+P3.where()+'.');});}
 },true);
 document.addEventListener('change',e=>{
  const t=e.target;
@@ -5160,6 +5264,8 @@ document.head.insertAdjacentHTML('beforeend','<style id="p3-css">'+
 '.p3-two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.p3-radios{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-bottom:.4rem}.p3-radio{display:flex!important;align-items:center;gap:.35rem}.p3-radio input{width:auto}'+
 '.p3-err{color:#a12d32;font-weight:700;min-height:1em;margin:.2rem 0}.p3-warn{display:block;color:#8a4b00}.p3-bad td{background:#fff5f2}.p3-prev td{white-space:normal;vertical-align:top}.p3-prev select{max-width:12rem}'+
 '.p3-up{color:#1f6b45}.p3-down{color:#a12d32}.p3-wa{align-self:center;padding:.4rem .7rem}.p3-foot{justify-content:flex-start}'+
+'.p3-toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:99998;background:#113244;color:#fff;border-radius:12px;padding:.8rem 2.4rem .8rem 1rem;box-shadow:0 8px 24px #0005;max-width:min(92vw,560px);font-size:.92rem;line-height:1.6}.p3-toast a{color:#9fe0c0;margin-inline-end:1rem;font-weight:700}.p3-tb{margin-top:.35rem}.p3-toast .p3-x{position:absolute;top:.3rem;left:.4rem;background:transparent;border:0;color:#fff;font-size:1.2rem;min-height:0}'+
+'.p3-spbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;background:#e8f3fa;border:1px solid #b9d8ea;border-radius:12px;padding:.7rem 1rem;margin-bottom:.7rem}.p3-spbar button{margin-inline-start:auto}'+
 '.p3-warns li{margin:.25rem 0}.p3-list td{white-space:normal}.p3-list input[type=checkbox]{width:auto}'+
 '@media(max-width:640px){.p3-two{grid-template-columns:1fr}}'+
 '</style>');
