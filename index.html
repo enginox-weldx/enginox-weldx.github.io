@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.5 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.6 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.5</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.6</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -5167,6 +5167,57 @@ document.addEventListener('click',e=>{
  if(!confirm('نقل حفظ البيانات لأرشيف الشركة؟\n• آخر نسخة من بياناتك هتتنسخ لـ ENGINOX Archive ← Accounts ← App Data.\n• الملفات القديمة في OneDrive هتفضل زي ما هي.\n• Microsoft هيطلب منك تسجيل دخول وموافقة مرة واحدة.\n\nاقفل أي نافذة تانية للبرنامج قبل ما تكمّل.'))return;
  window.CLOUD.activateSP('move');
 },true);
+
+/* ---------- 3.6: quotes archived by the accountant (Quotations/<ref>.json next to the PDF) show up here to register with one click ---------- */
+P3.QDRIVES=[['ENGINOX','b!8thsMrtNc0SmOsiW2gESTWJ1PWDblolAi5df9RUIla_J0AImMmyCRrZ2u33TXNim','https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/Quotations/'],
+ ['WELDX','b!Cp94ajYNx0C_jxN8lg5NXGJ1PWDblolAi5df9RUIla_J0AImMmyCRrZ2u33TXNim','https://enginox.sharepoint.com/sites/WELDXArchive/Shared%20Documents/Quotations/']];
+P3.newQuotes=[];
+P3.scanQuotes=async function(){
+ const C=window.CLOUD;if(!C?.sp||!C.g)return;
+ const found=[];
+ for(const [company,drive,base] of P3.QDRIVES){
+  try{
+   const r=await C.g('https://graph.microsoft.com/v1.0/drives/'+drive+'/root:/Quotations:/children?$top=500');if(!r.ok)continue;
+   for(const f of (await r.json()).value||[]){
+    if(!f.file||!/\.json$/i.test(f.name))continue;
+    const ref=f.name.replace(/\.json$/i,'');
+    if((db.jobs??[]).some(j=>j.quoteRef===ref))continue;
+    try{const c=await fetch(f['@microsoft.graph.downloadUrl']);if(!c.ok)continue;const d=JSON.parse(await c.text());if(d.ref!==ref||d.company!==company)continue;found.push({ref,company,d,url:base+encodeURIComponent(ref)+'.pdf'});}catch{}
+   }
+  }catch{}
+ }
+ P3.newQuotes=found;
+ if(found.length&&topTab==='today')render();
+};
+P3.quoteJob=function(q){
+ const d=q.d,pg=d.program||{},items=d.items||[];
+ const sub=Math.round(items.reduce((t,it)=>t+Number(it.qty)*Number(it.rate),0)*100);
+ const disc=d.discount&&Number(d.discount.value)>0?d.discount:null;
+ const discountKind=disc?(disc.type==='percent'?'percent':'amount'):'none';
+ const discountValue=disc?Math.round(Number(disc.value)*100):0;
+ const vatRate=Math.round(Number(d.vat??14)*100);
+ const amount=sale(sub,discountKind,discountValue,vatRate).net;
+ return {title:pg.title||d.project,client:resolveClient(pg.client||d.client,q.company),contact:pg.contact||d.attention||'',quoteRef:q.ref,sentDate:d.date,quoteState:'sent',
+  offerBase:sub,discountKind,discountValue,vatRate,quoteUrl:q.url,pr:'',po:'',poDate:'',poUrl:'',stage:'عرض سعر',done:'',amount,company:q.company,id:uid(),quoteCreated:d.date,invoices:[],receipts:[],costs:[],...((pg.site||d.site)?{site:pg.site||d.site}:{})};
+};
+{
+ const base=todayItems;
+ todayItems=function(){
+  const items=base();
+  const add=P3.newQuotes.filter(q=>!(db.jobs??[]).some(j=>j.quoteRef===q.ref)).map(q=>{const j=P3.quoteJob(q);return {tone:'warn',text:'عرض سعر جديد في الأرشيف مش متسجّل: '+q.ref+' · '+j.client+(j.site?' – '+j.site:'')+' · '+j.title+' · '+fmt(sale(j.offerBase,j.discountKind,j.discountValue,j.vatRate).gross),btn:button('سجّله','p3RegQ',q.ref)};});
+  return [...add,...items];
+ };
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action="p3RegQ"]');if(!b)return;e.stopImmediatePropagation();
+ const q=P3.newQuotes.find(x=>x.ref===b.dataset.id);if(!q)return;
+ if((db.jobs??[]).some(j=>j.quoteRef===q.ref)){render();return;}
+ const job=P3.quoteJob(q);
+ if(!confirm('تسجيل عرض '+q.ref+' في البرنامج؟\n'+job.client+(job.site?' – '+job.site:'')+'\n'+job.title+'\nقبل الضريبة: '+fmt(job.amount)+'\nبالضريبة: '+fmt(sale(job.offerBase,job.discountKind,job.discountValue,job.vatRate).gross)))return;
+ const next=structuredClone(db);next.jobs.push(job);
+ if(commit(next,false,'تسجيل عرض سعر '+q.ref+' من الأرشيف')){P3.newQuotes=P3.newQuotes.filter(x=>x.ref!==q.ref);render();$('notice').textContent='اتسجّل عرض '+q.ref+' في «الشغل».';}
+},true);
+if(window.CLOUD?.ready)window.CLOUD.ready.then(()=>setTimeout(()=>void P3.scanQuotes(),1500));
 
 /* ---------- clicks ---------- */
 document.addEventListener('click',e=>{
