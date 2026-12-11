@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.13 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.14 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.13</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.14</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -4530,7 +4530,7 @@ payrollGrid=function(w){
    '<td class="g-money">'+(row?money(row.rate,'rate',row,'is-rate'):payStr(person.rate))+'</td>'+
    '<td class="g-money p3-plain">'+(x?payStr(x.wage):'–')+'</td>'+
    '<td class="g-money">'+(x?(row.pay.allowOn?money(x.allowance,'allow',row):(!closed?'<button type="button" class="p3-m is-zero" data-p3="edit" data-id="'+esc(id)+'" data-part="allow">لا</button>':'لا')):'–')+'</td>'+
-   '<td class="g-money">'+(x?money(x.short,'short',row,'is-plus'):'–')+'</td>'+
+   '<td class="g-money'+(x&&(row.pay.shortList?.length||x.carryIn)?' p3-has-sl':'')+'"'+(x&&x.short?' title="'+esc([...P3.shortItems(row.pay).map(P3.shortText),...(x.carryIn?['باقي الأسبوع اللي فات: '+payStr(x.carryIn)+' ج']:[])].join('\n'))+'"':'')+'>'+(x?money(x.short,'short',row,'is-plus'):'–')+'</td>'+
    '<td class="g-money">'+(x?money(x.bonus,'bonus',row,'is-plus'):'–')+'</td>'+
    '<td class="g-money">'+(x?money(x.transport,'tr',row,'is-plus'):'–')+'</td>'+
    '<td class="g-money">'+(x?money(x.deduction,'ded',row,'is-minus'):'–')+'</td>'+
@@ -4604,6 +4604,15 @@ document.addEventListener('scroll',e=>{if(e.target.classList?.contains('p3-wrap'
 
 /* ---------- write helpers ---------- */
 function p3Week(next,start){let w=companyWeeks(next,LEDGER).find(x=>x.start===start);if(!w){w=newWeek(LEDGER,start);(next.weeks??=[]).push(w);}return w;}
+/* 3.14: «عجز» is a list of reasons — each item {id,kind,days,amt,date,note}; shortDays/shortAmt stay the totals so the formula doesn't change */
+P3.SK={thu:'🌙 سهر خميس',cash:'💵 فلوس ناقصة في القبض',other:'✏ سبب تاني',old:'عجز (من غير سبب)'};
+P3.shortItems=p=>p?.shortList?.length?p.shortList:((p?.shortDays||p?.shortAmt)?[{id:'old',kind:'old',days:p.shortDays||0,amt:p.shortAmt||0}]:[]);
+P3.shortAmtOf=(it,rate)=>Math.round((it.days||0)*rate/100)+(it.amt||0);
+P3.shortText=it=>P3.SK[it.kind]+(it.date?' '+fmtDay(it.date).slice(0,5):'')+(it.note?' ('+it.note+')':'')+': '+[it.days?it.days/100+' يوم':'',it.amt?payStr(it.amt)+' ج':''].filter(Boolean).join(' + ');
+P3.setShort=(p,list)=>{list=list.filter(x=>(x.days||0)>0||(x.amt||0)>0);p.shortDays=sum(list,x=>x.days||0);p.shortAmt=sum(list,x=>x.amt||0);if(list.length&&!(list.length===1&&list[0].kind==='old'))p.shortList=list.map(x=>({...x,id:x.id==='old'?uid():x.id}));else delete p.shortList;};
+P3.slRow=it=>'<div class="p3-sli"><select name="slKind">'+Object.entries(P3.SK).filter(([k])=>k!=='old'||it.kind==='old').map(([k,l])=>'<option value="'+k+'"'+(k===it.kind?' selected':'')+'>'+l+'</option>').join('')+'</select>'+
+ '<input name="slDays" inputmode="decimal" dir="ltr" placeholder="أيام" value="'+(it.days?it.days/100:'')+'"><input name="slAmt" inputmode="decimal" dir="ltr" placeholder="جنيه" value="'+(it.amt?it.amt/100:'')+'"><input name="slDate" type="date" value="'+esc(it.date||'')+'"><input name="slNote" placeholder="ملاحظة" value="'+esc(it.note||'')+'"><button type="button" data-p3="slDel" title="شيل البند">×</button></div>';
+P3.readShort=d=>{const out=[];for(const el of d.querySelectorAll('.p3-sli')){const g=n=>String(el.querySelector('[name='+n+']').value).trim();const days=g('slDays')===''?0:parseUnits(g('slDays')),amt=g('slAmt')===''?0:parseUnits(g('slAmt'));if(days===null||amt===null||days<0||amt<0)return null;const date=g('slDate');out.push({id:uid(),kind:g('slKind'),days,amt,...(dayValid(date)?{date}:{}),...(g('slNote')?{note:g('slNote')}:{})});}return out;};
 function p3RowFor(doc,person){
  let {row}=payrollWorkerRow(doc,person);
  if(!row){row={id:uid(),workerId:person.id,label:person.name,ref:person.role,note:'',date:doc.rows[0]?.date??'',rate:person.rate,dailyAllowance:0,extraHours:0,extraRate:0,bonus:0,deduction:0,d0:0,d1:0,d2:0,d3:0,d4:0,d5:0,d6:0,payments:[],gridZeros:[]};row.pay=p3NewPay(row,person);doc.rows.push(row);}
@@ -4678,19 +4687,21 @@ function p3Edit(id,part){
   '<p class="muted">'+esc(row.ref)+' · حضور '+x.present+' أيام · مجموع اليوميات '+x.units/100+'</p>'+
   sec('rate','اليومية',inp('rate','اليومية بالجنيه',m(row.rate),'بتتضرب في مجموع اليوميات (الحضور + السهر).'))+
   sec('allow','البدل','<label class="p3-radio"><input type="checkbox" name="allowOn"'+(p.allowOn?' checked':'')+'> مستحق بدل</label>'+inp('allow','قيمة البدل لكل يوم حضور',m(p.allow),'بدل واحد لكل يوم حضور، حتى لو اليوم فيه سهر. دلوقتي = '+payStr(x.allowance)))+
-  sec('short','عجز (فلوس ليه من الأسبوع اللي فات)','<div class="p3-two">'+inp('shortDays','أيام عجز',m(p.shortDays),'× اليومية')+inp('shortAmt','أو مبلغ عجز بالجنيه',m(p.shortAmt))+'</div>')+
+  sec('short','عجز (فلوس ليه من قبل كده) — كل بند بسببه','<div class="p3-sl">'+P3.shortItems(p).map(P3.slRow).join('')+'</div><button type="button" data-p3="slAdd">＋ بند عجز</button><small class="muted"> الأيام بتتضرب في اليومية.</small>'+(x.carryIn?'<p class="muted">+ باقي مرتب الأسبوع اللي فات (اترحّل): '+payStr(x.carryIn)+'</p>':''))+
   sec('ded','خصم','<div class="p3-two">'+inp('ded','الخصم بالجنيه',m(row.deduction),'غير السلفة؛ السلف بتتسجل من «+» في عمود السلف.')+'<label>سبب الخصم<input name="note" value="'+esc(row.note)+'" placeholder="اختياري"></label></div>')+
   sec('bonus','مكافأة','<div class="p3-two">'+inp('bonusDays','أيام مكافأة',m(p.bonusDays),'× اليومية، من غير بدل')+inp('bonusAmt','أو مبلغ مكافأة بالجنيه',m(p.bonusAmt))+'</div>')+
   sec('tr','مواصلات','<div class="p3-radios">'+radio('trMode','none','مفيش',p.tr.mode==='none')+radio('trMode','perDay','لكل يوم × أيام حضوره ('+x.present+')',p.tr.mode==='perDay')+radio('trMode','days','لكل يوم × عدد أيام أختاره',p.tr.mode==='days')+radio('trMode','amount','مبلغ',p.tr.mode==='amount')+'</div><div class="p3-two">'+inp('trPerDay','المواصلات لليوم',m(p.tr.perDay))+inp('trDays','عدد الأيام',m(p.tr.days))+inp('trAmt','المبلغ',m(p.tr.amount))+'</div>')+
   (p.legacy?'<details><summary>الأرقام قبل التحديث</summary><p class="muted">المستحق القديم: '+payStr(p.legacy.total)+' · مكافأة '+payStr(p.legacy.bonus)+' · عجز '+payStr(p.legacy.shortfall)+' · أيام مُرحّلة '+p.legacy.carry/100+' · مواصلات '+payStr(p.legacy.transport)+'</p></details>':'');
  const d=p3Dialog('تعديل · '+esc(row.label),body,{onOk:d=>{
-  const v={rate:p3Num(d,'rate'),allow:p3Num(d,'allow'),shortDays:p3Num(d,'shortDays'),shortAmt:p3Num(d,'shortAmt'),ded:p3Num(d,'ded'),bonusDays:p3Num(d,'bonusDays'),bonusAmt:p3Num(d,'bonusAmt'),trPerDay:p3Num(d,'trPerDay'),trDays:p3Num(d,'trDays'),trAmt:p3Num(d,'trAmt')};
+  const v={rate:p3Num(d,'rate'),allow:p3Num(d,'allow'),shortDays:0,shortAmt:0,ded:p3Num(d,'ded'),bonusDays:p3Num(d,'bonusDays'),bonusAmt:p3Num(d,'bonusAmt'),trPerDay:p3Num(d,'trPerDay'),trDays:p3Num(d,'trDays'),trAmt:p3Num(d,'trAmt')};
   if(Object.values(v).some(n=>n===null))return 'اكتب أرقام صحيحة من غير سالب (الكسور زي 0.5 مسموحة).';
   if(!(v.rate>0))return 'اليومية لازم تكون أكبر من صفر.';
+  const sl=P3.readShort(d);if(!sl)return 'راجع أرقام العجز.';
   const mode=d.querySelector('[name="trMode"]:checked')?.value??'none';
   const next=structuredClone(db),r=companyWeeks(next,LEDGER).find(z=>z.start===w.start).docs.payroll.rows.find(z=>z.id===id);
   r.rate=v.rate;r.deduction=v.ded;r.note=d.querySelector('[name="note"]').value.trim();
   Object.assign(r.pay,{allowOn:d.querySelector('[name="allowOn"]').checked,allow:v.allow,shortDays:v.shortDays,shortAmt:v.shortAmt,bonusDays:v.bonusDays,bonusAmt:v.bonusAmt,tr:{mode,perDay:v.trPerDay,days:v.trDays,amount:v.trAmt}});
+  P3.setShort(r.pay,sl);
   if(mode==='perDay'&&!v.trPerDay||mode==='days'&&(!v.trPerDay||!v.trDays)||mode==='amount'&&!v.trAmt)return 'كمّل بيانات المواصلات أو اختار «مفيش».';
   const due=p3Parts(r).due;
   if(due<0)return 'الخصم أكبر من المستحق.';
@@ -4732,80 +4743,129 @@ function p3Match(name,people){
  return best&&bd<=2&&!tie?{id:best.id,how:'near'}:{id:'',how:''};
 }
 /* text → [{text,name,att,ot,workerId,how}] ; heading lines switch between «حضور» and «سهر» */
+/* money inside a line: مواصلات 30 → transport · ناقص/عجز 150 → cash shortage · 50 جنيه (no type) → flagged */
+P3.money=function(line){
+ let t=' '+digitText(line).replace(/[:=]/g,' ')+' ';const m={tr:0,cash:0,unk:0},n=x=>Math.round(Number(x)*100);
+ const J='(?:\\s*(?:جنيه|جنية|جنيها|ج\\.?م|ج))?';
+ t=t.replace(new RegExp('(?:مواصلات|مواصلة|موصلات|انتقالات)\\s*(\\d+(?:\\.\\d+)?)'+J,'g'),(_,x)=>{m.tr+=n(x);return ' ';});
+ t=t.replace(new RegExp('(?:ناقص[هة]?(?:\\s+(?:من|ف|في)\\s+(?:القبض|المرتب|الفلوس))?|فلوس\\s+ناقص[هة]?|عجز(?:\\s+فلوس)?)\\s*(\\d+(?:\\.\\d+)?)'+J,'g'),(_,x)=>{m.cash+=n(x);return ' ';});
+ t=t.replace(/(\d+(?:\.\d+)?)\s*(?:جنيه|جنية|جنيها|ج\.?م|ج)(?=\s)/g,(_,x)=>{m.unk+=n(x);return ' ';});
+ return {rest:t.replace(/\s+/g,' ').trim(),...m};
+};
+/* text → [{text,name,att,ot,tr,cash,unk,flags,workerId,how}] ; headings switch between «حضور» «سهر» «مواصلات» «عجز» */
 function p3Parse(text,people){
  let mode='att';const out=new Map(),order=[];
  for(const raw of String(text).split(/\r?\n/)){
   const line=p3Strip(raw);if(!line)continue;
   const plain=cleanName(line);
+  const hp=plain.replace(/[^\u0621-\u064A\s]/g,' ').replace(/\s+/g,' ').trim();
+  if(/^(ال)?(مواصلات|انتقالات)$/.test(hp)){mode='tr';continue;}
+  if(/^(ال)?(عجز|ناقص|ناقصه|فلوس ناقصه|الفلوس الناقصه)$/.test(hp)){mode='cash';continue;}
   const heading=line.length<60&&cleanName(digitText(line)).replace(P3.head,' ').replace(/[\d\/.:\-–—=*()،,!؟?]+/g,' ').trim()==='';
   if(/سهر/.test(plain)&&heading){mode='ot';continue;}
   if(/(حضور|الحضور)/.test(plain)&&heading){mode='att';continue;}
   if(heading)continue;
-  const name=p3NameOf(line);if(!name||name.length<3)continue;
-  const inlineOt=/سهر/.test(plain);
-  let val=p3Value(line.replace(/[؀-ۿ\s]+/g,m=>' '+m+' '));
-  const isOt=mode==='ot'||inlineOt;
+  const mo=P3.money(line);let rest=mo.rest;
+  if((mode==='tr'||mode==='cash')&&!mo.tr&&!mo.cash&&!mo.unk){const q=digitText(rest).match(/(\d+(?:\.\d+)?)/);if(q){mo[mode]+=Math.round(Number(q[1])*100);rest=digitText(rest).replace(q[0],' ');}}
+  rest=rest.replace(/(^|\s)و(?=\s|$)/g,' ').replace(/\s(و)(?=\S)/g,' ');
+  const name=p3NameOf(rest);if(!name||name.length<3)continue;
+  const hasMoney=mo.tr||mo.cash||mo.unk,dayish=/(\d|يوم|نص|ربع|سهر|حضور|غياب)/.test(digitText(rest).replace(name,''));
   const m=p3Match(name,people),k=m.id||'?'+name;
-  let e=out.get(k);if(!e){e={text:line,name,att:0,ot:0,workerId:m.id,how:m.how,otOnly:false};out.set(k,e);order.push(k);}else e.text+=' / '+line;
+  let e=out.get(k);if(!e){e={text:line,name,att:0,ot:0,tr:0,cash:0,unk:0,flags:[],workerId:m.id,how:m.how,otOnly:false,money:false};out.set(k,e);order.push(k);}else e.text+=' / '+line;
+  e.tr+=mo.tr;e.cash+=mo.cash;e.unk+=mo.unk;
+  if(mode==='tr'||mode==='cash'||(hasMoney&&!dayish)){e.money=true;continue;}
+  const pl=cleanName(rest),inlineOt=/سهر/.test(pl);
+  let val=p3Value(rest.replace(/[؀-ۿ\s]+/g,x=>' '+x+' '));
+  const isOt=mode==='ot'||inlineOt;
   if(isOt&&!inlineOt){e.ot+=val??50;}
-  else if(inlineOt){const base=line.split(/سهر/)[0],after=line.split(/سهر/).slice(1).join(' ');const a=p3Value(base),o=p3Value(after);e.att=Math.max(e.att,a&&a<=100?a:100);e.ot+=o??50;}
+  else if(inlineOt){const base=rest.split(/سهر/)[0],after=rest.split(/سهر/).slice(1).join(' ');const a=p3Value(base),o=p3Value(after);e.att=Math.max(e.att,a&&a<=100?a:100);e.ot+=o??50;}
   else{if(val!==null&&val>100){e.att=Math.max(e.att,100);e.ot+=val-100;}else e.att=Math.max(e.att,val??100);}
  }
- for(const k of order){const e=out.get(k);if(!e.att&&e.ot){e.att=100;e.otOnly=true;}}
+ for(const k of order){const e=out.get(k);if(!e.att&&e.ot){e.att=100;e.otOnly=true;}
+  e.moneyOnly=e.money&&!e.att&&!e.ot;
+  if(e.att+e.ot>300)e.flags.push('رقم كبير ('+(e.att+e.ot)/100+' يوم) — اتأكد');
+  if(e.unk)e.flags.push(payStr(e.unk)+' ج مش عارف هي مواصلات ولا عجز — اكتبها «مواصلات» أو «عجز»');}
  return order.map(k=>out.get(k));
 }
 let p3Draft=null;
 function p3ImportOpen(date=today()){
  const start=weekSelected;if(moveDay(start,6)<date||date<start)date=start>today()?start:(moveDay(start,6)<today()?moveDay(start,6):today());
  const opts=workdays.map((l,i)=>{const d=moveDay(start,i);return d>today()?'':'<option value="'+d+'"'+(d===date?' selected':'')+'>'+l+' '+fmtDay(d)+'</option>';}).join('');
- const body='<div class="p3-two"><label>اليوم<select name="day" id="p3-day">'+opts+'</select></label><label>المصدر<select name="source" id="p3-src"><option value="paste">لصق من الجروب (أنا)</option><option value="ai">من الـ AI</option></select></label></div>'+
+ const thu=P3.thuDate(start),thuOpt=thu?'<option value="thu">🌙 سهر خميس '+fmtDay(thu)+' (الأسبوع اللي فات اتقفل) ← يتحسب «عجز» هنا</option>':'';
+ const body='<div class="p3-two"><label>اليوم<select name="day" id="p3-day">'+opts+thuOpt+'</select></label><label>المصدر<select name="source" id="p3-src"><option value="paste">لصق من الجروب (أنا)</option><option value="ai">من الـ AI</option></select></label></div>'+
+  '<details class="p3-fmt"><summary>📝 شكل الرسالة اللي البرنامج بيفهمها</summary><pre>'+esc(P3.FMT)+'</pre><button type="button" data-p3="fmtCopy">نسخ الشكل ده (للمشرف)</button></details>'+
   '<label>الصق هنا رسايل الجروب أو اكتب سطر لكل صنايعي (الاسم والرقم)<textarea id="p3-text" rows="8" placeholder="مثال:\nاسماء الحضور اليوم\nمحمد أحمد\nفراج عيد\nسهر\nفراج عيد نص\n\nأو:\nمحمد أحمد 1\nفراج عيد 1.5"></textarea></label>'+
   '<div class="group"><button type="button" class="primary" data-p3="parse">اقرا الكلام</button><button type="button" data-p3="aiFile">هات حضور اليوم من ملف الـ AI</button></div><div id="p3-preview"></div>';
  p3Draft=null;
  const d=p3Dialog('📋 استيراد حضور يوم',body,{wide:true,ok:'اعتماد الحضور',onOk:()=>p3ImportApply()});
  d.querySelector('#p3-ok').disabled=true;
 }
+P3.FMT='تمام يوم الأربع 16/12\nحضور:\nمحمد أحمد\nفراج عيد\nشريف الروبي\nسهر:\nفراج عيد نص\nشريف الروبي يوم\nمواصلات:\nمحمد أحمد 30\nعجز:\nعماد حمدي 150';
+/* the Thursday of the week before `start`, when that week's payroll is already closed */
+P3.thuDate=start=>{const pw=companyWeeks(db,LEDGER).find(x=>x.start===moveDay(start,-7));return pw&&pw.docs.payroll.closed&&moveDay(start,-1)<=today()?moveDay(start,-1):'';};
 function p3Preview(){
- const date=$('p3-day').value,start=weekSelected,i=workdays.findIndex((_,j)=>moveDay(start,j)===date);
+ const sel=$('p3-day').value,thu=sel==='thu',start=weekSelected,date=thu?P3.thuDate(start):sel,i=thu?-1:workdays.findIndex((_,j)=>moveDay(start,j)===date);
  const people=crew(db,LEDGER).filter(w=>w.active),doc=gridWeek(db,start)?.docs.payroll;
  const list=p3Parse($('p3-text').value,people);
- p3Draft={date,i,source:$('p3-src').value,text:$('p3-text').value,rows:list.map(e=>{
+ p3Draft={date,i,thu,source:$('p3-src').value,text:$('p3-text').value,rows:list.map(e=>{
   const person=people.find(w=>w.id===e.workerId),row=person&&doc?payrollWorkerRow(doc,person).row:null,k='d'+i;
+  if(thu){
+   const days=e.ot||e.att,dup=row&&P3.shortItems(row.pay).some(it=>it.kind==='thu'&&it.date===date);
+   const flags=[...e.flags,...(dup?['سهر الخميس ده متسجل له قبل كده']:[])];
+   return {...e,flags,value:days,now:'',src:'',include:!!e.workerId&&!flags.length&&(days>0||e.cash>0||e.tr>0),conflict:false,dup};
+  }
   const now=row?p3Cell(row,k):'',src=row?.pay?.src?.[k],value=e.att+e.ot;
-  const conflict=now!==''&&Number(now)*100!==value;
-  return {...e,value,now,src,include:!!e.workerId&&!(conflict&&src==='manual'),conflict};
+  const conflict=!e.moneyOnly&&now!==''&&Number(now)*100!==value;
+  return {...e,value,now,src,include:!!e.workerId&&!(conflict&&src==='manual')&&!e.flags.length,conflict};
  })};
  p3PaintPreview();
 }
+P3.moneyTxt=r=>[r.tr?'🚌 مواصلات '+payStr(r.tr)+' ج':'',r.cash?'💵 عجز: فلوس ناقصة '+payStr(r.cash)+' ج':'',r.unk?'⚠ '+payStr(r.unk)+' ج؟':''].filter(Boolean).join('<br>');
 function p3PaintPreview(){
  const box=$('p3-preview');if(!box||!p3Draft)return;
+ const thu=p3Draft.thu;
  const people=crew(db,LEDGER).filter(w=>w.active).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
- const used=new Set(p3Draft.rows.map(r=>r.workerId).filter(Boolean));
- const absent=people.filter(w=>!used.has(w.id));
- const rows=p3Draft.rows.map((r,n)=>'<tr class="'+(r.workerId?'':'p3-bad')+'"><td><input type="checkbox" data-p3n="'+n+'" data-f="include"'+(r.include?' checked':'')+'></td><td><small>'+esc(r.text)+'</small></td><td><select data-p3n="'+n+'" data-f="workerId"><option value="">— اختار —</option>'+people.map(w=>'<option value="'+w.id+'"'+(w.id===r.workerId?' selected':'')+'>'+esc(w.name)+'</option>').join('')+'</select>'+(r.how==='near'?'<small class="p3-warn">اتطابق بالتقريب، اتأكد</small>':'')+'</td>'+
-  '<td><input dir="ltr" class="grid-unit" data-p3n="'+n+'" data-f="value" value="'+r.value/100+'"></td><td>'+(r.ot?'سهر '+r.ot/100:'—')+(r.otOnly?' <small class="p3-warn">في السهر بس، اتحسب له يوم</small>':'')+'</td><td>'+(r.now===''?'—':esc(r.now)+(r.src?' <small>('+(P3.src[r.src]||r.src)+')</small>':''))+(r.conflict?' <small class="p3-warn">'+(r.src==='manual'?'إنت كاتبها بإيدك، مش هتتغير غير لو علّمت عليها':'هتتغير')+'</small>':'')+'</td></tr>').join('');
+ const used=new Set(p3Draft.rows.filter(r=>!r.moneyOnly).map(r=>r.workerId).filter(Boolean));
+ const absent=thu?[]:people.filter(w=>!used.has(w.id));
+ const rows=p3Draft.rows.map((r,n)=>'<tr class="'+(r.workerId&&!r.flags.length?'':'p3-bad')+'"><td><input type="checkbox" data-p3n="'+n+'" data-f="include"'+(r.include?' checked':'')+'></td><td><small>'+esc(r.text)+'</small>'+r.flags.map(f=>'<br><small class="p3-warn">'+esc(f)+'</small>').join('')+'</td><td><select data-p3n="'+n+'" data-f="workerId"><option value="">— اختار —</option>'+people.map(w=>'<option value="'+w.id+'"'+(w.id===r.workerId?' selected':'')+'>'+esc(w.name)+'</option>').join('')+'</select>'+(r.how==='near'?'<small class="p3-warn">اتطابق بالتقريب، اتأكد</small>':'')+'</td>'+
+  '<td>'+(r.moneyOnly&&!thu?'<small class="muted">فلوس بس</small>':'<input dir="ltr" class="grid-unit" data-p3n="'+n+'" data-f="value" value="'+r.value/100+'">')+'</td><td>'+(thu?(r.value?'🌙 سهر خميس '+r.value/100+' يوم ← عجز':'—'):(r.ot?'سهر '+r.ot/100:'—')+(r.otOnly?' <small class="p3-warn">في السهر بس، اتحسب له يوم</small>':''))+'</td><td>'+(P3.moneyTxt(r)||'—')+'</td>'+
+  (thu?'':'<td>'+(r.now===''?'—':esc(r.now)+(r.src?' <small>('+(P3.src[r.src]||r.src)+')</small>':''))+(r.conflict?' <small class="p3-warn">'+(r.src==='manual'?'إنت كاتبها بإيدك، مش هتتغير غير لو علّمت عليها':'هتتغير')+'</small>':'')+'</td>')+'</tr>').join('');
  const ok=p3Draft.rows.filter(r=>r.include&&r.workerId).length;
- box.innerHTML=(p3Draft.rows.length?'<div class="scroll"><table class="p3-prev"><thead><tr><th></th><th>الكلام</th><th>الصنايعي</th><th>اليوم ده</th><th>منها</th><th>المسجل دلوقتي</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="p3-warn">مالقيتش أسماء في الكلام ده.</p>')+
+ box.innerHTML=(p3Draft.rows.length?'<div class="scroll"><table class="p3-prev"><thead><tr><th></th><th>الكلام</th><th>الصنايعي</th><th>'+(thu?'أيام السهر':'اليوم ده')+'</th><th>'+(thu?'هيتسجل':'منها')+'</th><th>فلوس</th>'+(thu?'':'<th>المسجل دلوقتي</th>')+'</tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="p3-warn">مالقيتش أسماء في الكلام ده.</p>')+
   (absent.length?'<details><summary>مش موجودين في الكلام ('+absent.length+')</summary><p class="muted">'+absent.map(w=>esc(w.name)).join('، ')+'</p><label class="p3-radio"><input type="checkbox" id="p3-absent"'+(p3Draft.absent?' checked':'')+'> سجّلهم غياب (0) في اليوم ده — مش هيغيّر حاجة إنت كاتبها بإيدك</label></details>':'')+
-  '<p><b>'+ok+'</b> صنايعي هيتسجلوا يوم '+esc(fmtDay(p3Draft.date))+'.</p>';
+  '<p><b>'+ok+'</b> صنايعي '+(thu?'هيتسجل لهم سهر خميس '+esc(fmtDay(p3Draft.date))+' في «عجز» الأسبوع ده.':'هيتسجلوا يوم '+esc(fmtDay(p3Draft.date))+'.')+'</p>';
  const okBtn=$('p3-ok');if(okBtn)okBtn.disabled=!ok;
 }
 function p3ImportApply(){
  if(!p3Draft)return 'اضغط «اقرا الكلام» الأول.';
- const {date,i,source}=p3Draft,start=weekSelected,people=crew(db,LEDGER);
+ const {date,i,source,thu}=p3Draft,start=weekSelected,people=crew(db,LEDGER);
  const pick=p3Draft.rows.filter(r=>r.include&&r.workerId);
  if(new Set(pick.map(r=>r.workerId)).size!==pick.length)return 'نفس الصنايعي متكرر. شيل العلامة من سطر منهم.';
  if(pick.some(r=>!num(r.value)||r.value>500))return 'راجع الأرقام (من 0 لحد 5).';
- const next=structuredClone(db);
- for(const r of pick){const err=p3SetDay(next,start,people.find(w=>w.id===r.workerId),i,r.value,source);if(err)return err;}
- if(p3Draft.absent){const doc=p3Week(next,start).docs.payroll;
-  for(const w of people.filter(w=>w.active&&!pick.some(r=>r.workerId===w.id))){const row=payrollWorkerRow(doc,w).row;const k='d'+i;if(row&&row.pay?.src?.[k]==='manual')continue;if(row&&row[k]>0)continue;const err=p3SetDay(next,start,w,i,0,source);if(err)return err;}}
- const doc=p3Week(next,start).docs.payroll;(doc.imports??=[]).push({date,at:ts(),source,count:pick.length,text:p3Draft.text.slice(0,4000)});
- if(!commit(next,false,'استيراد حضور '+fmtDay(date)+' ('+(source==='ai'?'AI':'لصق')+') · '+pick.length+' صنايعي'))return 'ما اتحفظش.';
- p3Draft=null;render();$('notice').textContent='اتسجل حضور '+pick.length+' صنايعي يوم '+fmtDay(date)+'.';
+ const next=structuredClone(db),notes=[];
+ const doc=p3Week(next,start).docs.payroll;if(doc.closed)return 'كشف الأسبوع ده مقفول.';
+ for(const r of pick){
+  const person=people.find(w=>w.id===r.workerId);
+  if(!thu&&!(r.moneyOnly&&!r.value)){const err=p3SetDay(next,start,person,i,r.value,source);if(err)return err;}
+  const row=p3RowFor(doc,person);if(!row.date)row.date=start;
+  const list=P3.shortItems(row.pay).map(x=>({...x}));
+  if(thu&&r.value>0)list.push({id:uid(),kind:'thu',days:r.value,date});
+  if(r.cash)list.push({id:uid(),kind:'cash',amt:r.cash,date});
+  if(r.tr){if(thu)list.push({id:uid(),kind:'other',amt:r.tr,date,note:'مواصلات الخميس'});
+   else if(row.pay.tr.mode==='none')row.pay.tr={...row.pay.tr,mode:'amount',amount:r.tr};
+   else if(row.pay.tr.mode==='amount')row.pay.tr.amount+=r.tr;
+   else notes.push(row.label+': المواصلات عنده محسوبة بالأيام — زوّد الـ'+payStr(r.tr)+' بإيدك');}
+  P3.setShort(row.pay,list);
+  if(payrollTotal(row)<rowPaid(row))return 'مستحق '+row.label+' هيبقى أقل من اللي اتدفعله.';
+ }
+ if(!thu&&p3Draft.absent){
+  for(const w of people.filter(w=>w.active&&!pick.some(r=>r.workerId===w.id&&!(r.moneyOnly&&!r.value)))){const row=payrollWorkerRow(doc,w).row;const k='d'+i;if(row&&row.pay?.src?.[k]==='manual')continue;if(row&&row[k]>0)continue;const err=p3SetDay(next,start,w,i,0,source);if(err)return err;}}
+ doc.updated=ts();(doc.imports??=[]).push({date,at:ts(),source,count:pick.length,...(thu?{kind:'thu'}:{}),text:p3Draft.text.slice(0,4000)});
+ if(!commit(next,false,(thu?'سهر خميس '+fmtDay(date)+' ← عجز أسبوع '+start:'استيراد حضور '+fmtDay(date))+' ('+(source==='ai'?'AI':'لصق')+') · '+pick.length+' صنايعي'))return 'ما اتحفظش.';
+ p3Draft=null;render();$('notice').textContent=(thu?'اتسجل سهر خميس '+fmtDay(date)+' لـ'+pick.length+' صنايعي في «عجز» الأسبوع ده.':'اتسجل حضور '+pick.length+' صنايعي يوم '+fmtDay(date)+'.')+(notes.length?' ⚠ '+notes.join(' · '):'');
 }
 async function p3AiFile(){
- const date=$('p3-day').value,box=$('p3-preview');
+ const date=$('p3-day').value==='thu'?P3.thuDate(weekSelected):$('p3-day').value,box=$('p3-preview');
  if(!window.CLOUD?.waFiles){box.innerHTML='<p class="p3-warn">ملفات الـ AI بتتقري من OneDrive بس (البرنامج لازم يكون متصل).</p>';return;}
  box.innerHTML='<p class="muted">بيدور في فولدر WhatsApp Attendance…</p>';
  let msgs=[];
@@ -5055,7 +5115,8 @@ P3.slipData=function(w,r){
  const x=p3Parts(r),p=r.pay,paid=r.payments,adv=paid.filter(v=>v.kind==='advance'),pay=paid.filter(v=>v.kind==='payment');
  const lines=[['الأجر',x.units/100+' يومية × '+payStr(r.rate),x.wage]];
  if(x.allowance)lines.push(['البدل',x.present+' يوم حضور × '+payStr(p.allow),x.allowance]);
- if(x.short)lines.push(['عجز (فلوس ليك من قبل كده)',[p.shortDays?p.shortDays/100+' يوم':'',p.shortAmt?payStr(p.shortAmt)+' ج':'',x.carryIn?'باقي الأسبوع اللي فات '+payStr(x.carryIn):''].filter(Boolean).join(' + '),x.short]);
+ for(const it of P3.shortItems(p))lines.push(['عجز · '+P3.SK[it.kind].replace(/^\S+\s/,'')+(it.date?' '+fmtDay(it.date).slice(0,5):''),[it.days?it.days/100+' يوم × '+payStr(r.rate):'',it.amt?payStr(it.amt)+' ج':'',it.note||''].filter(Boolean).join(' + '),P3.shortAmtOf(it,r.rate)]);
+ if(x.carryIn)lines.push(['عجز · باقي الأسبوع اللي فات','',x.carryIn]);
  if(x.bonus)lines.push(['مكافأة',[p.bonusDays?p.bonusDays/100+' يوم':'',p.bonusAmt?payStr(p.bonusAmt)+' ج':''].filter(Boolean).join(' + '),x.bonus]);
  if(x.transport)lines.push(['مواصلات',p.tr.mode==='perDay'?x.present+' يوم × '+payStr(p.tr.perDay):p.tr.mode==='days'?p.tr.days/100+' يوم × '+payStr(p.tr.perDay):'مبلغ',x.transport]);
  if(x.deduction)lines.push(['خصم',r.note||'',-x.deduction]);
@@ -5893,6 +5954,7 @@ document.addEventListener('click',e=>{
   return html.replace(/<span class="tk-item">مستحقات لسه ما اتدفعتش: <b>[^<]*<\/b><\/span>/g,owe>0?'<span class="tk-item tk-owe">💸 عليك لسه: <b>'+fmt(owe)+'</b></span>':'');
  };
 }
+document.head.insertAdjacentHTML('beforeend','<style>.p3-sli{display:grid;grid-template-columns:minmax(9rem,1.4fr) 4.5rem 5.5rem 9rem 1fr 2rem;gap:.3rem;margin-bottom:.3rem}.p3-sli button{padding:0!important;min-height:0!important}.p3-has-sl .p3-m::after{content:" ⓘ";font-size:.7em;opacity:.7}.p3-fmt pre{background:#f4f7fa;padding:.5rem;border-radius:8px;white-space:pre-wrap;font-size:.85rem}</style>');
 document.head.insertAdjacentHTML('beforeend','<style>.p3-paybox .p3-pay-part label,.p3-pay-acc{display:grid;gap:.2rem}.tk-owe b{color:#c0392b}</style>');
 
 /* ---------- clicks ---------- */
@@ -5903,6 +5965,9 @@ document.addEventListener('click',e=>{
  if(a==='edit'){rememberPayrollScroll?.();p3Edit(id,b.dataset.part);}
  else if(a==='p3Import')p3ImportOpen();
  else if(a==='parse')p3Preview();
+ else if(a==='slAdd'){b.closest('fieldset').querySelector('.p3-sl').insertAdjacentHTML('beforeend',P3.slRow({kind:'other'}));}
+ else if(a==='slDel')b.closest('.p3-sli').remove();
+ else if(a==='fmtCopy'){navigator.clipboard?.writeText(P3.FMT).then(()=>{b.textContent='اتنسخ ✓';},()=>{});}
  else if(a==='aiFile')void p3AiFile();
  else if(a==='p3Daily')p3DailyOpen();
  else if(a==='copy'){const t=$('p3-dtext');t.select();navigator.clipboard?.writeText(t.value).then(()=>{b.textContent='اتنسخت ✓';},()=>document.execCommand('copy'));}
