@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.18 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.19 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.18</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.19</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -4778,8 +4778,8 @@ function p3Parse(text,people){
   let val=p3Value(rest.replace(/[؀-ۿ\s]+/g,x=>' '+x+' '));
   const isOt=mode==='ot'||inlineOt;
   if(isOt&&!inlineOt){e.ot+=val??50;}
-  else if(inlineOt){const base=rest.split(/سهر/)[0],after=rest.split(/سهر/).slice(1).join(' ');const a=p3Value(base),o=p3Value(after);e.att=Math.max(e.att,a&&a<=100?a:100);e.ot+=o??50;}
-  else{if(val!==null&&val>100){e.att=Math.max(e.att,100);e.ot+=val-100;}else e.att=Math.max(e.att,val??100);}
+  else if(inlineOt){const base=rest.split(/سهر/)[0],after=rest.split(/سهر/).slice(1).join(' ');const a=p3Value(base),o=p3Value(after);if(a!==null)e.attSet=true;e.att=Math.max(e.att,a&&a<=100?a:100);e.ot+=o??50;}
+  else{if(val!==null)e.attSet=true;if(val!==null&&val>100){e.att=Math.max(e.att,100);e.ot+=val-100;}else e.att=Math.max(e.att,val??100);}
  }
  for(const k of order){const e=out.get(k);if(!e.att&&e.ot){e.att=100;e.otOnly=true;}
   e.moneyOnly=e.money&&!e.att&&!e.ot;
@@ -4847,9 +4847,11 @@ P3.dayRows=function(date,text,start,people,doc,source){
   const person=people.find(w=>w.id===e.workerId),row=person&&doc?payrollWorkerRow(doc,person).row:null,k='d'+i;
   if(thu){const days=e.ot||e.att,dup=row&&P3.shortItems(row.pay).some(it=>it.kind==='thu'&&it.date===date);const flags=[...e.flags,...(dup?['سهر الخميس ده متسجل له قبل كده']:[])];
    return {...e,date,i,thu:true,flags,value:days,now:'',src:'',include:!!e.workerId&&!flags.length&&(days>0||e.cash>0||e.tr>0),conflict:false};}
-  const now=row?p3Cell(row,k):'',src=row?.pay?.src?.[k],value=e.att+e.ot;
+  /* Friday counts as a day and a half for everyone (Taha 11-12-2026) — unless the message gives a number */
+  const fri=i===0&&!e.attSet&&e.att===100,att=fri?150:e.att;
+  const now=row?p3Cell(row,k):'',src=row?.pay?.src?.[k],value=att+e.ot;
   const conflict=!e.moneyOnly&&now!==''&&Number(now)*100!==value;
-  return {...e,date,i,thu:false,value,now,src,include:!!e.workerId&&!(conflict&&(src==='manual'||source==='auto'))&&!e.flags.length,conflict};
+  return {...e,att,fri,date,i,thu:false,value,now,src,include:!!e.workerId&&!(conflict&&(src==='manual'||source==='auto'))&&!e.flags.length,conflict};
  });
 };
 function p3Preview(){
@@ -4869,7 +4871,7 @@ function p3PaintPreview(){
  const people=crew(db,LEDGER).filter(w=>w.active).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
  const dates=[...new Set(p3Draft.rows.map(r=>r.date))];
  const one=(r,n)=>'<tr class="'+(r.workerId&&!r.flags.length?'':'p3-bad')+'"><td><input type="checkbox" data-p3n="'+n+'" data-f="include"'+(r.include?' checked':'')+'></td><td><small>'+esc(r.text)+'</small>'+r.flags.map(f=>'<br><small class="p3-warn">'+esc(f)+'</small>').join('')+'</td><td><select data-p3n="'+n+'" data-f="workerId"><option value="">— اختار —</option>'+people.map(w=>'<option value="'+w.id+'"'+(w.id===r.workerId?' selected':'')+'>'+esc(w.name)+'</option>').join('')+'</select>'+(r.how==='near'?'<small class="p3-warn">اتطابق بالتقريب، اتأكد</small>':'')+'</td>'+
-  '<td>'+(r.moneyOnly&&!r.thu?'<small class="muted">فلوس بس</small>':'<input dir="ltr" class="grid-unit" data-p3n="'+n+'" data-f="value" value="'+r.value/100+'">')+'</td><td>'+(r.thu?(r.value?'🌙 سهر خميس '+r.value/100+' يوم ← عجز':'—'):(r.ot?'سهر '+r.ot/100:'—')+(r.otOnly?' <small class="p3-warn">في السهر بس، اتحسب له يوم</small>':''))+'</td><td>'+(P3.moneyTxt(r)||'—')+'</td>'+
+  '<td>'+(r.moneyOnly&&!r.thu?'<small class="muted">فلوس بس</small>':'<input dir="ltr" class="grid-unit" data-p3n="'+n+'" data-f="value" value="'+r.value/100+'">')+'</td><td>'+(r.thu?(r.value?'🌙 سهر خميس '+r.value/100+' يوم ← عجز':'—'):(r.fri?'جمعة = يوم ونص'+(r.ot?' + ':''):'')+(r.ot?'سهر '+r.ot/100:(r.fri?'':'—'))+(r.otOnly?' <small class="p3-warn">في السهر بس، اتحسب له يوم</small>':''))+'</td><td>'+(P3.moneyTxt(r)||'—')+'</td>'+
   '<td>'+(r.thu?'—':(r.now===''?'—':esc(r.now)+(r.src?' <small>('+(P3.src[r.src]||r.src)+')</small>':''))+(r.conflict?' <small class="p3-warn">'+(r.src==='manual'?'إنت كاتبها بإيدك، مش هتتغير غير لو علّمت عليها':'هتتغير')+'</small>':''))+'</td></tr>';
  const head='<thead><tr><th></th><th>الكلام</th><th>الصنايعي</th><th>اليوم ده</th><th>منها</th><th>فلوس</th><th>المسجل دلوقتي</th></tr></thead>';
  const blocks=dates.map(dt=>{
@@ -4910,7 +4912,8 @@ function p3ImportApply(){
  if(!p3Draft)return 'اضغط «اقرا الكلام» الأول.';
  const {source}=p3Draft,start=weekSelected,people=crew(db,LEDGER);
  const pick=p3Draft.rows.filter(r=>r.include&&r.workerId);
- const keys=pick.map(r=>r.date+'|'+r.workerId);if(new Set(keys).size!==keys.length)return 'نفس الصنايعي متكرر في نفس اليوم. شيل العلامة من سطر منهم.';
+ const seen=new Map(),dups=[];for(const r of pick){const k=r.date+'|'+r.workerId;if(seen.has(k))dups.push((people.find(w=>w.id===r.workerId)?.name||'')+' ('+(r.thu?'سهر خميس ':P3.dn(r.date)+' ')+fmtDay(r.date)+')');else seen.set(k,1);}
+ if(dups.length)return 'متكرر في نفس اليوم: '+dups.join('، ')+'. شيل العلامة من سطر منهم.';
  if(pick.some(r=>!num(r.value)||r.value>500))return 'راجع الأرقام (من 0 لحد 5).';
  const next=structuredClone(db),notes=[];
  const err=P3.applyRows(next,start,pick,source,notes);if(err)return err;
