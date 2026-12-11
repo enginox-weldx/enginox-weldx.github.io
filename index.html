@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.17 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.18 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.17</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.18</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -830,7 +830,7 @@ const docTotals=(doc,k)=>({due:sum(doc.rows,r=>earned(k,r)),paid:sum(doc.rows,ro
 const weekTotals=w=>Object.keys(weekCats).map(k=>({...docTotals(w.docs[k],k),k}));
 const ts=()=>new Date().toISOString();
 const cashFigures=(d,company,end=today())=>{
- const jobs=company===LEDGER?d.jobs:d.jobs.filter(j=>co(j)===company);
+ const jobs=(company===LEDGER?d.jobs:d.jobs.filter(j=>co(j)===company)).filter(j=>!j.internal);
  const invoices=jobs.flatMap(j=>j.invoices).filter(i=>i.date&&i.date<=end);
  const inIdsByJob=new Map(jobs.map(j=>[j.id,new Set(j.invoices.filter(i=>i.date&&i.date<=end).map(i=>i.id))]));
  const receipts=jobs.flatMap(j=>j.receipts.filter(r=>r.date&&r.date<=end&&inIdsByJob.get(j.id).has(r.invoice)));
@@ -893,7 +893,7 @@ function paidVatPart(amount,vat,gross){
 function partnerFigures(d,c,end=today()){
  const f=cashFigures(d,c,end), s=partnerSetup(d,c), names=partnerNames(s), moves=partnerLines(d,c,end);
  let billedNet=0,vatEstimate=0,internalPlanned=0,internalHeld=0,heldCash=0;
- for(const j of d.jobs.filter(x=>c===LEDGER||co(x)===c)){
+ for(const j of d.jobs.filter(x=>(c===LEDGER||co(x)===c)&&!x.internal)){
   const paidByInvoice=new Map();
   const whByInvoice=new Map();
   for(const p of j.receipts){if(p.date&&p.date<=end){paidByInvoice.set(p.invoice,(paidByInvoice.get(p.invoice)??0)+settled(p));whByInvoice.set(p.invoice,(whByInvoice.get(p.invoice)??0)+(p.withheld??0));}}
@@ -3089,7 +3089,7 @@ const tabParent={today:'today',alerts:'today',sales:'sales',library:'sales',week
 function todayItems(){
  const c=activeCompany,t=today(),items=[];
  for(const a of pendingWorkAlerts(db,c))items.push({tone:a.kind==='quote'?'hot':'warn',text:a.kind==='quote'?'شغل عاجل لسه من غير عرض سعر: «'+a.j.title+'»':'أمر توريد '+a.j.po+' لسه من غير فاتورة: «'+a.j.title+'»',btn:button(a.kind==='quote'?'استكمل العرض':'أضف الفاتورة',a.kind==='quote'?'workAlertQuote':'workAlertInvoice',a.j.id)});
- for(const j of db.jobs.filter(x=>co(x)===c)){
+ for(const j of db.jobs.filter(x=>co(x)===c&&!x.internal)){
   const m=metrics(j);
   for(const i of m.inv)if(i.due&&i.due<t&&i.balance>0)items.push({tone:'hot',text:'فاتورة '+i.ref+' على '+j.client+' متأخرة من '+fmtDay(i.due)+' · باقي '+fmt(i.balance),btn:button('فتح','workAlertOpen',j.id)});
   if(!j.po&&qState(j)==='sent'&&j.sentDate&&j.sentDate<=moveDay(t,-14)&&!lowPriorityQuote(j))items.push({tone:'calm',text:'عرض «'+j.title+'» لـ'+j.client+' اتبعت '+fmtDay(j.sentDate)+' ومحدش رد',btn:button('فتح','workAlertOpen',j.id)});
@@ -5403,6 +5403,7 @@ P3.stateInfo=j=>{
  return u&&s!=='formal'?['🔥 عاجل · '+m[0].replace(/^\S+\s/,''),'s-urgent']:m;
 };
 P3.collect=j=>{
+ if(j.internal)return {done:true,label:'📄 ورق بس · مش شغل',cls:'paid'};
  const m=metrics(j),open=m.inv.filter(i=>i.balance>0);
  if(!m.inv.length)return null;
  if(!open.length){const last=j.receipts.map(r=>r.date).sort().at(-1);return {done:true,label:'✓ تم السداد'+(last?' '+fmtDay(last).slice(0,5):''),cls:'paid'};}
