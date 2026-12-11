@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.23 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.24 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.23</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.24</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -6195,7 +6195,7 @@ P3.breakdown=function(rows){
 /* 2) «📋 مراجعة»: pick a kind and days → sheet → WhatsApp text or PDF */
 P3.revText=function(secs,from,to){
  return 'مراجعة '+(from===to?P3.dn(from)+' '+fmtDay(from).slice(0,5):'من '+fmtDay(from).slice(0,5)+' لـ '+fmtDay(to).slice(0,5))+'\n\n'+
-  secs.map(s=>P3.secTitle(s)+':\n'+s.rows.map((x,i)=>(i+1)+'- '+x.name+' '+P3.itemTxt(x)).join('\n')).join('\n\n')+
+  secs.map(s=>P3.secTitle(s)+':\n'+(s.empty?s.empty:s.rows.map((x,i)=>(i+1)+'- '+x.name+' '+P3.itemTxt(x)).join('\n'))).join('\n\n')+
   '\n\nبرجاء الرد بـ «تمام» لو كله مظبوط، أو اكتب التصحيح.';
 };
 P3.revPdf=async function(secs,from,to){
@@ -6212,6 +6212,7 @@ P3.revPdf=async function(secs,from,to){
  for(const s of secs){
   if(y>H-220)newPage();
   g.fillStyle='#eef4f9';g.fillRect(M,y,W-2*M,58);txt(P3.secTitle(s)+'  ('+s.rows.length+')',W-M-20,y+29,{size:30,bold:true});y+=72;
+  if(s.empty){txt(s.empty,W-M-20,y+19,{size:26,color:'#5b7183'});y+=60;continue;}
   s.rows.forEach((x,i)=>{if(y>H-120){newPage();}
    if(i%2){g.fillStyle='#f8fafc';g.fillRect(M,y-6,W-2*M,50);}
    txt((i+1)+'',W-M-20,y+19,{size:24,color:'#5b7183'});txt(x.name,W-M-80,y+19,{size:28});txt(P3.itemTxt(x),M+20,y+19,{size:28,bold:true,align:'left'});y+=50;});
@@ -6221,37 +6222,106 @@ P3.revPdf=async function(secs,from,to){
  images.push(snap());
  return wrapJpegPdf(images,[595.28,841.89]);
 };
+/* ---------- 3.24: «الأسبوع كله + سهر الخميس» in one sheet, and «ماحدش» when a day is empty ---------- */
+P3.weekMatrix=function(start){
+ const thu=moveDay(start,-1),items=P3.recorded(thu,moveDay(start,6)),m=new Map();
+ const row=n=>{if(!m.has(n))m.set(n,{name:n,thu:0,d:Array.from({length:7},()=>({a:0,o:0})),tr:0,cash:0});return m.get(n);};
+ for(const x of items){
+  const i=workdays.findIndex((_,j)=>moveDay(start,j)===x.date);
+  if(x.kind==='att'&&i<0)continue; /* last week's Thursday attendance is last week's sheet */
+  const r=row(x.name);
+  if(x.kind==='thu')r.thu+=x.units;
+  else if(x.kind==='att'||x.kind==='ot'){if(i<0){if(x.date===thu)r.thu+=x.units;continue;}r.d[i][x.kind==='att'?'a':'o']+=x.units;}
+  else if(x.kind==='tr')r.tr+=x.amt;else if(x.kind==='cash')r.cash+=x.amt;}
+ const rows=[...m.values()].sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+ const tot={thu:sum(rows,r=>r.thu),d:workdays.map((_,i)=>({n:rows.filter(r=>r.d[i].a).length,o:rows.filter(r=>r.d[i].o).length})),tr:sum(rows,r=>r.tr),cash:sum(rows,r=>r.cash)};
+ return {start,thu,rows,tot};
+};
+P3.cellTxt=c=>!c.a&&!c.o?'':(c.a?String(c.a/100):'')+(c.o?(c.a?' + ':'')+'س'+c.o/100:'');
+P3.matrixHtml=function(M){
+ const cur=today(),head='<tr><th>الصنايعي</th><th>سهر خميس<br><small>'+fmtDay(M.thu).slice(0,5)+'</small></th>'+workdays.map((l,i)=>'<th>'+l+'<br><small>'+fmtDay(moveDay(M.start,i)).slice(0,5)+'</small></th>').join('')+'<th>مواصلات</th><th>عجز</th></tr>';
+ const body=M.rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+(r.thu?P3.uTxt(r.thu):'—')+'</td>'+r.d.map((c,i)=>'<td>'+(P3.cellTxt(c)||(moveDay(M.start,i)<=cur?'غ':''))+'</td>').join('')+'<td>'+(r.tr?payStr(r.tr):'—')+'</td><td>'+(r.cash?payStr(r.cash):'—')+'</td></tr>').join('');
+ const foot='<tr class="p3-mt"><td>الإجمالي</td><td>'+(M.tot.thu?(M.rows.filter(r=>r.thu).length+' سهروا'):'ماحدش سهر')+'</td>'+M.tot.d.map((t,i)=>'<td>'+(moveDay(M.start,i)>cur?'':t.n?t.n+(t.o?' · س'+t.o:''):'ماحدش')+'</td>').join('')+'<td>'+(M.tot.tr?payStr(M.tot.tr):'—')+'</td><td>'+(M.tot.cash?payStr(M.tot.cash):'—')+'</td></tr>';
+ return '<p class="muted">الرقم = الحضور بالأيام · «س» = سهر · «غ» = مفيش حاجة متسجلة في اليوم ده</p><div class="scroll"><table class="p3-prev p3-matrix"><thead>'+head+'</thead><tbody>'+body+foot+'</tbody></table></div>';
+};
+P3.matrixText=function(M){
+ const cur=today(),lines=['مراجعة الأسبوع '+fmtDay(M.start).slice(0,5)+' – '+fmtDay(moveDay(M.start,6)).slice(0,5)+' (مع سهر الخميس '+fmtDay(M.thu).slice(0,5)+')',''];
+ const thu=M.rows.filter(r=>r.thu);lines.push('سهر الخميس '+fmtDay(M.thu).slice(0,5)+':',...(thu.length?thu.map((r,i)=>(i+1)+'- '+r.name+' '+P3.uTxt(r.thu)):['ماحدش سهر']),'');
+ workdays.forEach((l,i)=>{const d=moveDay(M.start,i);if(d>cur)return;const list=M.rows.filter(r=>r.d[i].a||r.d[i].o);
+  lines.push(l+' '+fmtDay(d).slice(0,5)+':',...(list.length?list.map((r,k)=>(k+1)+'- '+r.name+' '+(r.d[i].a?P3.uTxt(r.d[i].a):'')+(r.d[i].o?(r.d[i].a?' + ':'')+'سهر '+P3.uTxt(r.d[i].o):'')):['ماحدش']),'');});
+ const tr=M.rows.filter(r=>r.tr),ca=M.rows.filter(r=>r.cash);
+ lines.push('مواصلات:',...(tr.length?tr.map((r,i)=>(i+1)+'- '+r.name+' '+payStr(r.tr)+' ج'):['مفيش']),'','عجز:',...(ca.length?ca.map((r,i)=>(i+1)+'- '+r.name+' '+payStr(r.cash)+' ج'):['مفيش']),'','برجاء الرد بـ «تمام» لو كله مظبوط، أو اكتب التصحيح.');
+ return lines.join('\n');
+};
+P3.matrixPdf=async function(M){
+ if(document.fonts){await Promise.all([document.fonts.load('400 20px "Work Arabic"'),document.fonts.load('700 20px "Work Arabic"')]);}
+ const W=1754,H=1240,X=50,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const g=canvas.getContext('2d'),images=[],cur=today();
+ const txt=(v,x,y,{size=22,bold=false,color='#172a43',align='center'}={})=>{g.font=(bold?'700 ':'400 ')+size+'px "Work Arabic", Tahoma, Arial, sans-serif';g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.direction='rtl';g.fillText(String(v),x,y);};
+ const cols=[['الصنايعي',300],['سهر خميس '+fmtDay(M.thu).slice(0,5),150],...workdays.map((l,i)=>[l+' '+fmtDay(moveDay(M.start,i)).slice(0,5),130]),['مواصلات',140],['عجز',140]];
+ const tw=sum(cols,c=>c[1]),sc=(W-2*X)/tw,rowH=44,per=Math.floor((H-300)/rowH);
+ const pages=[];for(let i=0;i<Math.max(1,M.rows.length);i+=per)pages.push(M.rows.slice(i,i+per));
+ const snap=()=>{const url=canvas.toDataURL('image/jpeg',.92),b=atob(url.split(',')[1]);return {data:Uint8Array.from(b,c=>c.charCodeAt(0)),width:W,height:H};};
+ const line=(vals,y,{head=false,bg}={})=>{if(bg){g.fillStyle=bg;g.fillRect(X,y,W-2*X,rowH);}let r=W-X;vals.forEach((v,i)=>{const cw=cols[i][1]*sc;txt(v,i===0?r-12:r-cw/2,y+rowH/2,{align:i===0?'right':'center',size:head?18:21,bold:head||i===0,color:head?'#fff':'#172a43'});r-=cw;});};
+ pages.forEach((list,pi)=>{
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#113244';g.fillRect(0,0,W,12);
+  txt('مراجعة الأسبوع '+fmtDay(M.start)+' – '+fmtDay(moveDay(M.start,6))+' مع سهر الخميس '+fmtDay(M.thu),W-X,70,{size:34,bold:true,align:'right'});
+  txt('الرقم = الحضور بالأيام · «س» = سهر · «غ» = مفيش حاجة متسجلة · برجاء الرد بـ «تمام» أو اكتب التصحيح',W-X,115,{size:20,color:'#5b7183',align:'right'});
+  let y=150;line(cols.map(c=>c[0]),y,{head:true,bg:'#18566f'});y+=rowH;
+  list.forEach((r,k)=>{line([r.name,r.thu?P3.uTxt(r.thu):'—',...r.d.map((c,i)=>P3.cellTxt(c)||(moveDay(M.start,i)<=cur?'غ':'')),r.tr?payStr(r.tr):'—',r.cash?payStr(r.cash):'—'],y,{bg:k%2?'#f4f7fa':undefined});y+=rowH;});
+  if(pi===pages.length-1){line(['الإجمالي',M.tot.thu?(M.rows.filter(r=>r.thu).length+' سهروا'):'ماحدش سهر',...M.tot.d.map((t,i)=>moveDay(M.start,i)>cur?'':t.n?t.n+(t.o?' · س'+t.o:''):'ماحدش'),M.tot.tr?payStr(M.tot.tr):'—',M.tot.cash?payStr(M.tot.cash):'—'],y,{bg:'#e5f3ec'});}
+  txt('صفحة '+(pi+1)+' من '+pages.length,X,H-40,{size:18,color:'#8a97a3',align:'left'});
+  images.push(snap());
+ });
+ return wrapJpegPdf(images);
+};
+/* empty days/sections say so */
+{
+ const base=P3.sections;
+ P3.sections=function(items,kind='all',from,to){
+  const secs=base(items,kind);if(!from)return secs;
+  const has=(k,d)=>secs.some(s=>s.kind===k&&s.date===d),add=[];
+  for(let d=from;d<=to&&d<=today();d=moveDay(d,1)){
+   const i=workdays.findIndex((_,j)=>moveDay(weekOf(d),j)===d);
+   if((kind==='all'||kind==='att')&&!has('att',d))add.push({kind:'att',date:d,rows:[],empty:'ماحدش حضر / مفيش حضور متسجل'});
+   if((kind==='ot'||kind==='thu'||kind==='all')&&i===6&&!has('thu',d)&&!has('ot',d)&&companyWeeks(db,LEDGER).find(w=>w.start===weekOf(d))?.docs.payroll.closed)add.push({kind:'thu',date:d,rows:[],empty:'ماحدش سهر'});
+  }
+  const order={thu:0,att:1,ot:2,tr:3,cash:4};
+  return [...secs,...add].sort((a,b)=>(a.date+order[a.kind]).localeCompare(b.date+order[b.kind]));
+ };
+}
 function p3ReviewOpen(){
  const start=weekSelected,def=today()<start?start:today()>moveDay(start,6)?moveDay(start,6):today();
  const body='<div class="p3-two"><label>إيه اللي تراجعه<select id="p3-rk">'+Object.entries(P3.REVK).map(([k,l])=>'<option value="'+k+'">'+l+'</option>').join('')+'</select></label><label>من<input type="date" id="p3-rf" value="'+def+'"></label><label>لـ<input type="date" id="p3-rt" value="'+def+'"></label></div>'+
-  '<div class="group p3-rq"><button type="button" data-p3="rvq" data-id="today">النهارده</button><button type="button" data-p3="rvq" data-id="yday">امبارح</button><button type="button" data-p3="rvq" data-id="thu">سهر الخميس اللي فات</button><button type="button" data-p3="rvq" data-id="week">الأسبوع ده لحد النهارده</button></div>'+
+  '<div class="group p3-rq"><button type="button" data-p3="rvq" data-id="today">النهارده</button><button type="button" data-p3="rvq" data-id="yday">امبارح</button><button type="button" data-p3="rvq" data-id="thu">سهر الخميس اللي فات</button><button type="button" data-p3="rvq" data-id="week">الأسبوع ده لحد النهارده</button><button type="button" class="primary" data-p3="rvq" data-id="wkall">📊 الأسبوع كله + سهر الخميس (جدول واحد)</button></div>'+
   '<div id="p3-rv"></div>';
  p3Dialog('📋 مراجعة اللي اتسجل',body,{wide:true,extra:(navigator.canShare?'<button type="button" class="primary" data-p3="rvShare">📤 مشاركة PDF (واتساب)</button>':'')+'<button type="button" class="primary" data-p3="rvPdf">📄 تنزيل PDF</button><a class="button" id="p3-rwa" target="_blank" rel="noopener">واتساب (نص)</a><button type="button" data-p3="rvCopy">نسخ النص</button>'});
  const fill=()=>{const k=$('p3-rk').value,f=$('p3-rf').value,t=$('p3-rt').value||f;if(!dayValid(f)||!dayValid(t))return;
-  const secs=P3.sections(P3.recorded(f<=t?f:t,f<=t?t:f),k);P3.rv={secs,from:f<=t?f:t,to:f<=t?t:f};
-  $('p3-rv').innerHTML=secs.length?secs.map(s=>'<h3 class="p3-dayh">'+esc(P3.secTitle(s))+' <small>'+s.rows.length+'</small></h3><table class="p3-prev"><tbody>'+s.rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td><b>'+esc(P3.itemTxt(x))+'</b></td></tr>').join('')+'</tbody></table>').join(''):'<p class="muted">مفيش حاجة متسجلة في الأيام دي.</p>';
+  if(P3.rvM){const M=P3.weekMatrix(P3.rvM);P3.rv={matrix:M};$('p3-rv').innerHTML=P3.matrixHtml(M);const a=$('p3-rwa');if(a)a.href='https://wa.me/?text='+encodeURIComponent(P3.matrixText(M));return;}
+  const lo=f<=t?f:t,hi=f<=t?t:f,secs=P3.sections(P3.recorded(lo,hi),k,lo,hi);P3.rv={secs,from:lo,to:hi};
+  $('p3-rv').innerHTML=secs.length?secs.map(s=>'<h3 class="p3-dayh">'+esc(P3.secTitle(s))+' <small>'+s.rows.length+'</small></h3>'+(s.empty?'<p class="muted">'+esc(s.empty)+'</p>':'')+'<table class="p3-prev"><tbody>'+s.rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td><b>'+esc(P3.itemTxt(x))+'</b></td></tr>').join('')+'</tbody></table>').join(''):'<p class="muted">مفيش حاجة متسجلة في الأيام دي.</p>';
   const a=$('p3-rwa');if(a)a.href='https://wa.me/?text='+encodeURIComponent(P3.revText(secs,P3.rv.from,P3.rv.to));};
- ['p3-rk','p3-rf','p3-rt'].forEach(id=>$(id).addEventListener('change',fill));fill();
+ ['p3-rk','p3-rf','p3-rt'].forEach(id=>$(id).addEventListener('change',()=>{P3.rvM=null;fill();}));P3.rvM=null;fill();
  P3.rvFill=fill;
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-p3="rvq"],[data-p3="rvPdf"],[data-p3="rvShare"],[data-p3="rvCopy"],[data-action="p3Review2"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
  const a=b.dataset.p3||b.dataset.action;
  if(a==='p3Review2'){p3ReviewOpen();return;}
- if(a==='rvq'){const t=today(),q=b.dataset.id;let f=t,to=t,k='all';
+ if(a==='rvq'){const t=today(),q=b.dataset.id;let f=t,to=t,k='all';P3.rvM=q==='wkall'?(weekSelected&&dayValid(weekSelected)?weekSelected:weekOf(t)):null;if(P3.rvM){P3.rvFill?.();return;}
   if(q==='yday'){f=to=moveDay(t,-1);}else if(q==='week'){f=weekOf(t);}else if(q==='thu'){f=to=moveDay(weekOf(t),-1);k='ot';}
   $('p3-rf').value=f;$('p3-rt').value=to;$('p3-rk').value=k;P3.rvFill?.();return;}
  if(!P3.rv)return;
- if(a==='rvCopy'){navigator.clipboard?.writeText(P3.revText(P3.rv.secs,P3.rv.from,P3.rv.to)).then(()=>{b.textContent='اتنسخ ✓';},()=>{});return;}
- if(a==='rvPdf'||a==='rvShare'){const {secs,from,to}=P3.rv;b.disabled=true;
-  void P3.revPdf(secs,from,to).then(async blob=>{
-   const name='Review '+from+(to!==from?' to '+to:'')+'.pdf',file=new File([blob],name,{type:'application/pdf'});
+ if(a==='rvCopy'){navigator.clipboard?.writeText(P3.rv.matrix?P3.matrixText(P3.rv.matrix):P3.revText(P3.rv.secs,P3.rv.from,P3.rv.to)).then(()=>{b.textContent='اتنسخ ✓';},()=>{});return;}
+ if(a==='rvPdf'||a==='rvShare'){const {secs,from,to,matrix}=P3.rv;b.disabled=true;
+  void (matrix?P3.matrixPdf(matrix):P3.revPdf(secs,from,to)).then(async blob=>{
+   const name=matrix?'Review week '+matrix.start+'.pdf':'Review '+from+(to!==from?' to '+to:'')+'.pdf',file=new File([blob],name,{type:'application/pdf'});
    if(a==='rvShare'&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:name,text:'برجاء الرد بـ «تمام» لو كله مظبوط، أو اكتب التصحيح.'});b.textContent='📤 اتبعت ✓';}catch{b.textContent='📤 مشاركة';}}
    else{/* on this computer: Downloads (so it can be attached in WhatsApp) */
     const u=URL.createObjectURL(blob),x=document.createElement('a');x.href=u;x.download=name;x.dataset.local='1';document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),15000);
     b.textContent='📄 نزل ✓';P3.toast('📄 «'+esc(name)+'» نزل في <b>Downloads</b> على الجهاز ده — ارفقه في جروب واتساب.');}
    b.disabled=false;}).catch(()=>{b.disabled=false;});}
 },true);
+document.head.insertAdjacentHTML('beforeend','<style>.p3-matrix th,.p3-matrix td{text-align:center;white-space:nowrap;padding:.3rem .5rem}.p3-matrix td:first-child{text-align:right;font-weight:700}.p3-matrix tr.p3-mt td{background:#e5f3ec;font-weight:700}</style>');
 document.head.insertAdjacentHTML('beforeend','<style>.p3-brk{background:#f4f8fb;border:1px solid #d6e3ec;border-radius:12px;padding:.6rem .8rem;margin:.4rem 0 .8rem;display:grid;gap:.35rem;font-size:.92rem;line-height:1.7}.p3-rq{margin:.3rem 0 .6rem}#p3-rwa{display:inline-flex;align-items:center;padding:.35rem .8rem;border:1px solid #90a9b5;border-radius:7px;text-decoration:none}</style>');
 
 /* ---------- clicks ---------- */
