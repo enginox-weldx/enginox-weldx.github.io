@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.25 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.26 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.25</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.26</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -4917,7 +4917,7 @@ function p3PaintPreview(){
   const red=!r.decided,grey=r.locked;
   return '<tr class="'+(red?'p3-bad':grey?'p3-dup':'')+'"><td>'+(grey?'':'<input type="checkbox" data-p3n="'+n+'" data-f="include"'+(r.include?' checked':'')+' title="يتسجل">')+'</td>'+
    '<td><small>'+esc(r.text)+'</small>'+(r.flags||[]).map(f=>'<br><small class="p3-warn">'+esc(f)+'</small>').join('')+(r.dup?'<br><small class="p3-muted">'+esc(r.dup)+'</small>':'')+'</td>'+
-   '<td>'+(r.blk?'':'<select data-p3n="'+n+'" data-f="workerId"'+(grey?' disabled':'')+'><option value="">— اختار الصنايعي —</option>'+people.map(w=>'<option value="'+w.id+'"'+(w.id===r.workerId?' selected':'')+'>'+esc(w.name)+'</option>').join('')+'</select>'+(r.how==='near'?'<small class="p3-warn">اتطابق بالتقريب، اتأكد</small>':''))+'</td>'+
+   '<td>'+(r.blk?'':'<select data-p3n="'+n+'" data-f="workerId"'+(grey?' disabled':'')+'><option value="">— اختار الصنايعي —</option>'+people.map(w=>'<option value="'+w.id+'"'+(w.id===r.workerId?' selected':'')+'>'+esc(w.name)+'</option>').join('')+'</select>'+(r.how==='near'?'<small class="p3-warn">اتطابق بالتقريب، اتأكد</small>':'')+(!r.workerId&&!grey&&r.name?'<br><button type="button" class="p3-neww" data-p3new="'+n+'">➕ ضيفه صنايعي جديد</button>':''))+'</td>'+
    '<td>'+(r.blk||grey||(!r.attU&&!r.otU)?esc(P3.whatTxt(r)):'<input dir="ltr" class="grid-unit" data-p3n="'+n+'" data-f="value" value="'+P3.rowValue(r)/100+'"> <small>'+esc(P3.whatTxt(r))+'</small>')+'</td>'+
    '<td>'+(r.unk&&!grey?'<select data-p3n="'+n+'" data-f="unk"><option value="">'+payStr(r.unk)+' ج دول…</option><option value="tr">مواصلات</option><option value="cash">عجز</option><option value="no">تجاهلهم</option></select>':(P3.moneyTxt(r)||'—'))+'</td>'+
    '<td>'+(red&&!grey?'<label class="p3-radio"><input type="checkbox" data-p3n="'+n+'" data-f="skip"> تجاهل السطر</label>':'')+'</td></tr>';
@@ -4932,7 +4932,7 @@ function p3PaintPreview(){
  }).join('');
  const pending=p3Draft.rows.filter(r=>!r.decided).length,ok=p3Draft.rows.filter(r=>r.include&&r.workerId).length;
  box.innerHTML=(p3Draft.rows.length?blocks:'<p class="p3-warn">مالقيتش حاجة في الكلام ده.</p>')+
-  (pending?'<p class="p3-warn"><b>'+pending+'</b> سطر محتاج قرارك (بالأحمر): اختار الصنايعي أو نوع الفلوس، أو علّم «تجاهل السطر». الاعتماد مقفول لحد ما تخلّصهم.</p>':'')+
+  (pending?'<p class="p3-warn"><b>'+pending+'</b> سطر محتاج قرارك (بالأحمر): اختار الصنايعي أو نوع الفلوس، أو دوس «➕ ضيفه صنايعي جديد» لو اسم جديد، أو علّم «تجاهل السطر». الاعتماد مقفول لحد ما تخلّصهم.</p>':'')+
   '<p><b>'+ok+'</b> سطر هيتسجلوا. اللي بالرمادي متسجل قبل كده ومش هيتكرر.</p>';
  const okBtn=$('p3-ok');if(okBtn)okBtn.disabled=!ok||!!pending;
 }
@@ -6443,6 +6443,42 @@ document.head.insertAdjacentHTML('beforeend','<style id="p3-css">'+
 '.p3-warns li{margin:.25rem 0}.p3-list td{white-space:normal}.p3-list input[type=checkbox]{width:auto}'+
 '@media(max-width:640px){.p3-two{grid-template-columns:1fr}}'+
 '</style>');
+/* 3.26: a new name in the import → add the worker right there, and every line with that name picks him up */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-p3new]');if(!b||!p3Draft)return;e.preventDefault();e.stopImmediatePropagation();
+ const r=p3Draft.rows[Number(b.dataset.p3new)];if(!r)return;
+ const raw=r.name,before=new Set(crew(db,LEDGER).map(w=>w.id));
+ workerForm(null);
+ const f=$('form');const nm=f.querySelector('[name="name"]');if(nm)nm.value=raw;
+ const al=f.querySelector('[name="aliases"]');if(al&&!al.value)al.value=raw;
+ const rl=f.querySelector('[name="role"]');if(rl)setTimeout(()=>rl.focus(),30);
+ $('dialog').addEventListener('close',()=>{
+  if(!p3Draft)return;
+  const fresh=crew(db,LEDGER).filter(w=>!before.has(w.id));if(fresh.length!==1)return;
+  const w=fresh[0],key=cleanName(raw);
+  const hit=p3Draft.rows.filter(x=>!x.blk&&!x.workerId&&cleanName(x.name||'')===key),by=new Map();
+  for(const x of hit){x.workerId=w.id;x.how='hand';x.dup='';x.locked=false;x.kinds=x.kinds||new Set([x.kind]);
+   const o=by.get(x.date);if(!o){by.set(x.date,x);continue;}
+   o.text+=' / '+x.text;o.att=Math.max(o.att,x.att);o.ot+=x.ot;o.tr+=x.tr;o.cash+=x.cash;o.unk+=x.unk;o.flags.push(...x.flags);o.attSet=o.attSet||x.attSet;o.kinds.add(x.kind);o.fix=o.fix||x.fix;o.money=o.money||x.money;o.moneyOnly=!!(o.moneyOnly&&x.moneyOnly);o.otOnly=false;x.gone=true;}
+  p3Draft.rows=p3Draft.rows.filter(x=>!x.gone);
+  for(const x of by.values())P3.check(x);
+  p3PaintPreview();
+  const t=$('p3-err');if(t){t.style.color='#1f6b45';t.textContent='✓ اتضاف «'+w.name+'» في دليل الصنايعية، وسطوره اتربطت بيه.';}
+ },{once:true});
+},true);
+document.head.insertAdjacentHTML('beforeend','<style>.p3-neww{margin-top:.25rem;padding:.15rem .5rem!important;min-height:0!important;font-size:.8rem;border:1px solid #1f6b45!important;color:#1f6b45!important;background:#effaf3!important;border-radius:8px!important}</style>');
+/* 3.26: home search list shows the newest 6 when nothing is typed; the rest is reached by search (or «عرض الكل») */
+P3.DESK_N=6;P3.deskAll=false;
+{
+ const base=deskHits;
+ deskHits=function(){
+  if(deskState.q.trim()||P3.deskAll){const h=base();return h+(P3.deskAll&&!deskState.q.trim()?'<button type="button" class="p3-deskmore" data-p3desk="less">أظهر آخر '+P3.DESK_N+' بس</button>':'');}
+  const list=deskResults().sort((a,b)=>String(b.date).localeCompare(String(a.date))||P3.jobOrder(b.j).localeCompare(P3.jobOrder(a.j)));if(list.length<=P3.DESK_N)return base();
+  return list.slice(0,P3.DESK_N).map(deskHitBtn).join('')+'<p class="p3-deskrest">و'+(list.length-P3.DESK_N)+' كمان — اكتب في البحث فوق <button type="button" class="p3-deskmore" data-p3desk="all">عرض الكل</button></p>';
+ };
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p3desk]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();P3.deskAll=b.dataset.p3desk==='all';const box=$('desk-results');if(box)box.innerHTML=deskHits();},true);
+document.head.insertAdjacentHTML('beforeend','<style>.desk-results{grid-auto-rows:max-content}.desk-hit{min-height:max-content}.p3-deskrest{margin:.3rem 0 0;font-size:.85rem;color:#5b7183;text-align:center}.p3-deskmore{background:none;border:0;color:#1476a5;text-decoration:underline;cursor:pointer;font:inherit;padding:0 .3rem}</style>');
 {const m=document.querySelector('header #demo');if(m)m.hidden=true;}
 if(window.CLOUD?.test){scheduleAutoBackup=()=>{};cloudArchive=async()=>null;}
 if(window.CLOUD?.on&&window.CLOUD.ready)window.CLOUD.ready.then(()=>{if(window.CLOUD.synced){P3.migrate();try{render();}catch(e){console.error(e);}}});
