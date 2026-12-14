@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.26 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.27 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.26</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.27</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -4750,6 +4750,8 @@ P3.money=function(line){
  const J='(?:\\s*(?:جنيه|جنية|جنيها|ج\\.?م|ج))?';
  t=t.replace(new RegExp('(?:مواصلات|مواصلة|موصلات|انتقالات)\\s*(\\d+(?:\\.\\d+)?)'+J,'g'),(_,x)=>{m.tr+=n(x);return ' ';});
  t=t.replace(new RegExp('(?:ناقص[هة]?(?:\\s+(?:من|ف|في)\\s+(?:القبض|المرتب|الفلوس))?|فلوس\\s+ناقص[هة]?|عجز(?:\\s+فلوس)?)\\s*(\\d+(?:\\.\\d+)?)'+J,'g'),(_,x)=>{m.cash+=n(x);return ' ';});
+ t=t.replace(new RegExp('(\\d+(?:\\.\\d+)?)'+J+'\\s*(?:مواصلات|مواصلة|موصلات|انتقالات)','g'),(_,x)=>{m.tr+=n(x);return ' ';});
+ t=t.replace(new RegExp('(\\d+(?:\\.\\d+)?)'+J+'\\s*(?:عجز|ناقص[هة]?)','g'),(_,x)=>{m.cash+=n(x);return ' ';});
  t=t.replace(/(\d+(?:\.\d+)?)\s*(?:جنيه|جنية|جنيها|ج\.?م|ج)(?=\s)/g,(_,x)=>{m.unk+=n(x);return ' ';});
  return {rest:t.replace(/\s+/g,' ').trim(),...m};
 };
@@ -4792,7 +4794,7 @@ let p3Draft=null;
 /* ================= 3.21: one way in — the program reads the day and the kind from the header lines =================
    «سهر الخميس 10/12» · «تمام يوم الجمعة 11/12» · «مواصلات يوم الجمعة 11/12» · «عجز يوم الجمعة 11/12» · «تصحيح تمام يوم …»
    names under each header; one message or many. Nothing is ever counted twice; only a number typed by hand in the sheet can go beyond. */
-P3.FMT='سهر الخميس 10/12\nإبراهيم أبو سيف نص يوم\nشريف الروبي يوم\n\nتمام يوم الجمعة 11/12\nمحمد أحمد\nفراج عيد\nعماد حمدي نص\n\nمواصلات يوم الجمعة 11/12\nمحمد أحمد 150\n\nعجز يوم الجمعة 11/12\nعماد حمدي 250';
+P3.FMT='الحضور:\nالاثنين 14/12\n١. محمد أحمد\n٢. عماد حمدي (نص يوم)\nالسهر:\n١. محمود وافي (نص يوم)\n\nالسهر:\nالخميس 10/12\n١. إبراهيم أبو سيف (نص يوم)\n\nمصروف:\nالاثنين 14/12\nمحمد أحمد 150 مواصلات\nعماد حمدي 250 عجز';
 P3.dn=d=>workdays[Math.round((Date.parse(d+'T00:00:00Z')-Date.parse(weekOf(d)+'T00:00:00Z'))/864e5)]||'';
 P3.DAYW=[[/(يوم\s+|ال)جمع/,0],[/(يوم\s+|ال)سبت/,1],[/(يوم\s+|ال)[اأإ]حد/,2],[/(يوم\s+|ال)[اإ]?[تث]نين/,3],[/(يوم\s+|ال)[تث]لا[تث]/,4],[/(يوم\s+|ال)[اأ]رب[عا]/,5],[/(يوم\s+|ال)خميس(?!ي)/,6]];
 P3.stamp=/^\s*‎?\[?(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})[,،.]?\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*([AaPp]\.?[Mm]\.?|ص|م)?\]?\s*(?:-\s*)?(?:([^:\n]{1,40}):\s*)?/;
@@ -4803,7 +4805,10 @@ P3.headInfo=(line,base)=>{
  let date='';
  const dm=t.match(/(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?/);
  const wd=P3.DAYW.find(([re])=>re.test(t));
- if(dm)date=P3.ymd(dm[3]||(base||today()).slice(0,4),dm[2],dm[1]);
+ if(dm){const b=base||today(),by=Number(b.slice(0,4)),ys=dm[3]?[dm[3]]:[by,by-1,by+1];
+  /* 3.27: «14/12» is day/month; the group also writes «١٢/٥» month/day — take the reading closest to the message date */
+  const c=[];for(const y of ys){const a=P3.ymd(y,dm[2],dm[1]),z=P3.ymd(y,dm[1],dm[2]);if(a)c.push(a);if(z&&z!==a)c.push(z);}
+  const dist=x=>Math.abs(Date.parse(x)-Date.parse(b))+(x>b?864e5*3:0);c.sort((x,y)=>dist(x)-dist(y));date=c[0]||'';}
  if(!date&&wd){const ws=weekOf(base||today());date=moveDay(ws,wd[1]);if(date>(base||today()))date=moveDay(date,-7);}
  if(!date)return null;
  if(wd&&dm&&workdays[wd[1]]!==P3.dn(date))return {date,kind:'att',bad:'اليوم «'+workdays[wd[1]]+'» مش هو '+fmtDay(date)+' ('+P3.dn(date)+')'};
@@ -4824,27 +4829,59 @@ P3.chatMsgs=function(text){
 };
 P3.aiMsgs=list=>list.map(m=>{const base=String(m.at||'').slice(0,10);return {base:dayValid(base)?base:'',text:m.text||''};});
 /* messages → blocks [{date,kind,fix,text,bad}] ; lines before any header → {kind:'none'} */
+/* 3.27: the group's own way — a kind line («الحضور:» «السهر:» «مواصلات:» «مصروف:» «عجز:»), then a date line («الاثنين 14/12»), then the names.
+   A kind line with no date under it takes the last date of the same message (السهر: right after الحضور of 14/12 = سهر 14/12). The old one-line headers still work. */
+P3.kindOnly=l=>{const t=cleanName(digitText(l).replace(/\([^)]*\)/g,' ').replace(/[:：\-–—*=.،,]/g,' ')).replace(/\s+/g,' ').trim();
+ if(!t||t.length>25||/\d/.test(t))return '';
+ if(/^(ال)?(حضور|تمام|اسماء|اسامي)( (ال)?(النهارده|اليوم|الموقع))?$/.test(t))return 'att';
+ if(/^(ال)?(سهر|سهره|سهرة|سهرانين|ساهرين)$/.test(t))return 'ot';
+ if(/^(ال)?(مواصلات|انتقالات)$/.test(t))return 'tr';
+ if(/^(ال)?(مصروف|مصاريف|مصروفات)$/.test(t))return 'money';
+ if(/^(ال)?(عجز|ناقص)$/.test(t))return 'cash';
+ if(/^(ال)?تصحيح (ال)?(حضور|تمام)$/.test(t))return 'fix';
+ return '';};
+P3.dateOnly=(l,base)=>{const t=digitText(l).replace(/[:：\-–—*=،,()]/g,' ').trim();if(t.length>30)return null;
+ const dm=t.match(/(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?/);const wd=P3.DAYW.find(([re])=>re.test(t))||P3.DAYW.find(([re])=>re.test('ال'+t.replace(/^ال/,'')));
+ const rest=cleanName(t.replace(dm?dm[0]:'',' ')).replace(/(^|\s)(يوم|ليوم|تاريخ|بتاريخ|ال?(جمعه|جمعة|سبت|احد|اثنين|اتنين|ثلاثاء|ثلاثا|تلات|تلاتاء|اربعاء|اربع|خميس))(?=\s|$)/g,' ').trim();
+ if(rest)return null;if(!dm&&!wd)return null;
+ const h=P3.headInfo('يوم '+t,base);return h&&h.date?h:null;};
 P3.blocks=function(msgs){
  const out=[];
  for(const m of msgs){
-  let cur=null;
+  let cur=null,last='',lastFix=false,pend='',pk='';
   for(const l of String(m.text).split(/\r?\n/)){
-   const h=p3Strip(l)?P3.headInfo(p3Strip(l),m.base):null;
-   if(h){cur={...h,text:''};out.push(cur);continue;}
-   if(!p3Strip(l))continue;
+   const s=p3Strip(l);if(!s)continue;
+   const k=P3.kindOnly(s);
+   /* «السهر:» / «مواصلات:» right under a dated «الحضور» list with no date of its own = the same day, same list (p3Parse switches mode on that line) */
+   if(pend){const d0=P3.dateOnly(s,m.base);if(!d0&&!k){cur.text+=pend+'\n';pend='';}else pend='';}
+   if(k&&k!=='fix'&&k!=='money'&&cur&&cur.kind==='att'&&cur.date&&cur.text.trim()){pend=l;pk=k;continue;}
+   if(k){const kind=k==='fix'?'att':k;
+    if(cur&&cur.dateFirst&&!cur.text.trim()){cur.kind=kind;cur.fix=k==='fix';cur.dateFirst=false;continue;}
+    cur={date:'',kind,fix:k==='fix',text:'',await:true};out.push(cur);continue;}
+   const d=P3.dateOnly(s,m.base);
+   if(d&&pk){cur={date:d.date,kind:pk,fix:false,text:'',bad:d.bad};out.push(cur);last=d.date;pk='';continue;}
+   pk='';
+   if(d){last=d.date;
+    if(d.bad&&cur){cur.bad=d.bad;}
+    if(cur&&cur.await&&!cur.text.trim()){cur.date=d.date;cur.await=false;lastFix=!!cur.fix;if(d.bad)cur.bad=d.bad;continue;}
+    if(cur&&cur.kind!=='none'&&!cur.dateFirst){cur={date:d.date,kind:cur.kind,fix:cur.fix,text:'',bad:d.bad};out.push(cur);continue;}
+    cur={date:d.date,kind:'att',text:'',dateFirst:true,bad:d.bad};out.push(cur);continue;}
+   const h=P3.headInfo(s,m.base);
+   if(h){cur={...h,text:''};out.push(cur);if(h.date){last=h.date;lastFix=!!h.fix;}continue;}
    if(!cur){cur={date:'',kind:'none',text:''};out.push(cur);}
+   if(cur.await){cur.date=last;cur.fix=cur.fix||lastFix;cur.await=false;}
    cur.text+=l+'\n';
   }
  }
- return out.filter(b=>b.text.trim()||b.kind!=='none');
+ return out.filter(b=>b.text.trim()).map(b=>{delete b.await;delete b.dateFirst;return b;});
 };
-P3.KIND={att:'✅ حضور',ot:'🌙 سهر',tr:'🚌 مواصلات',cash:'💵 عجز',none:'⚠ من غير عنوان'};
+P3.KIND={att:'✅ حضور',ot:'🌙 سهر',tr:'🚌 مواصلات',cash:'💵 عجز',money:'💰 مصروف',none:'⚠ من غير عنوان'};
 P3.imp=(row,k)=>row?.pay?.imp?.[k]||{};
 /* the preview: one line per worker per day, with its status */
 P3.plan=function(text,source){
  const people=crew(db,LEDGER).filter(w=>w.active),blocks=P3.blocks(P3.chatMsgs(text)),rows=[];
  for(const b of blocks){
-  if(b.kind==='none'||b.bad||!b.date){rows.push({blk:true,date:b.date,kind:b.kind,text:b.text.trim().split('\n').slice(0,3).join(' / '),flags:[b.bad||'مالقيتش فوق الكلام ده عنوان فيه اليوم والتاريخ (زي «تمام يوم الجمعة 11/12») — مش هيتسجل'],include:false,decided:true,locked:true});continue;}
+  if(b.kind==='none'||b.bad||!b.date){rows.push({blk:true,date:b.date,kind:b.kind,text:b.text.trim().split('\n').slice(0,3).join(' / '),flags:[b.bad||'مالقيتش فوق الكلام ده اليوم والتاريخ (زي «الحضور:» وتحتها «الاثنين 14/12») — مش هيتسجل'],include:false,decided:true,locked:true});continue;}
   const mode=b.kind==='tr'?'tr':b.kind==='cash'?'cash':b.kind==='ot'?'ot':'att';
   for(const e of p3Parse(b.text,people,mode)){
    rows.push({...e,date:b.date,kind:b.kind,fix:b.fix,src:source});
