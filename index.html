@@ -3534,7 +3534,7 @@ function logRows(){
 
 /* ===== 2.5: capital meter + quote numbers per company ===== */
 function nextQuoteRef(c){
- const p=c==='WELDX'?'W-Q-'+today().slice(0,4)+'-':'ENG-'+today().slice(2,4)+'-',n=db.jobs.filter(j=>co(j)===c&&String(j.quoteRef||'').startsWith(p)).map(j=>parseInt(j.quoteRef.slice(p.length),10)).filter(Number.isFinite);
+ const p=(c==='WELDX'?'WEX-':'ENG-')+today().slice(2,4)+'-',n=db.jobs.filter(j=>co(j)===c&&String(j.quoteRef||'').startsWith(p)).map(j=>parseInt(j.quoteRef.slice(p.length),10)).filter(Number.isFinite);
  return p+String((n.length?Math.max(...n):0)+1).padStart(3,'0');
 }
 function capitalMeter(z){
