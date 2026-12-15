@@ -2643,7 +2643,7 @@ function logPage(){
 
 /* ---- deletions (always with confirmation, never inside a closed period) ---- */
 function deleteAction(action,id){
- if(!['delReceipt','delInvoice','delCost','delJob','weekDel','partnerDel'].includes(action))return false;
+ if(!['delReceipt','delInvoice','delCost','delJob','delJobRow','weekDel','partnerDel'].includes(action))return false;
  if(action==='partnerDel'){
   if(topTab!=='cash')return true;
   const x=partnerLines(db,activeCompany).find(m=>m.id===id);if(!x)return true;
@@ -2663,6 +2663,7 @@ function deleteAction(action,id){
   if(updateDoc(d=>{d.rows=d.rows.filter(r=>r.id!==id);return true;}))render();return true;
  }
  if(topTab!=='sales')return true;
+ if(action==='delJobRow'){if(!db.jobs.some(x=>x.id===id&&co(x)===activeCompany))return true;const keep=current;current=id;deleteAction('delJob',id);if(db.jobs.some(x=>x.id===id))current=keep;else if(keep===id)current=null;else{current=keep;render();}return true;}
  const j=db.jobs.find(x=>x.id===current&&co(x)===activeCompany);if(!j)return true;
  const n=structuredClone(db),t=n.jobs.find(x=>x.id===j.id);
  if(action==='delReceipt'){
@@ -2684,7 +2685,8 @@ function deleteAction(action,id){
  if(action==='delJob'){
   if(j.invoices.length||j.receipts.length){alert('الشغلانة عليها فواتير أو تحصيل، فمينفعش تتحذف. لو العرض اترفض استخدم موقف «مرفوض» أو «وقف المتابعة».');return true;}
   if(salesClosed(db,co(j),quoteDocDate(j))){alert('سنة العرض مقفولة.');return true;}
-  if(!confirm('حذف «'+j.title+'» نهائيًا من السجلات؟ الملفات على SharePoint مش هتتأثر، والحذف هيتسجل في سجل التعديلات.'))return true;
+  if(!confirm('حذف «'+j.title+'» نهائيًا من السجلات؟'+(j.quoteRef?'\nرقم العرض '+j.quoteRef+' هيفضل محجوز ومكتوب جنبه «ملغي»، ومش هيتدّى لعرض تاني.':'')+'\nالملفات على SharePoint مش هتتأثر، والحذف هيتسجل في سجل التعديلات.'))return true;
+  if(j.quoteRef?.trim())(n.voidedRefs??=[]).push({company:co(j),ref:j.quoteRef.trim(),title:j.title,client:j.client,date:today(),note:''});
   n.jobs=n.jobs.filter(x=>x.id!==j.id);
   if(commit(n)){current=null;render();}return true;
  }
@@ -2696,6 +2698,7 @@ const companyKeys=['weeks','workers','payrollReports','partnerMovements','fundin
 function mergeCompany(base,inc,c){
  const out=structuredClone(base);
  out.jobs=[...out.jobs.filter(j=>co(j)!==c),...structuredClone(inc.jobs.filter(j=>co(j)===c))];
+ out.voidedRefs=[...(out.voidedRefs??[]).filter(x=>x.company!==c),...structuredClone((inc.voidedRefs??[]).filter(x=>x.company===c))];
  for(const k of companyKeys){
   const keep=(out[k]??[]).filter(x=>x.company!==c),take=structuredClone((inc[k]??[]).filter(x=>x.company===c));
   if(keep.length||take.length||out[k]!==undefined)out[k]=[...keep,...take];
@@ -3441,6 +3444,7 @@ if(!writeBlocked&&needsMigration(db)){const m=migrateShared(db);if(valid(m))db=m
 function mergeCompany(base,inc,c){
  const out=structuredClone(base);
  out.jobs=[...out.jobs.filter(j=>co(j)!==c),...structuredClone(inc.jobs.filter(j=>co(j)===c))];
+ out.voidedRefs=[...(out.voidedRefs??[]).filter(x=>x.company!==c),...structuredClone((inc.voidedRefs??[]).filter(x=>x.company===c))];
  out.salesYearSeals=[...(out.salesYearSeals??[]).filter(x=>x.company!==c),...structuredClone((inc.salesYearSeals??[]).filter(x=>x.company===c))];
  return out;
 }
@@ -3533,8 +3537,12 @@ function logRows(){
 
 
 /* ===== 2.5: capital meter + quote numbers per company ===== */
+/* 3.x (15-12-2026): a deleted job keeps its quote number — it is listed as «ملغي» and never handed out again */
+const VOID_SEED=[{company:'ENGINOX',ref:'ENG-26-004',title:'Filling Area Modifications',client:'هنكل',date:'2026-12-15',note:'اتحول لويلدكس WEX-26-001'},{company:'ENGINOX',ref:'ENG-26-005',title:'Buffer Tank & Mixer 4 Modifications',client:'هنكل',date:'2026-12-15',note:'اتحول لويلدكس WEX-26-002'},{company:'ENGINOX',ref:'ENG-26-006',title:'Mixer Flange Replacement',client:'هنكل',date:'2026-12-15',note:'اتحول لويلدكس WEX-26-003'},{company:'ENGINOX',ref:'ENG-26-007',title:'Tank Internal Repair & Finishing',client:'هنكل',date:'2026-12-15',note:'اتحول لويلدكس WEX-26-004'}];
+const voidedRefs=(d=db)=>{const own=Array.isArray(d.voidedRefs)?d.voidedRefs:[];return [...own,...VOID_SEED.filter(s=>!own.some(x=>x.ref===s.ref)&&!d.jobs.some(j=>j.quoteRef===s.ref))];};
+const voidedList=()=>{const v=voidedRefs().filter(x=>x.company===activeCompany).sort((a,b)=>String(b.ref).localeCompare(String(a.ref)));return v.length?'<details class="voided-refs" style="margin:12px 2px 0"><summary class="muted" style="cursor:pointer">🚫 أرقام عروض ملغية ('+v.length+') — محجوزة ومش هتتدّى لعرض تاني</summary>'+columns(['رقم العرض','الشغلانة','العميل','اتلغى يوم','ملاحظة'],v.map(x=>['<s class="mono">'+esc(x.ref)+'</s> <b class="flag">ملغي</b>',esc(x.title||''),esc(x.client||''),esc(x.date||''),esc(x.note||'')]))+'</details>':'';};
 function nextQuoteRef(c){
- const p=(c==='WELDX'?'WEX-':'ENG-')+today().slice(2,4)+'-',n=db.jobs.filter(j=>co(j)===c&&String(j.quoteRef||'').startsWith(p)).map(j=>parseInt(j.quoteRef.slice(p.length),10)).filter(Number.isFinite);
+ const p=(c==='WELDX'?'WEX-':'ENG-')+today().slice(2,4)+'-',n=[...db.jobs.filter(j=>co(j)===c).map(j=>String(j.quoteRef||'')),...voidedRefs().filter(v=>v.company===c).map(v=>String(v.ref||''))].filter(r=>r.startsWith(p)).map(r=>parseInt(r.slice(p.length),10)).filter(Number.isFinite);
  return p+String((n.length?Math.max(...n):0)+1).padStart(3,'0');
 }
 function capitalMeter(z){
@@ -5535,9 +5543,10 @@ jobRows=function(entries){
   return '<tr class="jx-row"><td class="jx-job">'+button(esc(j.title),'open',j.id)+'<small>'+esc(j.client+(j.site?' – '+j.site:''))+(j.contact?' · '+esc(j.contact):'')+'</small></td>'+
    '<td>'+(j.quoteRef?chip('📄 <span class="mono">'+esc(j.quoteRef)+'</span>','quote',j.id):chip('من غير عرض','quote',j.id,'none'))+'<small class="jx-amt">'+grossQuote(j)+'</small></td>'+
    '<td>'+chip(st[0],'state',j.id,st[1])+'</td><td>'+po+'</td><td>'+inv+'</td>'+
-   '<td>'+(c?chip(c.label,'col',j.id,c.cls):'<span class="jx-dash">—</span>')+'</td></tr>';
+   '<td>'+(c?chip(c.label,'col',j.id,c.cls):'<span class="jx-dash">—</span>')+'</td>'+
+   '<td>'+(!j.invoices.length&&!j.receipts.length?'<button type="button" class="danger jx-del" data-action="delJobRow" data-id="'+esc(j.id)+'" title="حذف الشغلانة — رقم العرض يفضل محجوز ومكتوب جنبه «ملغي»" aria-label="حذف">🗑</button>':'')+'</td></tr>';
  }).join('');
- return '<div class="scroll jx-wrap"><table class="jx"><thead><tr><th>الشغلانة</th><th>عرض السعر</th><th>الحالة</th><th>أمر التوريد</th><th>الفاتورة</th><th>التحصيل</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ return '<div class="scroll jx-wrap"><table class="jx"><thead><tr><th>الشغلانة</th><th>عرض السعر</th><th>الحالة</th><th>أمر التوريد</th><th>الفاتورة</th><th>التحصيل</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+voidedList();
 };
 P3.jobAction=function(act,id){
  const j=db.jobs.find(x=>x.id===id);if(!j)return;
