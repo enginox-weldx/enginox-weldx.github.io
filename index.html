@@ -5338,7 +5338,7 @@ P3.slipData=function(w,r){
  const x=p3Parts(r),p=r.pay,paid=r.payments,adv=paid.filter(v=>v.kind==='advance'),pay=paid.filter(v=>v.kind==='payment');
  const lines=[['الأجر',x.units/100+' يومية × '+payStr(r.rate),x.wage]];
  if(x.allowance)lines.push(['البدل',x.present+' يوم حضور × '+payStr(p.allow),x.allowance]);
- for(const it of P3.shortItems(p))lines.push(['عجز · '+P3.SK[it.kind].replace(/^\S+\s/,'')+(it.date?' '+fmtDay(it.date).slice(0,5):''),[it.days?it.days/100+' يوم × '+payStr(r.rate):'',it.amt?payStr(it.amt)+' ج':'',it.note||''].filter(Boolean).join(' + '),P3.shortAmtOf(it,r.rate)]);
+ for(const it of P3.shortItems(p))lines.push(['عجز · '+P3.SK[it.kind].replace(/^\S+\s/,'').replace('فلوس ناقصة في القبض','فلوس ناقصة')+(it.date?' '+fmtDay(it.date).slice(0,5):''),[it.days?it.days/100+' يوم × '+payStr(r.rate):'',it.amt?payStr(it.amt)+' ج':'',it.note||''].filter(Boolean).join(' + '),P3.shortAmtOf(it,r.rate)]);
  if(x.carryIn)lines.push(['عجز · باقي الأسبوع اللي فات','',x.carryIn]);
  if(x.bonus)lines.push(['مكافأة',[p.bonusDays?p.bonusDays/100+' يوم':'',p.bonusAmt?payStr(p.bonusAmt)+' ج':''].filter(Boolean).join(' + '),x.bonus]);
  if(x.transport)lines.push(['مواصلات',p.tr.mode==='perDay'?x.present+' يوم × '+payStr(p.tr.perDay):p.tr.mode==='days'?p.tr.days/100+' يوم × '+payStr(p.tr.perDay):'مبلغ',x.transport]);
@@ -5364,13 +5364,14 @@ P3.paintSlip=function(g,X,Y,W,H,w,r){
  shortDays.forEach((d,i)=>{const cx=R-cw*i-cw/2;txt(d,cx,y,{size:16,align:'center',bold:true});txt(s.days[i]===''?(moveDay(w.start,i)<=today()?'غ':'-'):s.days[i]==='0'?'غ':s.days[i],cx,y+32,{size:19,align:'center'});});
  g.strokeStyle='#d5e0ea';g.lineWidth=1;g.strokeRect(L,y-16,R-L,64);
  y+=72;
- const row=(a,b,v,{bold=false,color='#172a43',bg}={})=>{if(bg)rect(L,y-15,R-L,30,bg);txt(a,R-8,y,{size:18,bold});txt(b,R-250,y,{size:15,color:'#5b6b7b',max:R-L-420});txt((v<0?'− ':'')+payStr(Math.abs(v)),L+8,y,{size:18,align:'left',bold,color});y+=30;};
+ const row=(a,b,v,{bold=false,color='#172a43',bg}={})=>{if(bg)rect(L,y-15,R-L,30,bg);txt(a,R-8,y,{size:18,bold,max:232});txt(b,R-250,y,{size:15,color:'#5b6b7b',max:R-L-420});txt((v<0?'− ':'')+payStr(Math.abs(v)),L+8,y,{size:18,align:'left',bold,color});y+=30;};
  for(const [a,b,v] of s.lines)row(a,b,v,{color:v<0?'#a12d32':'#172a43'});
  g.strokeStyle='#182f4e';g.lineWidth=2;g.beginPath();g.moveTo(L,y-14);g.lineTo(R,y-14);g.stroke();y+=2;
  row('المستحق','',s.due,{bold:true});
  for(const [a,b,v] of s.out)row(a,b,v,{color:'#a12d32'});
  y+=4;row('الصافي في الظرف','',s.due-s.paidAll,{bold:true,bg:'#dbeee4'});
  if(s.loanLeft>0){txt('باقي عليك سلفة: '+payStr(s.loanLeft)+' ج',R-8,y+4,{size:16,color:'#8a4b00'});}
+ txt('اللهم بارك لنا في أرزاقنا',(L+R)/2,Y+H-28,{size:18,align:'center',bold:true,color:'#2f6b4f'});
  txt('توقيع المستلم: ____________',L,Y+H-28,{size:16,align:'left',color:'#415570'});txt('لو عندك أي ملاحظة على الحساب كلّم المحاسب',R-8,Y+H-28,{size:14,color:'#6a7d94'});
 };
 P3.slipsPdf=async function(w,ids){
