@@ -1257,8 +1257,8 @@ function salesLibraryPage(){
  const live=liveSalesDocuments(db,activeCompany),companySeals=(db.salesYearSeals??[]).filter(x=>x.company===activeCompany);
  const years=[...new Set([currentSalesYear(),...companySeals.map(x=>x.year),...[...live.quotes,...live.invoices].filter(x=>x.date).map(x=>x.date.slice(0,4))])].sort().reverse();
  const seal=sealFor(db,activeCompany,docYear), frozen=seal&&(docVersion!==''?seal.versions[Number(docVersion)]:seal.closed?seal.versions.at(-1):null);
- const rows=docEntries(live,seal,docKind,docYear,docMonth,docVersion),totals=[['عدد السجلات في الفترة',String(rows.length)],[docKind==='quotes'?'إجمالي قيم العروض قبل VAT (مش إيراد)':'صافي الفواتير قبل VAT',fmt(sum(rows,r=>r.net))]];
- if(docKind==='invoices')totals.push(['إجمالي الفواتير شامل VAT',fmt(sum(rows,r=>r.total))],['المحصّل على فواتير الفترة',fmt(sum(rows,r=>r.paid))],['المتبقي على فواتير الفترة',fmt(sum(rows,r=>r.due))]);
+ const rows=docEntries(live,seal,docKind,docYear,docMonth,docVersion),intJobs=new Set(db.jobs.filter(j=>j.internal).map(j=>j.id)),real=docKind==='invoices'?rows.filter(r=>!intJobs.has(r.job)):rows,totals=[['عدد السجلات في الفترة',String(rows.length)],[docKind==='quotes'?'إجمالي قيم العروض قبل VAT (مش إيراد)':'صافي الفواتير قبل VAT'+(real.length<rows.length?' (من غير الفواتير الداخلية)':''),fmt(sum(real,r=>r.net))]];
+ if(docKind==='invoices')totals.push(['إجمالي الفواتير شامل VAT',fmt(sum(real,r=>r.total))],['المحصّل على فواتير الفترة',fmt(sum(real,r=>r.paid))],['المتبقي على فواتير الفترة',fmt(sum(real,r=>r.due))]);
  const opt=(v,l,set)=>'<option value="'+esc(v)+'" '+(set===v?'selected':'')+'>'+esc(l)+'</option>';
  const locked=docYear!=='undated'&&(seal?.closed?button('إعادة فتح السنة','libraryReopen'):docYear<currentSalesYear()?button('قفل وأرشفة السنة','libraryClose'):'');
  const snapshots=seal?.versions.length?'<label>نسخة الأرشيف<select id="sales-lib-version">'+opt('',seal.closed?'آخر نسخة مقفولة':'البيانات الحالية',docVersion)+seal.versions.map((v,n)=>opt(String(n),'إقفال '+fmtTime(v.at),docVersion)).join('')+'</select></label>':'';
@@ -1587,7 +1587,7 @@ function home(){
  const all=scoped();
  const visible=all.filter(({j,m})=>matches(j,m));
  $('app').innerHTML='<div class="intro"><small>'+companyText()+'</small><div class="bar"><h1>العروض وأوامر التوريد</h1>'+'<div class="group">'+button('المكتبة','salesLibrary')+button('شغل عاجل بدون عرض','urgentNew')+primary('إضافة عرض سعر','new')+'</div></div><p>عرض سعر ← موافقة العميل ← أمر توريد ← فاتورة ← تحصيل</p><p>القبول الشفهي يسمح ببدء التنفيذ. إصدار PO هو اللي يفتح إضافة الفاتورة.</p></div>'+
- cards([['اتفاقات مؤكدة قبل الضريبة',fmt(sum(all.filter(x=>x.j.po),x=>x.j.amount))],['جاهز للفوترة قبل الضريبة',fmt(sum(all.filter(x=>x.m.ready),x=>x.m.toBill))],['محصّل من العملاء',fmt(sum(all,x=>x.m.paid))],['رصيد الفواتير',fmt(sum(all,x=>x.m.balance))],['متأخر عن الاستحقاق',fmt(sum(all,x=>x.m.overdue))]])+
+ (real=>cards([['اتفاقات مؤكدة قبل الضريبة',fmt(sum(real.filter(x=>x.j.po),x=>x.j.amount))],['جاهز للفوترة قبل الضريبة',fmt(sum(real.filter(x=>x.m.ready),x=>x.m.toBill))],['محصّل من العملاء',fmt(sum(real,x=>x.m.paid))],['رصيد الفواتير',fmt(sum(real,x=>x.m.balance))],['متأخر عن الاستحقاق',fmt(sum(real,x=>x.m.overdue))]]))(all.filter(x=>!x.j.internal))+
  '<section class="panel"><div class="bar"><div class="group">'+views.map(([k,l])=>'<button data-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+l+'</button>').join('')+'</div><input id="search" type="search" aria-label="البحث باسم العرض أو رقمه" placeholder="ابحث باسم العرض أو رقمه" value="'+esc(query)+'"></div><div class="flow-legend" aria-label="دليل الألوان">'+['po','donepo','orange','sent','no','paid'].map(salesPill).join('')+'</div><div id="list">'+jobRows(visible)+'</div></section>';
 }
 function jobRows(entries){
@@ -3164,7 +3164,7 @@ function quickAction(k){
  $('quick-menu').hidden=true;
  if(k==='new'){topTab='sales';current=null;render();document.querySelector('[data-action="new"]')?.click();}
  if(k==='collect'){
-  const open=db.jobs.filter(j=>co(j)===activeCompany).flatMap(j=>metrics(j).inv.filter(i=>i.balance>0).map(i=>({j,i})));
+  const open=db.jobs.filter(j=>co(j)===activeCompany&&!j.internal).flatMap(j=>metrics(j).inv.filter(i=>i.balance>0).map(i=>({j,i})));
   if(!open.length){alert('مفيش فواتير عليها باقي في الشركة دي.');return;}
   form('تسجيل تحصيل',[pick('pickInv','الفاتورة',open.map(({j,i})=>[j.id+'|'+i.id,i.ref+' · '+j.client+' · باقي '+payStr(i.balance)]))],{},v=>{
    const [jid,iid]=v.pickInv.split('|'),job=db.jobs.find(x=>x.id===jid);if(!job)return false;
@@ -3476,7 +3476,7 @@ todayItems=function(){
   for(const a of pendingWorkAlerts(db,c))items.push({tone:a.kind==='quote'?'hot':'warn',text:coLabel(c)+' · '+(a.kind==='quote'?'شغل عاجل لسه من غير عرض سعر: «'+a.j.title+'»':'أمر توريد '+a.j.po+' لسه من غير فاتورة: «'+a.j.title+'»'),btn:button(a.kind==='quote'?'استكمل العرض':'أضف الفاتورة',a.kind==='quote'?'workAlertQuote':'workAlertInvoice',a.j.id)});
   for(const j of db.jobs.filter(x=>co(x)===c)){
    const m=metrics(j);
-   for(const i of m.inv)if(i.due&&i.due<t&&i.balance>0)items.push({tone:'hot',text:coLabel(c)+' · فاتورة '+i.ref+' على '+j.client+' متأخرة من '+fmtDay(i.due)+' · باقي '+fmt(i.balance),btn:button('فتح','workAlertOpen',j.id)});
+   if(!j.internal)for(const i of m.inv)if(i.due&&i.due<t&&i.balance>0)items.push({tone:'hot',text:coLabel(c)+' · فاتورة '+i.ref+' على '+j.client+' متأخرة من '+fmtDay(i.due)+' · باقي '+fmt(i.balance),btn:button('فتح','workAlertOpen',j.id)});
    if(!j.po&&qState(j)==='sent'&&j.sentDate&&j.sentDate<=moveDay(t,-14)&&!lowPriorityQuote(j))items.push({tone:'calm',text:coLabel(c)+' · عرض «'+j.title+'» لـ'+j.client+' اتبعت '+fmtDay(j.sentDate)+' ومحدش رد',btn:button('فتح','workAlertOpen',j.id)});
   }
  }
