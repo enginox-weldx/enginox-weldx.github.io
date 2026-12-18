@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.33 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.34 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -425,7 +425,7 @@ button.danger{color:#8b2f1e;border-color:#e2b7ab}
 .company-dialog-identity strong{color:#163552}
 @media(max-width:620px){#app-header{padding-block:.55rem}.company-caption small:last-child{display:none}.company-logo-plate{block-size:2.38rem}.company-logo-plate img{max-height:1.84rem}}
 @media print{.company-dialog-identity{display:none!important}}
-</style>
+.ow-sendb{margin-inline-start:8px;padding:6px 12px;border-radius:8px;border:1px solid #b36b00;background:#fff;color:#8a5200;font-weight:700;cursor:pointer}.ow-send ul,.ow-send ol{margin:4px 22px}.ow-send .ow-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ow-send .ow-btn{display:inline-block;padding:8px 12px;border:1px solid #ccc;border-radius:8px;text-decoration:none;color:inherit}.ow-warn{color:#a40000}.dark .ow-sendb{background:#2a2a2a;color:#ffc46b}</style>
 <!-- Bundled Noto Sans Arabic font license:
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Noto
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.33</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.34</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -6717,7 +6717,7 @@ document.addEventListener('click',e=>{
 }
 
 
-/* ===== 3.33: ملفات الأعمال القديمة — عرض سعر / فاتورة / أمر توريد لكل شغلانة، رفع يدوي، وعرض «حسب الفاتورة» =====
+/* ===== 3.34: ملفات الأعمال القديمة — عرض سعر / فاتورة / أمر توريد لكل شغلانة، رفع يدوي، وعرض «حسب الفاتورة» =====
    الملفات على أرشيف ويلدكس: العملاء/<العميل - المصنع>/أعمال قديمة/{عروض أسعار,فواتير,أوامر توريد,ملفات تانية}
    البيانات في نفس الملف old-works.json: item.files[] · data.invoices{رقم} · data.pos{رقم}. القواعد: «App Data/أعمال قديمة - القواعد.md». */
 OW.DRIVE='b!Cp94ajYNx0C_jxN8lg5NXGJ1PWDblolAi5df9RUIla_J0AImMmyCRrZ2u33TXNim';
@@ -6859,6 +6859,65 @@ OW.invPage=function(){
  document.head.insertAdjacentHTML('beforeend','<style>.ow-dlg-w{max-width:760px}.ow-dlg form{min-width:0}.ow-dlg .ow-wrap{overflow-x:auto;max-width:100%}.ow-dlg .ow-kv b{overflow-wrap:anywhere;text-align:end}.ow-files{border-top:1px solid var(--line);padding-top:.5rem}.ow-files h3,.ow-dlg h3{margin:.4rem 0;font-size:1rem}.ow-frow{display:grid;grid-template-columns:120px 1fr auto;gap:.5rem;align-items:center;padding:.3rem 0;border-bottom:1px dashed var(--line)}.ow-flab{color:#486373;font-size:.9rem}.ow-fbody{overflow-wrap:anywhere;font-size:.92rem}.ow-file{color:#1476a5}.ow-up,.ow-lnk{padding:.15rem .55rem!important;min-height:0!important;font-size:.82rem;border-radius:7px!important}.ow-lnk{background:none!important;border:0!important;color:#1476a5!important;text-decoration:underline}.ow-x{background:none!important;border:0!important;color:#a33!important;padding:0 .3rem!important;min-height:0!important;cursor:pointer}.ow-fixed .w-f{width:84px}.ow-c span{margin-inline:1px}#ow-toast{position:fixed;bottom:1rem;inset-inline-start:1rem;background:#16324a;color:#fff;padding:.6rem 1rem;border-radius:10px;z-index:9999;max-width:90vw}.ow-mode{margin-top:0}.ow-t tfoot th{background:#f3f6f7}.dark .ow-t tfoot th{background:#1c2b33}@media(max-width:600px){.ow-frow{grid-template-columns:1fr}}</style>');
 }
 
+/* === 3.34: folder of quotes for works awaiting PO (to share with engineers) === */
+OW.sendItems=()=>OW.data.items.filter(i=>OW.status_(i)==='wait'&&(OW.client==='all'||OW.place(i)===OW.client||i.client===OW.client));
+OW.sendDlg=function(){
+ const C=window.CLOUD,L=OW.sendItems();
+ if(OW.client==='all'){OW.toast('اختار المصنع الأول من فوق (مثلًا «جهينة – المروة») وبعدين دوس الزرار.');return;}
+ if(!L.length){OW.toast('مفيش شغلانات مستنية أمر توريد هنا.');return;}
+ const withQ=L.filter(i=>(i.files||[]).some(f=>f.k==='quote')).length,tot=L.reduce((s,i)=>s+OW.after(i),0);
+ const d=document.createElement('dialog');d.className='ow-dlg ow-send';
+ d.innerHTML='<h2>📤 ملفات الشغلانات اللي مستنية أمر توريد</h2>'+
+  '<p><b>'+esc(OW.client)+'</b>: '+L.length+' شغلانة · '+OW.m(tot)+' بعد الضريبة.</p>'+
+  '<p>هيتعمل فولدر جديد على SharePoint فيه:</p><ul><li>جدول بكل الشغلانات (يفتح في Excel).</li><li>عرض السعر بتاع كل شغلانة ('+withQ+' من '+L.length+')، وكل ملف عليه رقم السطر بتاعه في الجدول.</li></ul>'+
+  '<p>وبعدها تشارك الفولدر من SharePoint وتبعت للمهندس لينك واحد.</p>'+
+  '<div class="ow-send-st" aria-live="polite"></div>'+
+  '<div class="ow-btns"><button type="button" class="ow-go">جهّز الفولدر</button><button type="button" class="ow-x">إلغاء</button></div>';
+ document.body.append(d);d.showModal();
+ d.querySelector('.ow-x').onclick=()=>{d.close();d.remove();};
+ d.querySelector('.ow-go').onclick=async()=>{
+  const st=d.querySelector('.ow-send-st'),go=d.querySelector('.ow-go');go.disabled=true;
+  const say=t=>st.innerHTML=t;
+  try{
+   if(!C?.sp||!C.g||C.test)throw Error('الزرار ده بيشتغل لما البرنامج يكون متصل بأرشيف الشركة (مش وضع التجربة).');
+   const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit'}).format(new Date()).replace(':','-');
+   const folder=OW.base(L[0])+'للإرسال/مستنية أمر توريد '+today()+' '+now;
+   const D='https://graph.microsoft.com/v1.0/drives/'+OW.DRIVE;
+   const pad=n=>String(n).padStart(2,'0');
+   say('بعمل الجدول…');
+   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+   const H=['#','التاريخ','الشغلانة','المهندس','بعد الضريبة','قبل الضريبة','ملف عرض السعر'];
+   const rows=L.map((i,k)=>{const f=(i.files||[]).find(x=>x.k==='quote');return [pad(k+1),i.date||i.dateText||'',i.title,i.eng,i.amount==null?'':OW.after(i).toFixed(2),i.amount==null?'':OW.before(i).toFixed(2),f?pad(k+1)+' - '+f.n:'—'];});
+   rows.push(['','','الإجمالي','',tot.toFixed(2),L.reduce((s,i)=>s+OW.before(i),0).toFixed(2),'']);
+   const csv=new Blob(['\ufeff'+[H].concat(rows).map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'});
+   let r=await C.g(D+'/root:/'+P3.enc(folder+'/00 - قائمة الأعمال.csv')+':/content',{method:'PUT',headers:{'Content-Type':'text/csv'},body:csv});
+   if(!r.ok)throw Error('ما قدرتش أعمل الفولدر ('+r.status+')');
+   r=await C.g(D+'/root:/'+P3.enc(folder));const fid=(await r.json()).id;
+   let ok=0;const miss=[];
+   for(const [k,i] of L.entries()){
+    const f=(i.files||[]).find(x=>x.k==='quote');if(!f){miss.push(i.title);continue;}
+    say('بنسخ عروض الأسعار… '+(ok+miss.length+1)+' من '+L.length);
+    const cr=await C.g(D+'/root:/'+P3.enc(f.p)+':/copy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({parentReference:{driveId:OW.DRIVE,id:fid},name:pad(k+1)+' - '+f.n})});
+    if(cr.ok||cr.status===202)ok++;else miss.push(i.title);
+   }
+   const web=OW.furl(folder);
+   const subj='Completed works awaiting purchase orders – '+(L[0].site||L[0].client);
+   const body='Dear Eng.,\n\nPlease find at the link below the quotations for the completed works that are still awaiting purchase orders, with a summary list.\n\n[paste the folder link here]\n\nBest regards,\nTaha';
+   d.innerHTML='<h2>✅ الفولدر جاهز</h2>'+
+    '<p>اتنسخ '+ok+' عرض سعر + جدول الشغلانات.'+(miss.length?'<br><span class="ow-warn">⚠ مفيش عرض سعر لـ: '+miss.map(esc).join('، ')+'</span>':'')+'</p>'+
+    '<p><b>علشان تبعته للمهندس:</b></p><ol><li>دوس «📂 افتح الفولدر».</li><li>في SharePoint دوس <b>Share</b>، واختار مين يقدر يفتحه، واكتب إيميل المهندس، أو دوس <b>Copy link</b>.</li><li>لو نسخت اللينك، دوس «✉️ افتح إيميل جاهز» والزقه مكان [paste the folder link here].</li></ol>'+
+    '<p class="muted">الملفات ممكن تاخد دقيقة لحد ما تظهر كلها في الفولدر.</p>'+
+    '<div class="ow-btns"><a class="ow-btn" target="_blank" rel="noopener" href="'+esc(web)+'">📂 افتح الفولدر</a><a class="ow-btn" target="_blank" rel="noopener" href="mailto:?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)+'">✉️ افتح إيميل جاهز</a><button type="button" class="ow-x">قفل</button></div>';
+   d.querySelector('.ow-x').onclick=()=>{d.close();d.remove();};
+  }catch(e){say('<span class="ow-warn">'+esc(e.message||e)+'</span>');go.disabled=false;}
+ };
+};
+{const prevPage=OW.page;OW.page=function(){prevPage.apply(this,arguments);
+ if(topTab!=='oldworks'||!OW.data||OW.mode==='inv')return;
+ const h=document.querySelector('[data-owsec=wait] .ow-hint');
+ if(h&&!h.querySelector('.ow-sendb'))h.insertAdjacentHTML('beforeend',' <button type="button" class="ow-sendb">📤 جهّز ملفاتهم في فولدر للمهندس</button>');
+ const b=document.querySelector('.ow-sendb');if(b)b.onclick=e=>{e.preventDefault();e.stopPropagation();OW.sendDlg();};
+};}
 {const m=document.querySelector('header #demo');if(m)m.hidden=true;}
 if(window.CLOUD?.test){scheduleAutoBackup=()=>{};cloudArchive=async()=>null;}
 if(window.CLOUD?.on&&window.CLOUD.ready)window.CLOUD.ready.then(()=>{if(window.CLOUD.synced){P3.migrate();try{render();}catch(e){console.error(e);}}});
