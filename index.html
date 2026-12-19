@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.41 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.42 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.41</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.42</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -6798,8 +6798,8 @@ OW.invView=function(n){
  (v?kv('التاريخ',v.date?esc(fmtDay(v.date)):'')+kv('أمر التوريد',esc(v.po||''))+kv('الوصف على المنظومة',esc(v.desc||''))+kv('قبل الضريبة',v.net!=null?OW.m(v.net):'')+kv('الخصم',v.disc?OW.m(v.disc):'')+kv('الضريبة',v.vat!=null?OW.m(v.vat):'')+kv('الإجمالي',v.total!=null?OW.m(v.total):'')+kv('المصدر',esc(v.src||'')):'<p class="muted">مفيش بيانات للفاتورة دي لسه.</p>')+
  (v?.file?'<p>'+OW.link(v.file,'📄 افتح ملف الفاتورة')+'</p>':'')+
  (v?.note?'<div class="ow-noteb'+(/⚠/.test(v.note)?' ow-warn':'')+'">'+esc(v.note)+'</div>':'')+
- '<h3>الشغلانات على الفاتورة دي ('+items.length+')</h3><div class="ow-wrap"><table class="ow-t"><thead><tr><th>الشغلانة</th><th>بعد الضريبة</th><th></th></tr></thead><tbody>'+items.map(i=>'<tr><td>'+esc(i.title)+'</td><td class="ow-n">'+OW.m(OW.after(i))+'</td><td>'+OW.icons(i)+'</td></tr>').join('')+'</tbody><tfoot><tr><th>المجموع</th><th class="ow-n">'+OW.m(sum)+'</th><th></th></tr>'+(diff!=null&&Math.abs(diff)>1?'<tr><th>الفرق عن الفاتورة</th><th class="ow-n '+(Math.abs(diff)>1?'ow-warn':'')+'">'+OW.m(diff)+'</th><th></th></tr>':'')+'</tfoot></table></div>'+
- (diff!=null&&Math.abs(diff)>1?'<p class="muted">الفرق ممكن يكون خصم على الفاتورة، أو بنود في الفاتورة مش مكتوبة كشغلانات هنا. اقرا الملاحظة.</p>':'')+
+ '<h3>الشغلانات على الفاتورة دي ('+items.length+')</h3><div class="ow-wrap"><table class="ow-t"><thead><tr><th>الشغلانة</th><th>بعد الضريبة</th><th></th></tr></thead><tbody>'+items.map(i=>'<tr><td>'+esc(i.title)+'</td><td class="ow-n">'+OW.m(OW.after(i))+'</td><td>'+OW.icons(i)+'</td></tr>').join('')+'</tbody><tfoot><tr><th>المجموع</th><th class="ow-n">'+OW.m(sum)+'</th><th></th></tr>'+(diff!=null&&Math.abs(diff)>1?'<tr class="ow-int"><th>الفرق عن الفاتورة</th><th class="ow-n '+(Math.abs(diff)>1?'ow-warn':'')+'">'+OW.m(diff)+'</th><th></th></tr>':'')+'</tfoot></table></div>'+
+ (diff!=null&&Math.abs(diff)>1?'<p class="muted ow-int">الفرق ممكن يكون خصم على الفاتورة، أو بنود في الفاتورة مش مكتوبة كشغلانات هنا. اقرا الملاحظة.</p>':'')+
  '<div class="group"><button type="button" class="primary" data-ined>تعديل بيانات الفاتورة</button><button value="x">قفل</button></div></form>';
  document.body.append(d);d.showModal();
  d.querySelector('[data-ined]').onclick=()=>{d.close();OW.invForm(n);};
@@ -6823,7 +6823,7 @@ OW.invPage=function(){
  const list=Object.values(OW.data.invoices||{}).filter(v=>OW.client==='all'||(v.site?v.client+' – '+v.site:v.client)===OW.client||v.client===OW.client).sort((a,b)=>Number(b.n)-Number(a.n));
  const q=OW.q.trim();const L=q?list.filter(v=>OW.hit([v.n,v.po,v.desc,v.note].join(' '),q)):list;
  const tot=L.filter(v=>v.status!=='cancelled').reduce((s,v)=>s+(v.total||0),0);
- return '<div class="ow-sec"><p class="ow-hint">'+L.length+' فاتورة · إجمالي '+OW.m(tot)+' (من غير الملغاة). العمود «الفرق» = إجمالي الفاتورة − مجموع الشغلانات المربوطة بيها. ⚠ = فيه ملاحظة لازم تقراها.</p><div class="ow-wrap"><table class="ow-t ow-fixed"><colgroup><col style="width:80px"><col style="width:105px"><col style="width:120px"><col><col style="width:130px"><col style="width:130px"><col style="width:110px"><col style="width:60px"></colgroup><thead><tr><th>الفاتورة</th><th>التاريخ</th><th>أمر التوريد</th><th>الوصف</th><th>الإجمالي</th><th>مجموع الشغلانات</th><th>الفرق</th><th></th></tr></thead><tbody>'+
+ return '<div class="ow-sec"><p class="ow-hint">'+L.length+' فاتورة · إجمالي '+OW.m(tot)+' (من غير الملغاة). العمود «الفرق» = إجمالي الفاتورة − مجموع الشغلانات المربوطة بيها. ⚠ = فيه ملاحظة لازم تقراها.</p><div class="ow-wrap"><table class="ow-t ow-fixed ow-invt"><colgroup><col style="width:80px"><col style="width:105px"><col style="width:120px"><col><col style="width:130px"><col style="width:130px"><col style="width:110px"><col style="width:60px"></colgroup><thead><tr><th>الفاتورة</th><th>التاريخ</th><th>أمر التوريد</th><th>الوصف</th><th>الإجمالي</th><th>مجموع الشغلانات</th><th>الفرق</th><th></th></tr></thead><tbody>'+
  L.map(v=>{const s=OW.invSum(v.n),df=v.total!=null&&v.status!=='cancelled'?v.total-s:null;return '<tr class="ow-r" data-owinv="'+esc(v.n)+'" tabindex="0"><td class="ow-n">'+esc(v.n)+(v.status==='cancelled'?' <small>(ملغاة)</small>':'')+'</td><td class="ow-n">'+esc(v.date?fmtDay(v.date):'')+'</td><td class="ow-n">'+esc(v.po||'')+'</td><td class="ow-tt">'+esc(v.desc||'')+'</td><td class="ow-n">'+(v.total!=null?OW.m(v.total):'—')+'</td><td class="ow-n">'+OW.m(s)+'</td><td class="ow-n'+(df!=null&&Math.abs(df)>1?' ow-warn':'')+'">'+(df==null?'—':Math.abs(df)<=1?'✓':OW.m(df))+'</td><td class="ow-c">'+(v.file?'🧾':'')+(/⚠/.test(v.note||'')?'<span class="ow-flag-w">⚠</span>':'')+'</td></tr>';}).join('')+'</tbody></table></div></div>';
 };
 {
@@ -7128,6 +7128,70 @@ OW.refsBlock=function(text,it){
  '.dark .ow-refs{background:#16262f;border-color:#2b4250}'+
  '.ow-prev{max-width:min(1100px,96vw)!important;width:96vw;height:92vh;padding:.6rem}.ow-prev[open]{display:flex;flex-direction:column;gap:.5rem}.ow-prev-h{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}.ow-prev-b{flex:1;min-height:0}.ow-prev-b iframe{width:100%;height:100%;border:1px solid var(--line);border-radius:8px}'+
  '.ow-x2{padding:.25rem .7rem!important;min-height:0!important}'+
+ '</style>');
+}
+
+/* ===== 3.42: إخفاء الملاحظة بعد المراجعة + «وضع العرض للعميل» =====
+   item.noteHidden[{at,text}] (اختياري): الملاحظة اللي طه راجعها وخفاها — مش بتتمسح وترجع بزرار.
+   OW.show (localStorage 'weldx-ow-show'): وضع العرض للعميل — body.ow-show بيخفي كل الداخلي (ملاحظات، ⚠، ملفات المراجع، القرارات، السجل، أقسام المراجعة/ماتنفذتش/مكررة، فرق الفواتير، التعديل والرفع). */
+try{OW.show=localStorage.getItem('weldx-ow-show')==='1';}catch{OW.show=false;}
+OW.setShow=v=>{OW.show=!!v;try{localStorage.setItem('weldx-ow-show',OW.show?'1':'0');}catch{}document.body.classList.toggle('ow-show',OW.show&&topTab==='oldworks');if(OW.show&&OW.status!=='all'&&!['wait','bill','done'].includes(OW.status))OW.status='all';OW.page();};
+OW.hideNote=function(it){
+ if(!it?.note)return;const k=OW.status_(it);
+ (it.noteHidden??=[]).push({at:new Date().toISOString(),text:it.note});
+ (it.log??=[]).push({at:new Date().toISOString(),from:k,to:k,why:'راجعها طه — الملاحظة اتخفت'});
+ it.note='';OW.save();OW.toast('✓ الملاحظة اتخفت. لو عايزها تاني: افتح الشغلانة ← «ملاحظات مخفية بعد المراجعة» ← «↩ رجّعها».');
+ document.querySelector('dialog.ow-dlg[open]')?.close();OW.view(it);
+};
+OW.unhideNote=function(it,idx){
+ const h=it?.noteHidden?.[idx];if(!h)return;
+ it.note=((it.note?it.note+'\n':'')+h.text).trim();it.noteHidden.splice(idx,1);
+ const k=OW.status_(it);(it.log??=[]).push({at:new Date().toISOString(),from:k,to:k,why:'الملاحظة رجعت'});
+ OW.save();document.querySelector('dialog.ow-dlg[open]')?.close();OW.view(it);
+};
+{
+ const baseView=OW.view;
+ OW.view=function(it){
+  baseView(it);
+  const d=[...document.querySelectorAll('dialog.ow-dlg[open]')].pop();if(!d||!it)return;
+  const nb=d.querySelector('.ow-noteb');
+  if(it.note&&nb){
+   const after=d.querySelector('.ow-refs')||nb;
+   after.insertAdjacentHTML('afterend','<div class="ow-int ow-hiderow"><button type="button" class="ow-hide" data-owhide>✔ راجعتها — اخفي الملاحظة</button><span class="muted">بتختفي من هنا ومن الجدول، ومش بتتمسح.</span></div>');
+   d.querySelector('[data-owhide]').onclick=e=>{e.preventDefault();OW.hideNote(it);};
+  }
+  if(it.noteHidden?.length){
+   const g=d.querySelector('form .group');
+   g?.insertAdjacentHTML('beforebegin','<details class="ow-log ow-int"><summary>ملاحظات مخفية بعد المراجعة ('+it.noteHidden.length+')</summary><ul>'+it.noteHidden.map((h,k)=>'<li><small>'+esc(fmtDay(h.at.slice(0,10)))+'</small> '+esc(h.text)+' <button type="button" class="ow-lnk" data-owunhide="'+k+'">↩ رجّعها</button></li>').join('')+'</ul></details>');
+   d.querySelectorAll('[data-owunhide]').forEach(b=>b.onclick=e=>{e.preventDefault();OW.unhideNote(it,Number(b.dataset.owunhide));});
+  }
+  if(OW.show)d.querySelectorAll('.ow-kv').forEach(x=>{if(x.firstChild?.textContent==='المصدر')x.remove();});
+ };
+ const prevPage=OW.page;
+ OW.page=function(){
+  document.body.classList.toggle('ow-show',!!OW.show&&topTab==='oldworks');
+  prevPage.apply(this,arguments);
+  if(topTab!=='oldworks'||!OW.data)return;
+  const g=document.querySelector('#app .intro .bar .group');
+  if(g&&!g.querySelector('[data-owshow]'))g.insertAdjacentHTML('beforeend','<button type="button" class="ow-showb" data-owshow aria-pressed="'+!!OW.show+'">'+(OW.show?'🔒 رجوع للوضع الداخلي':'🧑‍💼 وضع العرض للعميل')+'</button>');
+  const b=document.querySelector('[data-owshow]');if(b)b.onclick=e=>{e.preventDefault();e.stopPropagation();OW.setShow(!OW.show);};
+  const intro=document.querySelector('#app .intro');
+  if(OW.show&&intro&&!intro.querySelector('.ow-showbar'))intro.insertAdjacentHTML('afterbegin','<div class="ow-showbar">🧑‍💼 وضع العرض للعميل — الملاحظات الداخلية والتحذيرات والمراجعة مخفية. <button type="button" data-owshow2>رجوع للوضع الداخلي</button></div>');
+  const b2=document.querySelector('[data-owshow2]');if(b2)b2.onclick=e=>{e.preventDefault();e.stopPropagation();OW.setShow(false);};
+ };
+ const baseRender=render;
+ render=function(){baseRender.apply(this,arguments);document.body.classList.toggle('ow-show',!!OW.show&&topTab==='oldworks');};
+ const baseCsv=OW.csv;
+ OW.csv=function(){if(!OW.show)return baseCsv();const n=OW.data.items.map(i=>i.note);OW.data.items.forEach(i=>i.note='');try{baseCsv();}finally{OW.data.items.forEach((i,k)=>i.note=n[k]);}};
+ const hide='body.ow-show ';
+ document.head.insertAdjacentHTML('beforeend','<style>'+
+ [ '.ow-noteb','.ow-refs','.ow-decide','.ow-log','.ow-int','.ow-flag','.ow-flag-w','.ow-qd','.ow-x','.ow-up','.ow-note',
+   '[data-edit]','[data-ined]','[data-ow=new]','[data-owsec=review]','[data-owsec=no]','[data-owsec=dup]',
+   '.ow-card.ow-review','.ow-card.ow-rej','.ow-card.ow-dupl','.ow-invt col:nth-child(n+6)','.ow-invt th:nth-child(n+6)','.ow-invt td:nth-child(n+6)','.ow-sec .ow-hint .ow-warn'
+ ].map(x=>hide+x).join(',')+'{display:none!important}'+
+ '.ow-showbar{background:#e8f4ea;border:1px solid #9ccaa6;border-radius:9px;padding:.45rem .8rem;margin-bottom:.6rem;font-weight:600}.ow-showbar button{margin-inline-start:.5rem;padding:.15rem .6rem!important;min-height:0!important}'+
+ '.ow-showb[aria-pressed=true]{background:#e8f4ea!important}.ow-hiderow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;font-size:.85rem}.ow-hide{background:#e8f4ea!important;font-size:.88rem;padding:.3rem .7rem!important;min-height:0!important}'+
+ '.dark .ow-showbar{background:#17331f;border-color:#2f5d3a}'+
  '</style>');
 }
 
