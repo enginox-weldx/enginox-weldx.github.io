@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.38 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.40 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.38</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.40</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -6532,8 +6532,8 @@ document.head.insertAdjacentHTML('beforeend','<style>.desk-results{grid-auto-row
    Separate on purpose: its own file «App Data/old-works.json» and its own localStorage key.
    Nothing here touches db, data.json, revenue, partners or any total of the two companies. */
 const OW={closed:{},KEY:'weldx-old-works-v1',FILE:'App Data/old-works.json',data:null,etag:null,state:'',client:'all',status:'all',q:'',timer:null};
-OW.ST=[['wait','تمت – مستنية أمر توريد','ow-wait'],['bill','جه أمر توريد – محتاج فاتورة','ow-bill'],['review','محتاج مراجعة','ow-review'],['done','اتفوترت','ow-done']];
-OW.status_=i=>i.review?'review':i.inv?'done':i.po?'bill':'wait';
+OW.ST=[['wait','تمت – مستنية أمر توريد','ow-wait'],['bill','جه أمر توريد – محتاج فاتورة','ow-bill'],['review','محتاج مراجعة','ow-review'],['done','اتفوترت','ow-done'],['no','ماتنفذتش – مرفوضة أو متوقفة','ow-rej'],['dup','مكررة – اتفوترت قبل كده','ow-dupl']];
+OW.status_=i=>i.state==='no'?'no':i.state==='dup'?'dup':i.review?'review':i.inv?'done':i.po?'bill':'wait';
 OW.after=i=>{const a=Number(i.amount)||0;return i.kind==='before'?a*1.14:a;};
 OW.before=i=>{const a=Number(i.amount)||0;return i.kind==='after'?a/1.14:a;};
 OW.m=x=>new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(x||0);
@@ -6577,10 +6577,16 @@ OW.norm=t=>String(t||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').repl
 OW.stem=w=>{w=w.replace(/^(وال|بال|لل|فال|ال)(?=..)/,'');if(w.length>3)w=w.replace(/(ات|ين|ون|ه)$/,'');return w;};
 OW.hit=(text,q)=>{const T=OW.norm(text);const W=OW.norm(q).split(/[\s,،\-_/]+/).filter(Boolean);return W.every(w=>T.includes(w)||T.includes(OW.stem(w)));};
 OW.sugg=()=>{const seen=new Set();return OW.data.items.filter(i=>OW.client==='all'||OW.place(i)===OW.client||i.client===OW.client).map(i=>i.title).filter(t=>t&&!seen.has(t)&&seen.add(t)).map(t=>'<option value="'+esc(t)+'">').join('');};
+/* 3.39: رقم ثابت لكل شغلانة جوه قسمها ومصنعها (بترتيب الملف = نفس ترقيم شيت «أعمال بدون أمر توريد») + بحث جوه كل قسم */
+OW.sq={};OW.no=new Map();
+OW.inC=i=>OW.client==='all'||OW.place(i)===OW.client||i.client===OW.client;
+OW.txt=i=>[i.title,i.po,i.inv,i.eng,i.note,OW.place(i),(i.files||[]).map(f=>f.n).join(' ')].join(' ');
+OW.renum=()=>{const c={};OW.no=new Map();for(const i of OW.data.items){const k=OW.place(i)+'|'+OW.status_(i);c[k]=(c[k]||0)+1;OW.no.set(i.id,c[k]);}};
+OW.match=(i,q)=>{q=String(q||'').trim();if(!q)return true;const m=/^[#№]\s*(\d+)$/.exec(OW.norm(q));if(m)return OW.no.get(i.id)===Number(m[1]);return OW.hit(OW.txt(i),q);};
 OW.list=()=>{
- const q=OW.q.trim();
- return OW.data.items.filter(i=>(OW.client==='all'||OW.place(i)===OW.client||i.client===OW.client)&&(OW.status==='all'||OW.status_(i)===OW.status)&&(!q||OW.hit([i.title,i.po,i.inv,i.eng,i.note,OW.place(i),(i.files||[]).map(f=>f.n).join(' ')].join(' '),q)))
-  .sort((a,b)=>OW.ST.findIndex(s=>s[0]===OW.status_(a))-OW.ST.findIndex(s=>s[0]===OW.status_(b))||String(b.date||'').localeCompare(String(a.date||'')));
+ OW.renum();const P=OW.places(),pi=i=>{const x=P.indexOf(OW.place(i));return x<0?999:x;};
+ return OW.data.items.filter(i=>OW.inC(i)&&(OW.status==='all'||OW.status_(i)===OW.status)&&OW.match(i,OW.q))
+  .sort((a,b)=>OW.ST.findIndex(s=>s[0]===OW.status_(a))-OW.ST.findIndex(s=>s[0]===OW.status_(b))||pi(a)-pi(b)||OW.no.get(a.id)-OW.no.get(b.id));
 };
 OW.places=()=>{const out=[];for(const c of OW.data.clients){if(c.sites.length)for(const s of c.sites)out.push(c.name+' – '+s);else out.push(c.name);}return out;};
 OW.page=()=>{
@@ -6596,18 +6602,21 @@ OW.page=()=>{
  '<p class="ow-note">دوس على أي سطر يفتحلك تفاصيله وملاحظاته. القسم ده لوحده: مش داخل في حسابات إنجينوكس ولا ويلدكس الحالية، ولا في الإيراد ولا الشركاء. ملفه «Accounts / App Data / old-works.json». '+(st?'<b>'+esc(st)+'</b>':'')+'</p></div>'+
  '<div class="ow-row">'+chip('all','الكل',OW.client,'data-owc',OW.data.items.length)+OW.places().map(p=>chip(p,p,OW.client,'data-owc',OW.data.items.filter(i=>OW.place(i)===p||(!i.site&&i.client===p)).length)).join('')+'</div>'+
  '<div class="ow-cards">'+OW.ST.map(([k,l,c])=>{const L=sum(k);return '<button type="button" class="ow-card '+c+'" data-ows="'+k+'" aria-pressed="'+(OW.status===k)+'"><small>'+l+'</small><b>'+OW.m(L.reduce((s,i)=>s+OW.after(i),0))+'</b><span>'+L.length+' شغلانة · بعد الضريبة</span></button>';}).join('')+'</div>'+
- '<div class="ow-row"><input id="ow-q" type="search" list="ow-qs" autocomplete="off" placeholder="ابحث بجزء من اسم الشغلانة، أمر توريد، فاتورة، مهندس" value="'+esc(OW.q)+'"><datalist id="ow-qs">'+OW.sugg()+'</datalist>'+(OW.status!=='all'?'<button type="button" data-ows="all">عرض كل الحالات</button>':'')+'</div>'+
+ '<div class="ow-row"><input id="ow-q" type="search" list="ow-qs" autocomplete="off" placeholder="🔍 بحث عام في كل الأقسام — اسم الشغلانة، أمر توريد، فاتورة، مهندس" value="'+esc(OW.q)+'"><datalist id="ow-qs">'+OW.sugg()+'</datalist>'+(OW.status!=='all'?'<button type="button" data-ows="all">عرض كل الحالات</button>':'')+'</div>'+
  OW.ST.filter(([k])=>OW.status==='all'||OW.status===k).map(([k,l,c])=>{
-  const R=rows.filter(i=>OW.status_(i)===k);if(!R.length&&OW.status==='all')return '';
-  const tot=R.reduce((s,i)=>s+OW.after(i),0),open=!!OW.q.trim()||OW.status===k||(k!=='done'?!OW.closed[k]:OW.closed[k]===false);
-  const hint={wait:'الشغل خلص ومفيش أمر توريد لسه. دي اللي تتبعت للمصنع.',bill:'أمر التوريد وصل. اعمل الفاتورة واكتب رقمها هنا.',review:'فيه حاجة مش واضحة. اقرا الملاحظة، وبعد ما تحسمها دوس «تعديل».',done:'الشغلانة ليها أمر توريد وفاتورة. خلصانة.'}[k];
-  const cols=[['التاريخ','w-d'],OW.client==='all'?['المصنع','w-p']:null,['الشغلانة','w-t'],['بعد الضريبة','w-a'],k==='wait'?null:['أمر التوريد','w-po'],k==='wait'||k==='bill'?null:['الفاتورة','w-in'],['','w-f']].filter(Boolean);
+  const R0=rows.filter(i=>OW.status_(i)===k),sq=OW.sq[k]||'',R=sq.trim()?R0.filter(i=>OW.match(i,sq)):R0;if(!R0.length&&!sq.trim()&&OW.status==='all')return '';
+  const tot=R.reduce((s,i)=>s+OW.after(i),0),open=!!OW.q.trim()||!!sq.trim()||OW.status===k||(!['done','no','dup'].includes(k)?!OW.closed[k]:OW.closed[k]===false);
+  const hint={wait:'الشغل خلص ومفيش أمر توريد لسه. دي اللي تتبعت للمصنع.',bill:'أمر التوريد وصل. اعمل الفاتورة واكتب رقمها هنا.',review:'فيه حاجة مش واضحة. اقرا الملاحظة، وبعد ما تحسمها دوس «تعديل».',done:'الشغلانة ليها أمر توريد وفاتورة. خلصانة.',no:'عروض اتأكد إنها ماتنفذتش (العميل رفض أو الشغل اتوقف). مش داخلة في أي إجمالي مطلوب.',dup:'شغلانات طلعت متفوترة في فاتورة تانية. مكتوب جنب كل واحدة رقم الفاتورة.'}[k];
+  const cols=[['#','w-no'],['التاريخ','w-d'],OW.client==='all'?['المصنع','w-p']:null,['الشغلانة','w-t'],['بعد الضريبة','w-a'],k==='wait'?null:['أمر التوريد','w-po'],k==='wait'||k==='bill'?null:['الفاتورة','w-in'],['','w-f']].filter(Boolean);
   const body=R.map(i=>{const warn=/⚠/.test(i.note||''),flag=warn?'<span class="ow-flag ow-flag-w" title="فيه مشكلة — دوس على السطر">⚠</span>':(i.note?'<span class="ow-flag" title="فيه ملاحظة — دوس على السطر">📝</span>':'');
-   return '<tr class="ow-r" data-ow="view" data-id="'+esc(i.id)+'" tabindex="0" title="دوس علشان تشوف التفاصيل"><td class="ow-n">'+esc(i.date?fmtDay(i.date):'—')+'</td>'+(OW.client==='all'?'<td>'+esc(OW.place(i))+'</td>':'')+'<td class="ow-tt">'+esc(i.title)+'</td><td class="ow-n">'+(i.amount==null?'—':OW.m(OW.after(i)))+'</td>'+(k==='wait'?'':'<td class="ow-n">'+esc(i.po||'—')+'</td>')+(k==='wait'||k==='bill'?'':'<td class="ow-n">'+esc(i.inv||'—')+'</td>')+'<td class="ow-c">'+flag+'</td></tr>';}).join('');
-  return '<details class="ow-sec '+c+'" data-owsec="'+k+'"'+(open?' open':'')+'><summary><span class="ow-sec-t">'+l+'</span><span class="ow-sec-n">'+R.length+' شغلانة · '+OW.m(tot)+' بعد الضريبة</span></summary><p class="ow-hint">'+hint+'</p>'+
-  (R.length?'<div class="ow-wrap"><table class="ow-t ow-fixed"><colgroup>'+cols.map(c=>'<col class="'+c[1]+'">').join('')+'</colgroup><thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>':'<p class="muted">مفيش شغلانات هنا.</p>')+'</details>';
+   return '<tr class="ow-r" data-ow="view" data-id="'+esc(i.id)+'" tabindex="0" title="دوس علشان تشوف التفاصيل"><td class="ow-n ow-no">'+(OW.no.get(i.id)||'')+'</td><td class="ow-n">'+esc(i.date?fmtDay(i.date):'—')+'</td>'+(OW.client==='all'?'<td>'+esc(OW.place(i))+'</td>':'')+'<td class="ow-tt">'+esc(i.title)+'</td><td class="ow-n">'+(i.amount==null?'—':OW.m(OW.after(i)))+'</td>'+(k==='wait'?'':'<td class="ow-n">'+esc(i.po||'—')+'</td>')+(k==='wait'||k==='bill'?'':'<td class="ow-n">'+esc(i.inv||'—')+'</td>')+'<td class="ow-c">'+flag+'</td></tr>';}).join('');
+  return '<details class="ow-sec '+c+'" data-owsec="'+k+'"'+(open?' open':'')+'><summary><span class="ow-sec-t">'+l+'</span><span class="ow-sec-n">'+(sq.trim()?R.length+' من '+R0.length:R.length)+' شغلانة · '+OW.m(tot)+' بعد الضريبة</span></summary><p class="ow-hint">'+hint+'</p>'+
+  '<div class="ow-sqrow"><input type="search" class="ow-sq" data-owsq="'+k+'" autocomplete="off" placeholder="🔍 ابحث في «'+esc(l)+'» بس — اسم، أمر توريد، فاتورة، مهندس، أو #رقم" value="'+esc(sq)+'">'+(sq.trim()?'<button type="button" class="ow-sqx" data-owsqx="'+k+'">مسح</button>':'')+'</div>'+
+  (R.length?'<div class="ow-wrap"><table class="ow-t ow-fixed"><colgroup>'+cols.map(c=>'<col class="'+c[1]+'">').join('')+'</colgroup><thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>':'<p class="muted">'+(sq.trim()?'مفيش نتايج في القسم ده للبحث «'+esc(sq)+'».':'مفيش شغلانات هنا.')+'</p>')+'</details>';
  }).join('')+(rows.length?'':'<p class="muted">مفيش شغلانات بالبحث ده.</p>');
  const qi=$('ow-q');if(qi)qi.oninput=()=>{OW.q=qi.value;const p=qi.selectionStart;OW.page();const n=$('ow-q');n.focus();n.setSelectionRange(p,p);};
+ app.querySelectorAll('.ow-sq').forEach(x=>{x.oninput=()=>{const k=x.dataset.owsq;OW.sq[k]=x.value;const p=x.selectionStart;OW.page();const n=document.querySelector('.ow-sq[data-owsq="'+k+'"]');if(n){n.focus();try{n.setSelectionRange(p,p);}catch{}}};x.onkeydown=e=>{if(e.key==='Enter')e.preventDefault();if(e.key==='Escape'&&x.value){e.preventDefault();OW.sq[x.dataset.owsq]='';OW.page();}};});
+ app.querySelectorAll('[data-owsqx]').forEach(x=>x.onclick=e=>{e.preventDefault();OW.sq[x.dataset.owsqx]='';OW.page();document.querySelector('.ow-sq[data-owsq="'+x.dataset.owsqx+'"]')?.focus();});
 };
 OW.form=item=>{
  const d=document.createElement('dialog');d.className='ow-dlg';
@@ -6646,7 +6655,7 @@ OW.view=it=>{
  if(!it)return;const s=OW.ST.find(x=>x[0]===OW.status_(it));
  const row=(l,v)=>v?'<div class="ow-kv"><span>'+l+'</span><b>'+v+'</b></div>':'';
  const d=document.createElement('dialog');d.className='ow-dlg';
- d.innerHTML='<form method="dialog"><span class="ow-pill '+s[2]+'">'+s[1]+'</span><h2>'+esc(it.title)+'</h2>'+
+ d.innerHTML='<form method="dialog"><span class="ow-pill '+s[2]+'">'+s[1]+(OW.no.get(it.id)?' · رقم '+OW.no.get(it.id):'')+'</span><h2>'+esc(it.title)+'</h2>'+
  row('العميل / المصنع',esc(OW.place(it)))+row('تاريخ التنفيذ',esc(it.date?fmtDay(it.date):'')+(it.dateText?' ('+esc(it.dateText)+')':''))+row('المهندس',esc(it.eng))+
  row('بعد الضريبة',it.amount==null?'':OW.m(OW.after(it))+(it.kind==='novat'?' (من غير ضريبة)':''))+row('قبل الضريبة',it.amount==null||it.kind==='novat'?'':OW.m(OW.before(it)))+
  row('رقم أمر التوريد',esc(it.po))+row('رقم الفاتورة',esc(it.inv))+row('المصدر',esc(it.src))+
@@ -6667,9 +6676,9 @@ OW.askList=()=>{
  d.addEventListener('close',()=>d.remove());
 };
 OW.csv=()=>{
- const H=['الحالة','التاريخ','الشغلانة','المهندس','العميل','المصنع','بعد الضريبة','قبل الضريبة','أمر التوريد','الفاتورة','ملاحظات'];
+ const H=['الحالة','رقم','التاريخ','الشغلانة','المهندس','العميل','المصنع','بعد الضريبة','قبل الضريبة','أمر التوريد','الفاتورة','ملاحظات'];
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const lines=[H.map(q).join(',')].concat(OW.list().map(i=>[OW.ST.find(x=>x[0]===OW.status_(i))[1],i.date||i.dateText||'',i.title,i.eng,i.client,i.site,i.amount==null?'':OW.after(i).toFixed(2),i.amount==null?'':OW.before(i).toFixed(2),i.po,i.inv,i.note].map(q).join(',')));
+ const lines=[H.map(q).join(',')].concat(OW.list().map(i=>[OW.ST.find(x=>x[0]===OW.status_(i))[1],OW.no.get(i.id),i.date||i.dateText||'',i.title,i.eng,i.client,i.site,i.amount==null?'':OW.after(i).toFixed(2),i.amount==null?'':OW.before(i).toFixed(2),i.po,i.inv,i.note].map(q).join(',')));
  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download='أعمال ويلدكس القديمة '+today()+'.csv';document.body.append(a);a.click();a.remove();
 };
@@ -6708,7 +6717,7 @@ document.addEventListener('click',e=>{
  '.ow-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem;margin:.8rem 0}.ow-card{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;text-align:start;border-radius:12px;padding:.8rem 1rem;border:1px solid var(--line)}.ow-card b{font-size:1.25rem}.ow-card span{font-size:.8rem;color:#486373}.ow-card[aria-pressed=true]{outline:3px solid #237fac}'+
  '.ow-wait{background:#fde6cf}.ow-bill{background:#f8d7da}.ow-review{background:#fff3cd}.ow-done{background:#d4edda}'+
  '.ow-wrap{overflow-x:auto}.ow-t{width:100%;border-collapse:collapse;font-size:.92rem}.ow-t th,.ow-t td{border-bottom:1px solid var(--line);padding:.5rem .45rem;text-align:start;vertical-align:top}.ow-t th{background:#f3f6f7}.ow-n{white-space:nowrap;font-variant-numeric:tabular-nums}.ow-t td:nth-child(4){min-width:190px;max-width:320px}.ow-note-c{min-width:200px;max-width:340px;font-size:.85rem}.ow-t td{overflow-wrap:anywhere}.ow-t small{color:#5b7183}'+
- 'main.ow-wide{max-width:min(1700px,97vw)}.ow-fixed{table-layout:fixed;min-width:640px}.ow-fixed td,.ow-fixed th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ow-fixed .w-d{width:100px}.ow-fixed .w-p{width:160px}.ow-fixed .w-a{width:130px}.ow-fixed .w-po{width:125px}.ow-fixed .w-in{width:85px}.ow-fixed .w-f{width:44px}.ow-r{cursor:pointer}.ow-r:hover td,.ow-r:focus td{background:#eef6fa}.ow-r:focus{outline:2px solid #237fac;outline-offset:-2px}.ow-c{text-align:center!important}.ow-flag{font-size:1rem}.ow-flag-w{color:#b45f00}.ow-kv{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.35rem 0}.ow-kv span{color:#486373}.ow-noteb{background:#f3f6f7;border-radius:9px;padding:.7rem;line-height:1.6;white-space:normal}.ow-noteb.ow-warn{background:#fff3e0}.ow-dlg h2{margin:.3rem 0 .4rem;white-space:normal}.dark .ow-r:hover td,.dark .ow-r:focus td{background:#1c3340}.dark .ow-noteb{background:#1c2b33}.dark .ow-noteb.ow-warn{background:#3a2a12}.ow-sec{border-radius:12px;margin:.8rem 0;border:1px solid var(--line);background:#fff;overflow:hidden}.ow-sec>summary{cursor:pointer;display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.75rem 1rem;font-weight:700;list-style-position:inside}.ow-sec-n{font-weight:500;font-size:.92rem}.ow-sec .ow-hint{margin:.6rem 1rem;font-size:.88rem;color:#486373}.ow-sec .ow-wrap{padding:0 .6rem .6rem}.ow-sec.ow-wait>summary{background:#fde6cf}.ow-sec.ow-bill>summary{background:#f8d7da}.ow-sec.ow-review>summary{background:#fff3cd}.ow-sec.ow-done>summary{background:#d4edda}.ow-sec.ow-wait,.ow-sec.ow-bill,.ow-sec.ow-review,.ow-sec.ow-done{background:#fff}.ow-warn{color:#8a4b00;font-weight:600}.dark .ow-sec,.dark .ow-sec.ow-wait,.dark .ow-sec.ow-bill,.dark .ow-sec.ow-review,.dark .ow-sec.ow-done{background:#13212a}.dark .ow-sec.ow-wait>summary{background:#4a3420}.dark .ow-sec.ow-bill>summary{background:#4a2428}.dark .ow-sec.ow-review>summary{background:#4a4020}.dark .ow-sec.ow-done>summary{background:#1f3d2a}.dark .ow-warn{color:#f0c27a}.ow-pill{display:inline-block;border-radius:999px;padding:.15rem .6rem;font-size:.8rem;white-space:nowrap}'+
+ 'main.ow-wide{max-width:min(1700px,97vw)}.ow-fixed .w-no{width:46px}.ow-no{color:#486373;font-weight:700;text-align:center!important}.ow-sqrow{display:flex;gap:.4rem;align-items:center;margin:0 1rem .6rem}.ow-sq{flex:1;max-width:560px}.ow-sqx{padding:.2rem .6rem!important;min-height:0!important;font-size:.85rem}.ow-fixed{table-layout:fixed;min-width:640px}.ow-fixed td,.ow-fixed th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ow-fixed .w-d{width:100px}.ow-fixed .w-p{width:160px}.ow-fixed .w-a{width:130px}.ow-fixed .w-po{width:125px}.ow-fixed .w-in{width:85px}.ow-fixed .w-f{width:44px}.ow-r{cursor:pointer}.ow-r:hover td,.ow-r:focus td{background:#eef6fa}.ow-r:focus{outline:2px solid #237fac;outline-offset:-2px}.ow-c{text-align:center!important}.ow-flag{font-size:1rem}.ow-flag-w{color:#b45f00}.ow-kv{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.35rem 0}.ow-kv span{color:#486373}.ow-noteb{background:#f3f6f7;border-radius:9px;padding:.7rem;line-height:1.6;white-space:normal}.ow-noteb.ow-warn{background:#fff3e0}.ow-dlg h2{margin:.3rem 0 .4rem;white-space:normal}.dark .ow-r:hover td,.dark .ow-r:focus td{background:#1c3340}.dark .ow-noteb{background:#1c2b33}.dark .ow-noteb.ow-warn{background:#3a2a12}.ow-sec{border-radius:12px;margin:.8rem 0;border:1px solid var(--line);background:#fff;overflow:hidden}.ow-sec>summary{cursor:pointer;display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.75rem 1rem;font-weight:700;list-style-position:inside}.ow-sec-n{font-weight:500;font-size:.92rem}.ow-sec .ow-hint{margin:.6rem 1rem;font-size:.88rem;color:#486373}.ow-sec .ow-wrap{padding:0 .6rem .6rem}.ow-sec.ow-wait>summary{background:#fde6cf}.ow-sec.ow-bill>summary{background:#f8d7da}.ow-sec.ow-review>summary{background:#fff3cd}.ow-sec.ow-done>summary{background:#d4edda}.ow-sec.ow-wait,.ow-sec.ow-bill,.ow-sec.ow-review,.ow-sec.ow-done{background:#fff}.ow-warn{color:#8a4b00;font-weight:600}.dark .ow-sec,.dark .ow-sec.ow-wait,.dark .ow-sec.ow-bill,.dark .ow-sec.ow-review,.dark .ow-sec.ow-done{background:#13212a}.dark .ow-sec.ow-wait>summary{background:#4a3420}.dark .ow-sec.ow-bill>summary{background:#4a2428}.dark .ow-sec.ow-review>summary{background:#4a4020}.dark .ow-sec.ow-done>summary{background:#1f3d2a}.dark .ow-warn{color:#f0c27a}.ow-pill{display:inline-block;border-radius:999px;padding:.15rem .6rem;font-size:.8rem;white-space:nowrap}'+
  '.ow-dlg{border:1px solid var(--line);border-radius:14px;max-width:620px;width:calc(100% - 2rem)}.ow-dlg form{display:grid;gap:.7rem}.ow-dlg label{display:grid;gap:.25rem;font-size:.9rem}.ow-dlg input,.ow-dlg select,.ow-dlg textarea{width:100%;font:inherit}.ow-dlg textarea{border:1px solid #90a9b5;border-radius:7px;padding:.45rem}.ow-2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.ow-chk{display:flex!important;align-items:center;gap:.4rem}.ow-chk input{width:auto}'+
  '@media(max-width:600px){.ow-2{grid-template-columns:1fr}}'+
  '.dark .ow-note{background:#3a3214;border-color:#6b5a1e}.dark .ow-wait{background:#4a3420}.dark .ow-bill{background:#4a2428}.dark .ow-review{background:#4a4020}.dark .ow-done{background:#1f3d2a}.dark .ow-t th{background:#1c2b33}'+
@@ -6948,6 +6957,96 @@ OW.sendDlg=function(){
  if(h&&!h.querySelector('.ow-sendb'))h.insertAdjacentHTML('beforeend',' <button type="button" class="ow-sendb">📁 ملف أعمال بدون أمر توريد</button>');
  const b=document.querySelector('.ow-sendb');if(b)b.onclick=e=>{e.preventDefault();e.stopPropagation();OW.sendDlg();};
 };}
+/* ===== 3.40: قرار المراجعة — أزرار جوه الشغلانة تنقلها للقسم الصح =====
+   الحقول (كلها اختيارية): item.state = 'no' (ماتنفذتش) | 'dup' (مكررة) · item.dupInv · item.log[{at,from,to,why,old}]
+   المرجع: ملف «اعمال تمت بدون امر توريد» + الإيميل + المنظومة. القرار بيعمله طه بس من الزراير دي. */
+OW.REVQ='⚠ عرض سعر مش موجود في ملف «اعمال تمت بدون امر توريد» ومالقيتلوش فاتورة ولا أمر توريد. أكّد: اتنفذ ولا لأ؟';
+OW.stName=k=>(OW.ST.find(x=>x[0]===k)||[])[1]||k;
+OW.ACTS={
+ wait:{b:'✅ اتنفذت ومالهاش أمر توريد',to:'wait'},
+ po:{b:'📑 اتنفذت وجه لها أمر توريد',to:'bill'},
+ inv:{b:'🧾 اتنفذت واتفوترت',to:'done'},
+ no:{b:'⛔ ماتنفذتش (مرفوضة / متوقفة)',to:'no'},
+ dup:{b:'🔁 مكررة — اتفوترت قبل كده',to:'dup'},
+ back:{b:'↩ رجّعها للمراجعة',to:'review'}
+};
+OW.actsFor=k=>({review:['wait','po','inv','no','dup'],wait:['po','inv','no','dup','back'],bill:['inv','back'],done:['back'],no:['wait','back'],dup:['wait','back']})[k]||[];
+OW.decide=function(it,act){
+ const A=OW.ACTS[act],from=OW.status_(it);
+ const d=document.createElement('dialog');d.className='ow-dlg';
+ let body='';
+ if(act==='po')body='<label>رقم أمر التوريد<input name="po" required inputmode="numeric" value="'+esc(it.po||'')+'"></label><p class="muted">ملف الأمر ترفعه بعدها من «الملفات» جوه الشغلانة.</p>';
+ if(act==='inv')body='<div class="ow-2"><label>رقم الفاتورة (على المنظومة)<input name="inv" required inputmode="numeric" value="'+esc(it.inv||'')+'"></label><label>رقم أمر التوريد (لو فيه)<input name="po" inputmode="numeric" value="'+esc(it.po||'')+'"></label></div><div class="ow-invchk muted"></div>';
+ if(act==='no')body='<label>السبب<select name="why"><option>العميل رفض العرض</option><option>الشغل اتوقف / اتلغى</option><option>العرض اتعمل بداله عرض تاني</option><option>سبب تاني</option></select></label>';
+ if(act==='dup')body='<label>اتفوترت في فاتورة رقم<input name="dupInv" required inputmode="numeric" value="'+esc(it.dupInv||'')+'"></label><div class="ow-invchk muted"></div>';
+ if(act==='back')body='<p class="muted">هترجع لقسم «محتاج مراجعة» لحد ما تقرر.</p>';
+ d.innerHTML='<form method="dialog"><h2>'+esc(A.b)+'</h2><p><b>'+esc(it.title)+'</b><br><span class="muted">'+esc(OW.place(it))+(it.amount!=null?' · '+OW.m(OW.after(it))+' بعد الضريبة':'')+'</span></p>'+
+  '<p>هتتنقل من «'+esc(OW.stName(from))+'» لـ «'+esc(OW.stName(A.to))+'».</p>'+body+
+  '<label>ملاحظة (اختياري)<textarea name="note" rows="2"></textarea></label>'+
+  '<div class="group"><button class="primary" value="ok">تنفيذ</button><button value="x" formnovalidate>إلغاء</button></div></form>';
+ document.body.append(d);d.showModal();
+ const chk=d.querySelector('.ow-invchk'),ii=d.querySelector('[name=inv],[name=dupInv]');
+ const show=()=>{if(!chk)return;const n=ii.value.trim(),v=OW.data.invoices?.[n];
+  if(!n){chk.innerHTML='';return;}
+  if(!v){chk.innerHTML=act==='inv'?'فاتورة '+esc(n)+' مش متسجلة لسه — هتتسجل برقمها، وكمّل بياناتها من «تفاصيل الفاتورة».':'⚠ فاتورة '+esc(n)+' مش متسجلة في القسم ده.';return;}
+  const L=OW.invItems(n).filter(x=>x.id!==it.id),sum=L.reduce((a,x)=>a+OW.after(x),0),add=act==='inv'?OW.after(it):0,df=v.total!=null?v.total-sum-add:null;
+  chk.innerHTML='فاتورة '+esc(n)+(v.date?' · '+esc(fmtDay(v.date)):'')+(v.total!=null?' · إجماليها '+OW.m(v.total):'')+(v.status==='cancelled'?' · <b class="ow-warn">ملغاة</b>':'')+'<br>عليها '+L.length+' شغلانة ('+OW.m(sum)+')'+(L.length?': '+L.slice(0,6).map(x=>esc(x.title)).join('، ')+(L.length>6?'…':''):'')+(df!=null&&act==='inv'?'<br>'+(Math.abs(df)<=1?'✓ بعد الربط المجموع = إجمالي الفاتورة':'بعد الربط الفرق عن الفاتورة: <b'+(Math.abs(df)>1?' class="ow-warn"':'')+'>'+OW.m(df)+'</b>'):'');};
+ if(ii){ii.oninput=show;show();}
+ d.addEventListener('close',()=>{
+  if(d.returnValue==='ok'){
+   const f=new FormData(d.querySelector('form')),g=k=>String(f.get(k)??'').trim(),note=g('note');
+   const old=it.note||'',now=today();
+   const L={at:new Date().toISOString(),from,to:A.to,why:''};
+   if(act==='po'){if(!g('po'))return d.remove();it.po=g('po');it.inv='';it.state='';it.review=false;OW.data.pos??={};OW.data.pos[it.po]??={n:it.po};L.why='أمر '+it.po;}
+   else if(act==='inv'){if(!g('inv'))return d.remove();it.inv=g('inv');if(g('po'))it.po=g('po');it.state='';it.review=false;OW.data.invoices??={};OW.data.invoices[it.inv]??={n:it.inv,client:it.client,site:it.site,po:it.po||'',status:'valid',note:'',src:'قرار طه من المراجعة'};L.why='فاتورة '+it.inv;}
+   else if(act==='wait'){it.state='';it.review=false;it.po='';it.inv='';L.why='اتنفذت ومالهاش أمر توريد';}
+   else if(act==='no'){it.state='no';it.review=false;L.why=g('why');}
+   else if(act==='dup'){if(!g('dupInv'))return d.remove();it.state='dup';it.dupInv=g('dupInv');it.review=false;L.why='مكررة مع فاتورة '+it.dupInv;}
+   else if(act==='back'){it.state='';it.review=true;L.why='رجعت للمراجعة';}
+   if(note)L.why+=' — '+note;
+   if(act!=='back'&&old.includes(OW.REVQ)){L.old=old;it.note=old.replace(OW.REVQ,'').trim();}
+   it.note=((it.note?it.note+'\n':'')+'✔ قرار طه '+fmtDay(now)+': '+OW.stName(A.to)+' — '+L.why).trim();
+   (it.log??=[]).push(L);
+   OW.save();OW.toast('✓ «'+esc(it.title)+'» اتنقلت لـ «'+esc(OW.stName(A.to))+'».');
+  }
+  d.remove();
+ });
+};
+{
+ const base=OW.view;
+ OW.view=function(it){
+  base(it);
+  const d=[...document.querySelectorAll('dialog.ow-dlg[open]')].pop();if(!d||!it)return;
+  const k=OW.status_(it),acts=OW.actsFor(k);
+  if(it.state==='dup'&&it.dupInv){const h=d.querySelector('h2');h?.insertAdjacentHTML('afterend','<p class="ow-noteb">مكررة مع فاتورة <button type="button" class="ow-lnk" data-owinv="'+esc(it.dupInv)+'">'+esc(it.dupInv)+'</button></p>');}
+  if(acts.length){
+   const box='<div class="ow-decide'+(k==='review'?' ow-decide-main':'')+'"><h3>'+(k==='review'?'قرارك في الشغلانة دي':'نقل لقسم تاني')+'</h3><div class="ow-acts">'+acts.map(a=>'<button type="button" class="ow-act ow-act-'+a+'" data-owact="'+a+'">'+esc(OW.ACTS[a].b)+'</button>').join('')+'</div></div>';
+   const where=k==='review'?d.querySelector('h2'):d.querySelector('.ow-files')||d.querySelector('form .group');
+   if(k==='review')where.insertAdjacentHTML('afterend',box);else where.insertAdjacentHTML('beforebegin',box);
+   d.querySelectorAll('[data-owact]').forEach(b=>b.onclick=e=>{e.preventDefault();d.close();OW.decide(it,b.dataset.owact);});
+  }
+  if(it.log?.length){
+   const g=d.querySelector('form .group');
+   g?.insertAdjacentHTML('beforebegin','<details class="ow-log"><summary>سجل القرارات ('+it.log.length+')</summary><ul>'+it.log.map(l=>'<li>'+esc(fmtDay(l.at.slice(0,10)))+' · '+esc(OW.stName(l.from))+' ← '+esc(OW.stName(l.to))+(l.why?' · '+esc(l.why):'')+'</li>').join('')+'</ul></details>');
+  }
+ };
+ /* quick decide button on each row of the review section */
+ const prevPage=OW.page;
+ OW.page=function(){
+  prevPage.apply(this,arguments);
+  if(topTab!=='oldworks'||!OW.data||OW.mode==='inv')return;
+  document.querySelectorAll('[data-owsec=review] tr.ow-r .ow-c').forEach(c=>{if(!c.querySelector('.ow-qd'))c.insertAdjacentHTML('beforeend','<button type="button" class="ow-qd" title="قرار">⚡</button>');});
+  document.querySelectorAll('[data-owsec=dup] tr.ow-r').forEach(tr=>{const i=OW.data.items.find(x=>x.id===tr.dataset.id),t=tr.querySelector('.ow-tt');if(i?.dupInv&&t&&!t.querySelector('small'))t.insertAdjacentHTML('beforeend',' <small>(فاتورة '+esc(i.dupInv)+')</small>');});
+ };
+ document.head.insertAdjacentHTML('beforeend','<style>'+
+ '.ow-rej{background:#e2e3e5}.ow-dupl{background:#e3dcf3}.ow-sec.ow-rej>summary{background:#e2e3e5}.ow-sec.ow-dupl>summary{background:#e3dcf3}.ow-sec.ow-rej,.ow-sec.ow-dupl{background:#fff}'+
+ '.dark .ow-rej,.dark .ow-sec.ow-rej>summary{background:#2c3136}.dark .ow-dupl,.dark .ow-sec.ow-dupl>summary{background:#33294a}.dark .ow-sec.ow-rej,.dark .ow-sec.ow-dupl{background:#13212a}'+
+ '.ow-decide{border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem}.ow-decide-main{border:2px solid #c9a227;background:#fffaf0}.dark .ow-decide-main{background:#2e2712}.ow-decide h3{margin:.1rem 0 .45rem;font-size:1rem}'+
+ '.ow-acts{display:flex;flex-wrap:wrap;gap:.4rem}.ow-act{font-size:.88rem;padding:.35rem .7rem!important;min-height:0!important}.ow-act-wait{background:#fde6cf!important}.ow-act-po{background:#f8d7da!important}.ow-act-inv{background:#d4edda!important}.ow-act-no{background:#e2e3e5!important}.ow-act-dup{background:#e3dcf3!important}'+
+ '.dark .ow-act{color:#111}.ow-log{font-size:.85rem}.ow-log ul{margin:.3rem 0;padding-inline-start:1.2rem}.ow-qd{background:none!important;border:0!important;padding:0 .2rem!important;min-height:0!important;font-size:1rem;cursor:pointer}.ow-invchk{font-size:.86rem;line-height:1.6}.ow-fixed .w-f{width:92px}.ow-fixed td.ow-c{text-overflow:clip}'+
+ '</style>');
+}
+
 {const m=document.querySelector('header #demo');if(m)m.hidden=true;}
 if(window.CLOUD?.test){scheduleAutoBackup=()=>{};cloudArchive=async()=>null;}
 if(window.CLOUD?.on&&window.CLOUD.ready)window.CLOUD.ready.then(()=>{if(window.CLOUD.synced){P3.migrate();try{render();}catch(e){console.error(e);}}});
