@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.44 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.45 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.44</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.45</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -6580,7 +6580,7 @@ OW.sugg=()=>{const seen=new Set();return OW.data.items.filter(i=>OW.client==='al
 /* 3.39: رقم ثابت لكل شغلانة جوه قسمها ومصنعها (بترتيب الملف = نفس ترقيم شيت «أعمال بدون أمر توريد») + بحث جوه كل قسم */
 OW.sq={};OW.no=new Map();
 OW.inC=i=>OW.client==='all'||OW.place(i)===OW.client||i.client===OW.client;
-OW.txt=i=>[i.title,i.pr,i.po,i.inv,i.eng,i.note,OW.place(i),(i.files||[]).map(f=>f.n).join(' ')].join(' ');
+OW.txt=i=>[i.title,(i.sent||[]).length?'اتبعتت '+(i.sent||[]).map(x=>x.to).join(' '):'مااتبعتتش',i.pr,i.po,i.inv,i.eng,i.note,OW.place(i),(i.files||[]).map(f=>f.n).join(' ')].join(' ');
 /* 3.43: الشغلانة اللي بتدخل قسم بقرار (log.to = القسم) بتاخد آخر رقم فيه، فأرقام اللي قبلها مابتتحركش */
 OW.entered=(i,k)=>{const L=(i.log||[]).filter(l=>l.to===k&&l.from!==k);return L.length?L[L.length-1].at:'';};
 OW.renum=()=>{const g={};OW.no=new Map();OW.data.items.forEach((i,x)=>{const s=OW.status_(i),k=OW.place(i)+'|'+s;(g[k]??=[]).push([i,OW.entered(i,s),x]);});for(const a of Object.values(g)){a.sort((p,q)=>(p[1]?1:0)-(q[1]?1:0)||(p[1]<q[1]?-1:p[1]>q[1]?1:0)||p[2]-q[2]);a.forEach((r,n)=>OW.no.set(r[0].id,n+1));}};
@@ -6609,12 +6609,12 @@ OW.page=()=>{
   const R0=rows.filter(i=>OW.status_(i)===k),sq=OW.sq[k]||'',R=sq.trim()?R0.filter(i=>OW.match(i,sq)):R0;if(!R0.length&&!sq.trim()&&OW.status==='all')return '';
   const tot=R.reduce((s,i)=>s+OW.after(i),0),open=!!OW.q.trim()||!!sq.trim()||OW.status===k||(!['done','no','dup'].includes(k)?!OW.closed[k]:OW.closed[k]===false);
   const hint={wait:'الشغل خلص ومفيش أمر توريد لسه. دي اللي تتبعت للمصنع.',bill:'أمر التوريد وصل. اعمل الفاتورة واكتب رقمها هنا.',review:'فيه حاجة مش واضحة. اقرا الملاحظة، وبعد ما تحسمها دوس «تعديل».',done:'الشغلانة ليها أمر توريد وفاتورة. خلصانة.',no:'عروض اتأكد إنها ماتنفذتش (العميل رفض أو الشغل اتوقف). مش داخلة في أي إجمالي مطلوب.',dup:'شغلانات طلعت متفوترة في فاتورة تانية. مكتوب جنب كل واحدة رقم الفاتورة.'}[k];
-  const cols=[['#','w-no'],['التاريخ','w-d'],OW.client==='all'?['المصنع','w-p']:null,['الشغلانة','w-t'],k==='wait'?['المهندس','w-e']:null,['بعد الضريبة','w-a'],k==='wait'?['طلب الشراء PR','w-pr']:null,k==='wait'?null:['أمر التوريد','w-po'],k==='wait'||k==='bill'?null:['الفاتورة','w-in'],['','w-f']].filter(Boolean);
+  const cols=[['#','w-no'],['التاريخ','w-d'],OW.client==='all'?['المصنع','w-p']:null,['الشغلانة','w-t'],k==='wait'?['المهندس','w-e']:null,['بعد الضريبة','w-a'],k==='wait'?['طلب الشراء PR','w-pr']:null,k==='wait'?['اتبعتت','w-sent']:null,k==='wait'?null:['أمر التوريد','w-po'],k==='wait'||k==='bill'?null:['الفاتورة','w-in'],['','w-f']].filter(Boolean);
   const body=R.map(i=>{const warn=/⚠/.test(i.note||''),flag=warn?'<span class="ow-flag ow-flag-w" title="فيه مشكلة — دوس على السطر">⚠</span>':(i.note?'<span class="ow-flag" title="فيه ملاحظة — دوس على السطر">📝</span>':'');
-   return '<tr class="ow-r" data-ow="view" data-id="'+esc(i.id)+'" tabindex="0" title="دوس علشان تشوف التفاصيل"><td class="ow-n ow-no">'+(OW.no.get(i.id)||'')+'</td><td class="ow-n">'+esc(i.date?fmtDay(i.date):'—')+'</td>'+(OW.client==='all'?'<td>'+esc(OW.place(i))+'</td>':'')+'<td class="ow-tt">'+esc(i.title)+'</td>'+(k==='wait'?'<td class="ow-eng">'+((i.eng||'').trim()?esc(i.eng):'<span class="ow-noeng">—<span class="ow-int"> مش مكتوب</span></span>')+'</td>':'')+'<td class="ow-n">'+(i.amount==null?'—':OW.m(OW.after(i)))+'</td>'+(k==='wait'?'<td class="ow-n ow-prc">'+esc(i.pr||'—')+'</td>':'<td class="ow-n">'+esc(i.po||'—')+'</td>')+(k==='wait'||k==='bill'?'':'<td class="ow-n">'+esc(i.inv||'—')+'</td>')+'<td class="ow-c">'+flag+'</td></tr>';}).join('');
-  return '<details class="ow-sec '+c+'" data-owsec="'+k+'"'+(open?' open':'')+'><summary><span class="ow-sec-t">'+l+'</span><span class="ow-sec-n">'+(sq.trim()?R.length+' من '+R0.length:R.length)+' شغلانة · '+OW.m(tot)+' بعد الضريبة'+(k==='wait'&&R0.some(i=>!(i.eng||'').trim())?'<span class="ow-int ow-noeng-n"> · '+R0.filter(i=>!(i.eng||'').trim()).length+' من غير مهندس</span>':'')+'</span></summary><p class="ow-hint">'+hint+'</p>'+
+   return '<tr class="ow-r" data-ow="view" data-id="'+esc(i.id)+'" tabindex="0" title="دوس علشان تشوف التفاصيل"><td class="ow-n ow-no">'+(OW.no.get(i.id)||'')+'</td><td class="ow-n">'+esc(i.date?fmtDay(i.date):'—')+'</td>'+(OW.client==='all'?'<td>'+esc(OW.place(i))+'</td>':'')+'<td class="ow-tt">'+esc(i.title)+'</td>'+(k==='wait'?'<td class="ow-eng">'+((i.eng||'').trim()?esc(i.eng):'<span class="ow-noeng">—<span class="ow-int"> مش مكتوب</span></span>')+'</td>':'')+'<td class="ow-n">'+(i.amount==null?'—':OW.m(OW.after(i)))+'</td>'+(k==='wait'?'<td class="ow-n ow-prc">'+esc(i.pr||'—')+'</td>'+OW.sentCell(i):'<td class="ow-n">'+esc(i.po||'—')+'</td>')+(k==='wait'||k==='bill'?'':'<td class="ow-n">'+esc(i.inv||'—')+'</td>')+'<td class="ow-c">'+flag+'</td></tr>';}).join('');
+  return '<details class="ow-sec '+c+'" data-owsec="'+k+'"'+(open?' open':'')+'><summary><span class="ow-sec-t">'+l+'</span><span class="ow-sec-n">'+(sq.trim()?R.length+' من '+R0.length:R.length)+' شغلانة · '+OW.m(tot)+' بعد الضريبة'+(k==='wait'?'<span class="ow-int ow-sent-n"> · 📤 '+R0.filter(i=>(i.sent||[]).length).length+' اتبعتت من '+R0.length+'</span>':'')+(k==='wait'&&R0.some(i=>!(i.eng||'').trim())?'<span class="ow-int ow-noeng-n"> · '+R0.filter(i=>!(i.eng||'').trim()).length+' من غير مهندس</span>':'')+'</span></summary><p class="ow-hint">'+hint+'</p>'+
   '<div class="ow-sqrow"><input type="search" class="ow-sq" data-owsq="'+k+'" autocomplete="off" placeholder="🔍 ابحث في «'+esc(l)+'» بس — اسم، PR، أمر توريد، فاتورة، مهندس، أو #رقم" value="'+esc(sq)+'">'+(sq.trim()?'<button type="button" class="ow-sqx" data-owsqx="'+k+'">مسح</button>':'')+'</div>'+
-  (R.length?'<div class="ow-wrap"><table class="ow-t ow-fixed"><colgroup>'+cols.map(c=>'<col class="'+c[1]+'">').join('')+'</colgroup><thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>':'<p class="muted">'+(sq.trim()?'مفيش نتايج في القسم ده للبحث «'+esc(sq)+'».':'مفيش شغلانات هنا.')+'</p>')+'</details>';
+  (R.length?'<div class="ow-wrap"><table class="ow-t ow-fixed"><colgroup>'+cols.map(c=>'<col class="'+c[1]+'">').join('')+'</colgroup><thead><tr>'+cols.map(c=>'<th'+(c[1]==='w-sent'?' class="ow-int"':'')+'>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>':'<p class="muted">'+(sq.trim()?'مفيش نتايج في القسم ده للبحث «'+esc(sq)+'».':'مفيش شغلانات هنا.')+'</p>')+'</details>';
  }).join('')+(rows.length?'':'<p class="muted">مفيش شغلانات بالبحث ده.</p>');
  const qi=$('ow-q');if(qi)qi.oninput=()=>{OW.q=qi.value;const p=qi.selectionStart;OW.page();const n=$('ow-q');n.focus();n.setSelectionRange(p,p);};
  app.querySelectorAll('.ow-sq').forEach(x=>{x.oninput=()=>{const k=x.dataset.owsq;OW.sq[k]=x.value;const p=x.selectionStart;OW.page();const n=document.querySelector('.ow-sq[data-owsq="'+k+'"]');if(n){n.focus();try{n.setSelectionRange(p,p);}catch{}}};x.onkeydown=e=>{if(e.key==='Enter')e.preventDefault();if(e.key==='Escape'&&x.value){e.preventDefault();OW.sq[x.dataset.owsq]='';OW.page();}};});
@@ -6679,9 +6679,9 @@ OW.askList=()=>{
  d.addEventListener('close',()=>d.remove());
 };
 OW.csv=()=>{
- const H=['الحالة','رقم','التاريخ','الشغلانة','المهندس','العميل','المصنع','بعد الضريبة','قبل الضريبة','طلب الشراء (PR)','أمر التوريد','الفاتورة','ملاحظات'];
+ const H=['الحالة','رقم','التاريخ','الشغلانة','المهندس','العميل','المصنع','بعد الضريبة','قبل الضريبة','طلب الشراء (PR)','أمر التوريد','الفاتورة','اتبعتت','ملاحظات'];
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const lines=[H.map(q).join(',')].concat(OW.list().map(i=>[OW.ST.find(x=>x[0]===OW.status_(i))[1],OW.no.get(i.id),i.date||i.dateText||'',i.title,i.eng,i.client,i.site,i.amount==null?'':OW.after(i).toFixed(2),i.amount==null?'':OW.before(i).toFixed(2),i.pr,i.po,i.inv,i.note].map(q).join(',')));
+ const lines=[H.map(q).join(',')].concat(OW.list().map(i=>[OW.ST.find(x=>x[0]===OW.status_(i))[1],OW.no.get(i.id),i.date||i.dateText||'',i.title,i.eng,i.client,i.site,i.amount==null?'':OW.after(i).toFixed(2),i.amount==null?'':OW.before(i).toFixed(2),i.pr,i.po,i.inv,(i.sent||[]).map(x=>fmtDay(x.at)+' لـ '+x.to).join(' + '),i.note].map(q).join(',')));
  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download='أعمال ويلدكس القديمة '+today()+'.csv';document.body.append(a);a.click();a.remove();
 };
@@ -7262,6 +7262,80 @@ OW.setEng=function(it){
   d.querySelector('[data-oweng]')?.addEventListener('click',e=>{e.preventDefault();d.close();OW.setEng(it);});
  };
  document.head.insertAdjacentHTML('beforeend','<style>.ow-fixed .w-e{width:150px}.ow-eng{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ow-noeng{color:#b7791f;font-weight:600}.ow-noeng-n{color:#b7791f}.dark .ow-noeng,.dark .ow-noeng-n{color:#f0b35a}</style>');
+}
+
+/* ===== 3.45: «اتبعتت» — متابعة إرسال شغل «مستنية أمر توريد» للعميل (طلب طه 21-12-2026) =====
+   item.sent = [{at:'YYYY-MM-DD', to:'م. كريم نصر', note}] (اختياري). مابيغيّرش الحالة. داخلي: مخفي في وضع العرض للعميل.
+   - عمود «اتبعتت» + عداد «📤 N اتبعتت من M» في راس القسم.
+   - «📤 تسجيل إرسال» في قسم «مستنية أمر توريد»: تختار الشغل (أو شغل مهندس بزرار)، وتكتب اتبعت لمين والتاريخ ← بيتسجل على الكل مرة واحدة.
+   - جوه الشغلانة: سطر «اتبعتت» + «📤 علّم اتبعتت» و«↩ شيل آخر إرسال». */
+OW.sentCell=i=>{const L=i.sent||[],x=L[L.length-1];return '<td class="ow-int ow-sentc">'+(x?'<span class="ow-sent-y" title="'+esc(L.map(s=>fmtDay(s.at)+' لـ '+s.to).join('\n'))+'">✓ '+esc(fmtDay(x.at).replace(/\/\d{4}$/,''))+' · '+esc(x.to.replace(/^م\.\s*/,''))+(L.length>1?' <small>(+'+(L.length-1)+')</small>':'')+'</span>':'<span class="ow-sent-n0">—</span>')+'</td>';};
+OW.markSent=function(list,to,at,note){
+ for(const i of list){
+  (i.sent??=[]).push({at,to,note:note||''});
+  const k=OW.status_(i);(i.log??=[]).push({at:new Date().toISOString(),from:k,to:k,why:'اتبعتت لـ '+to+' ('+fmtDay(at)+')'+(note?' — '+note:'')});
+ }
+ OW.save();OW.toast('✓ اتسجل إرسال '+list.length+' شغلانة لـ '+esc(to)+'.');
+};
+OW.unmarkSent=function(i){
+ const x=(i.sent||[]).pop();if(!x)return;const k=OW.status_(i);
+ (i.log??=[]).push({at:new Date().toISOString(),from:k,to:k,why:'اتشال إرسال '+fmtDay(x.at)+' لـ '+x.to});
+ OW.save();
+};
+OW.sendDlg=function(pre){
+ OW.renum();
+ const L=OW.list().filter(i=>OW.status_(i)==='wait');
+ if(!L.length)return OW.toast('مفيش شغل في «مستنية أمر توريد» هنا.');
+ const engs=[...new Set(L.map(i=>(i.eng||'').trim()||'—'))];
+ const d=document.createElement('dialog');d.className='ow-dlg ow-senddlg';
+ d.innerHTML='<form method="dialog"><h2>📤 تسجيل إرسال</h2><p class="muted">علّم الشغل اللي اتبعت للعميل. الحالة مش بتتغير — ده للمتابعة بس.</p>'+
+  '<div class="ow-2"><label>اتبعت لـ<input name="to" required list="ow-sendto" placeholder="م. أحمد زكي" value="'+esc(pre?.to||'')+'"></label><label>التاريخ<input name="at" type="date" required value="'+today()+'"></label></div>'+
+  '<datalist id="ow-sendto">'+[...new Set(OW.data.items.flatMap(i=>(i.sent||[]).map(x=>x.to)))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>'+
+  '<label>ملاحظة (اختياري)<input name="note" placeholder="إيميل / واتساب …"></label>'+
+  '<div class="ow-sendq"><span>اختار شغل مهندس:</span>'+engs.map(e=>'<button type="button" class="ow-lnk" data-oweng-sel="'+esc(e)+'">'+esc(e)+' ('+L.filter(i=>((i.eng||'').trim()||'—')===e).length+')</button>').join('')+'<button type="button" class="ow-lnk" data-oweng-sel="*">الكل</button><button type="button" class="ow-lnk" data-oweng-sel="">ولا حاجة</button></div>'+
+  '<div class="ow-sendlist"><table class="ow-t"><thead><tr><th></th><th>#</th><th>الشغلانة</th><th>المهندس</th><th>بعد الضريبة</th><th>اتبعتت قبل كده</th></tr></thead><tbody>'+
+  L.map(i=>'<tr><td><input type="checkbox" name="sel" value="'+esc(i.id)+'"'+(pre?.ids?.includes(i.id)?' checked':'')+'></td><td class="ow-n">'+(OW.no.get(i.id)||'')+'</td><td>'+esc(i.title)+(OW.client==='all'?' <small class="muted">'+esc(OW.place(i))+'</small>':'')+'</td><td>'+esc(i.eng||'—')+'</td><td class="ow-n">'+(i.amount==null?'—':OW.m(OW.after(i)))+'</td><td>'+((i.sent||[]).length?esc(i.sent.map(x=>fmtDay(x.at)+' لـ '+x.to).join('، ')):'—')+'</td></tr>').join('')+
+  '</tbody></table></div><p class="ow-sendsum muted"></p>'+
+  '<div class="group"><button class="primary" value="ok">تسجيل</button><button value="x" formnovalidate>إلغاء</button></div></form>';
+ document.body.append(d);d.showModal();
+ const boxes=[...d.querySelectorAll('[name=sel]')],sum=d.querySelector('.ow-sendsum');
+ const upd=()=>{const S=L.filter(i=>boxes.find(b=>b.value===i.id)?.checked);sum.textContent='متعلّم: '+S.length+' شغلانة · '+OW.m(S.reduce((a,i)=>a+OW.after(i),0))+' بعد الضريبة';};
+ boxes.forEach(b=>b.onchange=upd);upd();
+ d.querySelectorAll('[data-oweng-sel]').forEach(b=>b.onclick=e=>{e.preventDefault();const v=b.dataset.owengSel;boxes.forEach(x=>{const i=L.find(j=>j.id===x.value);if(v==='*')x.checked=true;else if(v==='')x.checked=false;else if(((i.eng||'').trim()||'—')===v)x.checked=true;});upd();});
+ d.addEventListener('close',()=>{
+  if(d.returnValue==='ok'){
+   const f=new FormData(d.querySelector('form')),to=String(f.get('to')||'').trim(),at=String(f.get('at')||'')||today(),note=String(f.get('note')||'').trim();
+   const S=L.filter(i=>boxes.find(b=>b.value===i.id)?.checked);
+   if(to&&S.length)OW.markSent(S,to,at,note);else if(!S.length)OW.toast('ماتعلّمش ولا شغلانة.');
+  }
+  d.remove();OW.page();
+ });
+};
+{
+ const baseView=OW.view;
+ OW.view=function(it){
+  baseView(it);
+  const d=[...document.querySelectorAll('dialog.ow-dlg[open]')].pop();if(!d||!it)return;
+  if(OW.status_(it)!=='wait'&&!(it.sent||[]).length)return;
+  const L=it.sent||[];
+  const val=L.length?L.map(x=>'✓ '+esc(fmtDay(x.at))+' لـ '+esc(x.to)+(x.note?' <small class="muted">('+esc(x.note)+')</small>':'')).join('<br>'):'<span class="ow-sent-n0">لسه مااتبعتتش</span>';
+  const btns=' <button type="button" class="ow-lnk" data-owsend1>📤 علّم اتبعتت</button>'+(L.length?' <button type="button" class="ow-lnk" data-owunsend>↩ شيل آخر إرسال</button>':'');
+  const after=[...d.querySelectorAll('.ow-kv')].find(x=>x.firstChild?.textContent==='رقم طلب الشراء (PR)')||[...d.querySelectorAll('.ow-kv')].pop();
+  after?.insertAdjacentHTML('afterend','<div class="ow-kv ow-int"><span>اتبعتت</span><b>'+val+btns+'</b></div>');
+  d.querySelector('[data-owsend1]')?.addEventListener('click',e=>{e.preventDefault();d.close();OW.sendDlg({ids:[it.id],to:L.length?L[L.length-1].to:''});});
+  d.querySelector('[data-owunsend]')?.addEventListener('click',e=>{e.preventDefault();OW.unmarkSent(it);d.close();OW.view(it);});
+ };
+ const prevPage=OW.page;
+ OW.page=function(){
+  prevPage.apply(this,arguments);
+  if(topTab!=='oldworks'||!OW.data||OW.mode==='inv')return;
+  const h=document.querySelector('[data-owsec=wait] .ow-hint');
+  if(h&&!h.querySelector('[data-owsenddlg]'))h.insertAdjacentHTML('beforeend',' <button type="button" class="ow-int ow-sendb" data-owsenddlg>📤 تسجيل إرسال</button>');
+  const b=document.querySelector('[data-owsenddlg]');if(b)b.onclick=e=>{e.preventDefault();e.stopPropagation();OW.sendDlg();};
+ };
+ document.head.insertAdjacentHTML('beforeend','<style>.ow-fixed .w-sent{width:120px}.ow-sentc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem}.ow-sent-y{color:#1f7a3a;font-weight:600}.ow-sent-n0{color:#9aa5b1}.ow-sent-n{color:#1f7a3a}.ow-sendb{padding:.2rem .7rem!important;min-height:0!important;font-size:.85rem}'+
+ '.ow-senddlg{max-width:min(980px,96vw)!important;width:96vw}.ow-sendlist{max-height:50vh;overflow:auto;border:1px solid var(--line);border-radius:8px}.ow-sendlist td,.ow-sendlist th{padding:.3rem .5rem}.ow-sendq{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0}'+
+ 'body.ow-show .ow-fixed col.w-sent{width:0}.dark .ow-sent-y,.dark .ow-sent-n{color:#7bd48f}</style>');
 }
 
 {const m=document.querySelector('header #demo');if(m)m.hidden=true;}
