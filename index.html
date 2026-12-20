@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.42 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.43 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.42</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.43</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -6580,8 +6580,10 @@ OW.sugg=()=>{const seen=new Set();return OW.data.items.filter(i=>OW.client==='al
 /* 3.39: رقم ثابت لكل شغلانة جوه قسمها ومصنعها (بترتيب الملف = نفس ترقيم شيت «أعمال بدون أمر توريد») + بحث جوه كل قسم */
 OW.sq={};OW.no=new Map();
 OW.inC=i=>OW.client==='all'||OW.place(i)===OW.client||i.client===OW.client;
-OW.txt=i=>[i.title,i.po,i.inv,i.eng,i.note,OW.place(i),(i.files||[]).map(f=>f.n).join(' ')].join(' ');
-OW.renum=()=>{const c={};OW.no=new Map();for(const i of OW.data.items){const k=OW.place(i)+'|'+OW.status_(i);c[k]=(c[k]||0)+1;OW.no.set(i.id,c[k]);}};
+OW.txt=i=>[i.title,i.pr,i.po,i.inv,i.eng,i.note,OW.place(i),(i.files||[]).map(f=>f.n).join(' ')].join(' ');
+/* 3.43: الشغلانة اللي بتدخل قسم بقرار (log.to = القسم) بتاخد آخر رقم فيه، فأرقام اللي قبلها مابتتحركش */
+OW.entered=(i,k)=>{const L=(i.log||[]).filter(l=>l.to===k&&l.from!==k);return L.length?L[L.length-1].at:'';};
+OW.renum=()=>{const g={};OW.no=new Map();OW.data.items.forEach((i,x)=>{const s=OW.status_(i),k=OW.place(i)+'|'+s;(g[k]??=[]).push([i,OW.entered(i,s),x]);});for(const a of Object.values(g)){a.sort((p,q)=>(p[1]?1:0)-(q[1]?1:0)||(p[1]<q[1]?-1:p[1]>q[1]?1:0)||p[2]-q[2]);a.forEach((r,n)=>OW.no.set(r[0].id,n+1));}};
 OW.match=(i,q)=>{q=String(q||'').trim();if(!q)return true;const m=/^[#№]\s*(\d+)$/.exec(OW.norm(q));if(m)return OW.no.get(i.id)===Number(m[1]);return OW.hit(OW.txt(i),q);};
 OW.list=()=>{
  OW.renum();const P=OW.places(),pi=i=>{const x=P.indexOf(OW.place(i));return x<0?999:x;};
@@ -6602,16 +6604,16 @@ OW.page=()=>{
  '<p class="ow-note">دوس على أي سطر يفتحلك تفاصيله وملاحظاته. القسم ده لوحده: مش داخل في حسابات إنجينوكس ولا ويلدكس الحالية، ولا في الإيراد ولا الشركاء. ملفه «Accounts / App Data / old-works.json». '+(st?'<b>'+esc(st)+'</b>':'')+'</p></div>'+
  '<div class="ow-row">'+chip('all','الكل',OW.client,'data-owc',OW.data.items.length)+OW.places().map(p=>chip(p,p,OW.client,'data-owc',OW.data.items.filter(i=>OW.place(i)===p||(!i.site&&i.client===p)).length)).join('')+'</div>'+
  '<div class="ow-cards">'+OW.ST.map(([k,l,c])=>{const L=sum(k);return '<button type="button" class="ow-card '+c+'" data-ows="'+k+'" aria-pressed="'+(OW.status===k)+'"><small>'+l+'</small><b>'+OW.m(L.reduce((s,i)=>s+OW.after(i),0))+'</b><span>'+L.length+' شغلانة · بعد الضريبة</span></button>';}).join('')+'</div>'+
- '<div class="ow-row"><input id="ow-q" type="search" list="ow-qs" autocomplete="off" placeholder="🔍 بحث عام في كل الأقسام — اسم الشغلانة، أمر توريد، فاتورة، مهندس" value="'+esc(OW.q)+'"><datalist id="ow-qs">'+OW.sugg()+'</datalist>'+(OW.status!=='all'?'<button type="button" data-ows="all">عرض كل الحالات</button>':'')+'</div>'+
+ '<div class="ow-row"><input id="ow-q" type="search" list="ow-qs" autocomplete="off" placeholder="🔍 بحث عام في كل الأقسام — اسم الشغلانة، PR، أمر توريد، فاتورة، مهندس" value="'+esc(OW.q)+'"><datalist id="ow-qs">'+OW.sugg()+'</datalist>'+(OW.status!=='all'?'<button type="button" data-ows="all">عرض كل الحالات</button>':'')+'</div>'+
  OW.ST.filter(([k])=>OW.status==='all'||OW.status===k).map(([k,l,c])=>{
   const R0=rows.filter(i=>OW.status_(i)===k),sq=OW.sq[k]||'',R=sq.trim()?R0.filter(i=>OW.match(i,sq)):R0;if(!R0.length&&!sq.trim()&&OW.status==='all')return '';
   const tot=R.reduce((s,i)=>s+OW.after(i),0),open=!!OW.q.trim()||!!sq.trim()||OW.status===k||(!['done','no','dup'].includes(k)?!OW.closed[k]:OW.closed[k]===false);
   const hint={wait:'الشغل خلص ومفيش أمر توريد لسه. دي اللي تتبعت للمصنع.',bill:'أمر التوريد وصل. اعمل الفاتورة واكتب رقمها هنا.',review:'فيه حاجة مش واضحة. اقرا الملاحظة، وبعد ما تحسمها دوس «تعديل».',done:'الشغلانة ليها أمر توريد وفاتورة. خلصانة.',no:'عروض اتأكد إنها ماتنفذتش (العميل رفض أو الشغل اتوقف). مش داخلة في أي إجمالي مطلوب.',dup:'شغلانات طلعت متفوترة في فاتورة تانية. مكتوب جنب كل واحدة رقم الفاتورة.'}[k];
-  const cols=[['#','w-no'],['التاريخ','w-d'],OW.client==='all'?['المصنع','w-p']:null,['الشغلانة','w-t'],['بعد الضريبة','w-a'],k==='wait'?null:['أمر التوريد','w-po'],k==='wait'||k==='bill'?null:['الفاتورة','w-in'],['','w-f']].filter(Boolean);
+  const cols=[['#','w-no'],['التاريخ','w-d'],OW.client==='all'?['المصنع','w-p']:null,['الشغلانة','w-t'],['بعد الضريبة','w-a'],k==='wait'?['طلب الشراء PR','w-pr']:null,k==='wait'?null:['أمر التوريد','w-po'],k==='wait'||k==='bill'?null:['الفاتورة','w-in'],['','w-f']].filter(Boolean);
   const body=R.map(i=>{const warn=/⚠/.test(i.note||''),flag=warn?'<span class="ow-flag ow-flag-w" title="فيه مشكلة — دوس على السطر">⚠</span>':(i.note?'<span class="ow-flag" title="فيه ملاحظة — دوس على السطر">📝</span>':'');
-   return '<tr class="ow-r" data-ow="view" data-id="'+esc(i.id)+'" tabindex="0" title="دوس علشان تشوف التفاصيل"><td class="ow-n ow-no">'+(OW.no.get(i.id)||'')+'</td><td class="ow-n">'+esc(i.date?fmtDay(i.date):'—')+'</td>'+(OW.client==='all'?'<td>'+esc(OW.place(i))+'</td>':'')+'<td class="ow-tt">'+esc(i.title)+'</td><td class="ow-n">'+(i.amount==null?'—':OW.m(OW.after(i)))+'</td>'+(k==='wait'?'':'<td class="ow-n">'+esc(i.po||'—')+'</td>')+(k==='wait'||k==='bill'?'':'<td class="ow-n">'+esc(i.inv||'—')+'</td>')+'<td class="ow-c">'+flag+'</td></tr>';}).join('');
+   return '<tr class="ow-r" data-ow="view" data-id="'+esc(i.id)+'" tabindex="0" title="دوس علشان تشوف التفاصيل"><td class="ow-n ow-no">'+(OW.no.get(i.id)||'')+'</td><td class="ow-n">'+esc(i.date?fmtDay(i.date):'—')+'</td>'+(OW.client==='all'?'<td>'+esc(OW.place(i))+'</td>':'')+'<td class="ow-tt">'+esc(i.title)+'</td><td class="ow-n">'+(i.amount==null?'—':OW.m(OW.after(i)))+'</td>'+(k==='wait'?'<td class="ow-n ow-prc">'+esc(i.pr||'—')+'</td>':'<td class="ow-n">'+esc(i.po||'—')+'</td>')+(k==='wait'||k==='bill'?'':'<td class="ow-n">'+esc(i.inv||'—')+'</td>')+'<td class="ow-c">'+flag+'</td></tr>';}).join('');
   return '<details class="ow-sec '+c+'" data-owsec="'+k+'"'+(open?' open':'')+'><summary><span class="ow-sec-t">'+l+'</span><span class="ow-sec-n">'+(sq.trim()?R.length+' من '+R0.length:R.length)+' شغلانة · '+OW.m(tot)+' بعد الضريبة</span></summary><p class="ow-hint">'+hint+'</p>'+
-  '<div class="ow-sqrow"><input type="search" class="ow-sq" data-owsq="'+k+'" autocomplete="off" placeholder="🔍 ابحث في «'+esc(l)+'» بس — اسم، أمر توريد، فاتورة، مهندس، أو #رقم" value="'+esc(sq)+'">'+(sq.trim()?'<button type="button" class="ow-sqx" data-owsqx="'+k+'">مسح</button>':'')+'</div>'+
+  '<div class="ow-sqrow"><input type="search" class="ow-sq" data-owsq="'+k+'" autocomplete="off" placeholder="🔍 ابحث في «'+esc(l)+'» بس — اسم، PR، أمر توريد، فاتورة، مهندس، أو #رقم" value="'+esc(sq)+'">'+(sq.trim()?'<button type="button" class="ow-sqx" data-owsqx="'+k+'">مسح</button>':'')+'</div>'+
   (R.length?'<div class="ow-wrap"><table class="ow-t ow-fixed"><colgroup>'+cols.map(c=>'<col class="'+c[1]+'">').join('')+'</colgroup><thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>':'<p class="muted">'+(sq.trim()?'مفيش نتايج في القسم ده للبحث «'+esc(sq)+'».':'مفيش شغلانات هنا.')+'</p>')+'</details>';
  }).join('')+(rows.length?'':'<p class="muted">مفيش شغلانات بالبحث ده.</p>');
  const qi=$('ow-q');if(qi)qi.oninput=()=>{OW.q=qi.value;const p=qi.selectionStart;OW.page();const n=$('ow-q');n.focus();n.setSelectionRange(p,p);};
@@ -6627,6 +6629,7 @@ OW.form=item=>{
  '<label>الشغلانة<input name="title" required value="'+esc(it.title)+'"></label>'+
  '<div class="ow-2"><label>تاريخ التنفيذ<input name="date" type="date" value="'+esc(it.date||'')+'"></label><label>المهندس<input name="eng" value="'+esc(it.eng||'')+'"></label></div>'+
  '<div class="ow-2"><label>المبلغ<input name="amount" inputmode="decimal" value="'+esc(it.amount??'')+'"></label><label>المبلغ ده<select name="kind"><option value="after"'+(it.kind==='after'?' selected':'')+'>بعد الضريبة</option><option value="before"'+(it.kind==='before'?' selected':'')+'>قبل الضريبة</option><option value="novat"'+(it.kind==='novat'?' selected':'')+'>من غير ضريبة</option></select></label></div>'+
+ '<label>رقم طلب الشراء (PR)<input name="pr" inputmode="numeric" value="'+esc(it.pr||'')+'" placeholder="لو العميل طلّع طلب شرا ولسه مفيش أمر توريد"></label>'+
  '<div class="ow-2"><label>رقم أمر التوريد<input name="po" value="'+esc(it.po||'')+'"></label><label>رقم الفاتورة<input name="inv" value="'+esc(it.inv||'')+'"></label></div>'+
  '<label class="ow-chk"><input type="checkbox" name="review"'+(it.review?' checked':'')+'> محتاجة مراجعة (حاجة مش واضحة)</label>'+
  '<label>ملاحظات<textarea name="note" rows="3">'+esc(it.note||'')+'</textarea></label>'+
@@ -6641,7 +6644,7 @@ OW.form=item=>{
    else{
     const f=new FormData(d.querySelector('form')),[client,site='']=String(f.get('place')).split(' – ');
     const amt=String(f.get('amount')).replace(/,/g,'').trim();
-    const n={...(item||{id:Math.random().toString(36).slice(2,12),src:'إضافة يدوي'}),client,site,title:String(f.get('title')).trim(),date:String(f.get('date')),eng:String(f.get('eng')).trim(),amount:amt===''?null:Number(amt),kind:String(f.get('kind')),po:String(f.get('po')).trim(),inv:String(f.get('inv')).trim(),review:f.get('review')==='on',note:String(f.get('note')).trim()};
+    const n={...(item||{id:Math.random().toString(36).slice(2,12),src:'إضافة يدوي'}),client,site,title:String(f.get('title')).trim(),date:String(f.get('date')),eng:String(f.get('eng')).trim(),amount:amt===''?null:Number(amt),kind:String(f.get('kind')),pr:String(f.get('pr')??'').trim(),po:String(f.get('po')).trim(),inv:String(f.get('inv')).trim(),review:f.get('review')==='on',note:String(f.get('note')).trim()};
     if(!n.title){d.remove();return;}
     if(n.amount!=null&&!Number.isFinite(n.amount)){alert('المبلغ لازم يبقى رقم.');d.remove();return;}
     if(item)OW.data.items=OW.data.items.map(x=>x.id===item.id?n:x);else OW.data.items.push(n);
@@ -6658,7 +6661,7 @@ OW.view=it=>{
  d.innerHTML='<form method="dialog"><span class="ow-pill '+s[2]+'">'+s[1]+(OW.no.get(it.id)?' · رقم '+OW.no.get(it.id):'')+'</span><h2>'+esc(it.title)+'</h2>'+
  row('العميل / المصنع',esc(OW.place(it)))+row('تاريخ التنفيذ',esc(it.date?fmtDay(it.date):'')+(it.dateText?' ('+esc(it.dateText)+')':''))+row('المهندس',esc(it.eng))+
  row('بعد الضريبة',it.amount==null?'':OW.m(OW.after(it))+(it.kind==='novat'?' (من غير ضريبة)':''))+row('قبل الضريبة',it.amount==null||it.kind==='novat'?'':OW.m(OW.before(it)))+
- row('رقم أمر التوريد',esc(it.po))+row('رقم الفاتورة',esc(it.inv))+row('المصدر',esc(it.src))+
+ row('رقم طلب الشراء (PR)',esc(it.pr))+row('رقم أمر التوريد',esc(it.po))+row('رقم الفاتورة',esc(it.inv))+row('المصدر',esc(it.src))+
  (it.note?'<div class="ow-noteb'+(/⚠/.test(it.note)?' ow-warn':'')+'">'+esc(it.note)+'</div>':'')+
  '<div class="group"><button type="button" class="primary" data-edit>تعديل</button><button value="x">قفل</button></div></form>';
  document.body.append(d);d.showModal();
@@ -6666,9 +6669,9 @@ OW.view=it=>{
  d.addEventListener('close',()=>d.remove());
 };
 OW.askList=()=>{
- const L=OW.data.items.filter(i=>OW.status_(i)==='wait'&&(OW.client==='all'||OW.place(i)===OW.client||i.client===OW.client));
+ const L=OW.sendItems();
  const by={};for(const i of L)(by[OW.place(i)]??=[]).push(i);
- const txt=Object.entries(by).map(([p,a])=>p+'\n'+a.map((i,k)=>(k+1)+') '+i.title+(i.date?' — '+fmtDay(i.date):'')+(i.amount!=null?' — '+OW.m(OW.after(i))+' جنيه بعد الضريبة':'')).join('\n')+'\nالإجمالي: '+OW.m(a.reduce((s,i)=>s+OW.after(i),0))).join('\n\n');
+ const txt=Object.entries(by).map(([p,a])=>p+'\n'+a.map((i,k)=>(k+1)+') '+i.title+(i.date?' — '+fmtDay(i.date):'')+(i.amount!=null?' — '+OW.m(OW.after(i))+' جنيه بعد الضريبة':'')+(i.pr?' — PR '+i.pr:'')).join('\n')+'\nالإجمالي: '+OW.m(a.reduce((s,i)=>s+OW.after(i),0))).join('\n\n');
  const d=document.createElement('dialog');d.className='ow-dlg';
  d.innerHTML='<form method="dialog"><h2>أعمال تمت ومستنية أمر توريد</h2><p class="muted">'+L.length+' شغلانة'+(OW.client==='all'?'':' · '+esc(OW.client))+'. انسخ الكلام وابعته للمصنع.</p><textarea rows="14" readonly>'+esc(txt||'مفيش شغلانات مستنية أمر توريد.')+'</textarea><div class="group"><button type="button" class="primary" data-copy>نسخ</button><button value="x">قفل</button></div></form>';
  document.body.append(d);d.showModal();
@@ -6676,9 +6679,9 @@ OW.askList=()=>{
  d.addEventListener('close',()=>d.remove());
 };
 OW.csv=()=>{
- const H=['الحالة','رقم','التاريخ','الشغلانة','المهندس','العميل','المصنع','بعد الضريبة','قبل الضريبة','أمر التوريد','الفاتورة','ملاحظات'];
+ const H=['الحالة','رقم','التاريخ','الشغلانة','المهندس','العميل','المصنع','بعد الضريبة','قبل الضريبة','طلب الشراء (PR)','أمر التوريد','الفاتورة','ملاحظات'];
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const lines=[H.map(q).join(',')].concat(OW.list().map(i=>[OW.ST.find(x=>x[0]===OW.status_(i))[1],OW.no.get(i.id),i.date||i.dateText||'',i.title,i.eng,i.client,i.site,i.amount==null?'':OW.after(i).toFixed(2),i.amount==null?'':OW.before(i).toFixed(2),i.po,i.inv,i.note].map(q).join(',')));
+ const lines=[H.map(q).join(',')].concat(OW.list().map(i=>[OW.ST.find(x=>x[0]===OW.status_(i))[1],OW.no.get(i.id),i.date||i.dateText||'',i.title,i.eng,i.client,i.site,i.amount==null?'':OW.after(i).toFixed(2),i.amount==null?'':OW.before(i).toFixed(2),i.pr,i.po,i.inv,i.note].map(q).join(',')));
  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download='أعمال ويلدكس القديمة '+today()+'.csv';document.body.append(a);a.click();a.remove();
 };
@@ -6869,12 +6872,12 @@ OW.invPage=function(){
 }
 
 /* === 3.38: folder of quotes for works awaiting PO (to share with engineers) === */
-OW.sendItems=()=>OW.data.items.filter(i=>OW.status_(i)==='wait'&&(OW.client==='all'||OW.place(i)===OW.client||i.client===OW.client));
+OW.sendItems=()=>{OW.renum();return OW.data.items.filter(i=>OW.status_(i)==='wait'&&(OW.client==='all'||OW.place(i)===OW.client||i.client===OW.client)).sort((a,b)=>OW.places().indexOf(OW.place(a))-OW.places().indexOf(OW.place(b))||OW.no.get(a.id)-OW.no.get(b.id));};
 
 OW.listPdf=async function(L,place){
  if(document.fonts){try{await Promise.all([document.fonts.load('400 20px "Work Arabic"'),document.fonts.load('700 20px "Work Arabic"')]);}catch{}}
  const pad=n=>String(n).padStart(2,'0'),per=20,pages=[];
- const rows=L.map((i,k)=>({n:pad(k+1),d:i.date?fmtDay(i.date):(i.dateText||'—'),t:i.title,e:i.eng||'',b:i.amount==null?'—':OW.m(OW.before(i)),a:i.amount==null?'—':OW.m(OW.after(i)),q:(i.files||[]).some(f=>f.k==='quote')?'✓':'—'}));
+ const rows=L.map((i,k)=>({n:pad(k+1),d:i.date?fmtDay(i.date):(i.dateText||'—'),t:i.title,e:i.eng||'',b:i.amount==null?'—':OW.m(OW.before(i)),a:i.amount==null?'—':OW.m(OW.after(i)),q:(i.files||[]).some(f=>f.k==='quote')?'✓':'—',pr:i.pr||'—'}));
  for(let x=0;x<rows.length;x+=per)pages.push(rows.slice(x,x+per));if(!pages.length)pages.push([]);
  const totA=L.reduce((s,i)=>s+OW.after(i),0),totB=L.reduce((s,i)=>s+OW.before(i),0);
  const canvas=document.createElement('canvas'),images=[];
@@ -6887,12 +6890,12 @@ OW.listPdf=async function(L,place){
   txt('أعمال تمت بدون أمر توريد',W-M,106,{size:34,bold:true});
   txt(place+' · '+L.length+' شغلانة · بتاريخ '+fmtDay(today()),W-M,146,{size:20,color:'#415570'});
   txt('صفحة '+(pi+1)+' من '+pages.length,M,66,{align:'left',size:19,color:'#415570'});
-  const cols=[['#',60],['التاريخ',140],['الشغلانة',760],['المهندس',170],['قبل الضريبة',170],['بعد الضريبة',170],['عرض السعر',110]];
+  const cols=[['#',60],['التاريخ',140],['الشغلانة',640],['المهندس',150],['قبل الضريبة',165],['بعد الضريبة',165],['طلب الشراء PR',170],['عرض السعر',100]];
   const sc=(W-2*M)/cols.reduce((a,c)=>a+c[1],0);
   const line=(vals,y,h,{bold=false,bg,color}={})=>{if(bg)rect(M,y,W-2*M,h,bg);let r=W-M;vals.forEach((v,i)=>{const cw=cols[i][1]*sc;const left=i===2||i===3;txt(v,left?r-12:r-cw/2,y+h/2,{align:left?'right':'center',bold,size:bold?19:18,color,max:cw-20});r-=cw;});g.fillStyle='#d8dee8';g.fillRect(M,y+h-1,W-2*M,1);};
   let y=180;line(cols.map(c=>c[0]),y,46,{bold:true,bg:'#fdf1dc'});y+=46;
-  P.forEach((r,k)=>{line([r.n,r.d,r.t,r.e,r.b,r.a,r.q],y,44,{bg:k%2?'#f7f9fc':null});y+=44;});
-  if(pi===pages.length-1){line(['','','الإجمالي','',OW.m(totB),OW.m(totA),''],y,48,{bold:true,bg:'#fdf1dc'});y+=48;
+  P.forEach((r,k)=>{line([r.n,r.d,r.t,r.e,r.b,r.a,r.pr,r.q],y,44,{bg:k%2?'#f7f9fc':null});y+=44;});
+  if(pi===pages.length-1){line(['','','الإجمالي','',OW.m(totB),OW.m(totA),'',''],y,48,{bold:true,bg:'#fdf1dc'});y+=48;
    txt('ملفات عروض الأسعار في نفس الفولدر، وكل ملف أوله رقم السطر بتاعه هنا.',W-M,y+40,{size:17,color:'#415570'});}
   const url=canvas.toDataURL('image/jpeg',.92),b=atob(url.split(',')[1]);images.push({data:Uint8Array.from(b,c=>c.charCodeAt(0)),width:canvas.width,height:canvas.height});
  });
@@ -7193,6 +7196,34 @@ OW.unhideNote=function(it,idx){
  '.ow-showb[aria-pressed=true]{background:#e8f4ea!important}.ow-hiderow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;font-size:.85rem}.ow-hide{background:#e8f4ea!important;font-size:.88rem;padding:.3rem .7rem!important;min-height:0!important}'+
  '.dark .ow-showbar{background:#17331f;border-color:#2f5d3a}'+
  '</style>');
+}
+
+/* ===== 3.43: رقم طلب الشراء (PR) — item.pr اختياري. مابيغيّرش الحالة: الشغلانة تفضل «مستنية أمر توريد» لحد ما يجي PO. =====
+   بيظهر: عمود في قسم «مستنية أمر توريد»، سطر في نافذة الشغلانة بزرار «＋ سجّل رقم PR / ✏»، فورم التعديل، البحث، Excel، قايمة المطلوب، وPDF الإرسال. */
+OW.setPr=function(it){
+ const v=prompt('رقم طلب الشراء (PR) لـ «'+it.title+'»\n(سيبه فاضي علشان تشيله)',it.pr||'');
+ if(v==null)return;const pr=OW.norm(v).replace(/\s+/g,'').trim(),k=OW.status_(it);
+ if(pr===(it.pr||''))return;
+ (it.log??=[]).push({at:new Date().toISOString(),from:k,to:k,why:pr?'PR '+pr+(it.pr?' (كان '+it.pr+')':''):'اتشال رقم PR '+it.pr});
+ it.pr=pr;OW.save();OW.toast(pr?'✓ اتسجل PR '+esc(pr)+' لـ «'+esc(it.title)+'».':'✓ اتشال رقم الـ PR.');
+ document.querySelector('dialog.ow-dlg[open]')?.close();OW.view(it);
+};
+{
+ const baseView=OW.view;
+ OW.view=function(it){
+  baseView(it);
+  const d=[...document.querySelectorAll('dialog.ow-dlg[open]')].pop();if(!d||!it)return;
+  const k=OW.status_(it);if(!['wait','review','bill'].includes(k)&&!it.pr)return;
+  const kv=[...d.querySelectorAll('.ow-kv')].find(x=>x.firstChild?.textContent==='رقم طلب الشراء (PR)');
+  const btn='<button type="button" class="ow-lnk ow-int" data-owpr>'+(it.pr?'✏ تعديل':'＋ سجّل رقم PR')+'</button>';
+  if(kv)kv.querySelector('b').insertAdjacentHTML('beforeend',' '+btn);
+  else{
+   const after=[...d.querySelectorAll('.ow-kv')].find(x=>['قبل الضريبة','بعد الضريبة'].includes(x.firstChild?.textContent))||[...d.querySelectorAll('.ow-kv')].pop();
+   after?.insertAdjacentHTML('afterend','<div class="ow-kv ow-int"><span>رقم طلب الشراء (PR)</span><b>'+btn+'</b></div>');
+  }
+  d.querySelector('[data-owpr]')?.addEventListener('click',e=>{e.preventDefault();OW.setPr(it);});
+ };
+ document.head.insertAdjacentHTML('beforeend','<style>.ow-fixed .w-pr{width:130px}.ow-prc{font-variant-numeric:tabular-nums;color:#21578f}</style>');
 }
 
 {const m=document.querySelector('header #demo');if(m)m.hidden=true;}
