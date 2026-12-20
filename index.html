@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.43 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.44 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.43</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.44</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -6609,10 +6609,10 @@ OW.page=()=>{
   const R0=rows.filter(i=>OW.status_(i)===k),sq=OW.sq[k]||'',R=sq.trim()?R0.filter(i=>OW.match(i,sq)):R0;if(!R0.length&&!sq.trim()&&OW.status==='all')return '';
   const tot=R.reduce((s,i)=>s+OW.after(i),0),open=!!OW.q.trim()||!!sq.trim()||OW.status===k||(!['done','no','dup'].includes(k)?!OW.closed[k]:OW.closed[k]===false);
   const hint={wait:'الشغل خلص ومفيش أمر توريد لسه. دي اللي تتبعت للمصنع.',bill:'أمر التوريد وصل. اعمل الفاتورة واكتب رقمها هنا.',review:'فيه حاجة مش واضحة. اقرا الملاحظة، وبعد ما تحسمها دوس «تعديل».',done:'الشغلانة ليها أمر توريد وفاتورة. خلصانة.',no:'عروض اتأكد إنها ماتنفذتش (العميل رفض أو الشغل اتوقف). مش داخلة في أي إجمالي مطلوب.',dup:'شغلانات طلعت متفوترة في فاتورة تانية. مكتوب جنب كل واحدة رقم الفاتورة.'}[k];
-  const cols=[['#','w-no'],['التاريخ','w-d'],OW.client==='all'?['المصنع','w-p']:null,['الشغلانة','w-t'],['بعد الضريبة','w-a'],k==='wait'?['طلب الشراء PR','w-pr']:null,k==='wait'?null:['أمر التوريد','w-po'],k==='wait'||k==='bill'?null:['الفاتورة','w-in'],['','w-f']].filter(Boolean);
+  const cols=[['#','w-no'],['التاريخ','w-d'],OW.client==='all'?['المصنع','w-p']:null,['الشغلانة','w-t'],k==='wait'?['المهندس','w-e']:null,['بعد الضريبة','w-a'],k==='wait'?['طلب الشراء PR','w-pr']:null,k==='wait'?null:['أمر التوريد','w-po'],k==='wait'||k==='bill'?null:['الفاتورة','w-in'],['','w-f']].filter(Boolean);
   const body=R.map(i=>{const warn=/⚠/.test(i.note||''),flag=warn?'<span class="ow-flag ow-flag-w" title="فيه مشكلة — دوس على السطر">⚠</span>':(i.note?'<span class="ow-flag" title="فيه ملاحظة — دوس على السطر">📝</span>':'');
-   return '<tr class="ow-r" data-ow="view" data-id="'+esc(i.id)+'" tabindex="0" title="دوس علشان تشوف التفاصيل"><td class="ow-n ow-no">'+(OW.no.get(i.id)||'')+'</td><td class="ow-n">'+esc(i.date?fmtDay(i.date):'—')+'</td>'+(OW.client==='all'?'<td>'+esc(OW.place(i))+'</td>':'')+'<td class="ow-tt">'+esc(i.title)+'</td><td class="ow-n">'+(i.amount==null?'—':OW.m(OW.after(i)))+'</td>'+(k==='wait'?'<td class="ow-n ow-prc">'+esc(i.pr||'—')+'</td>':'<td class="ow-n">'+esc(i.po||'—')+'</td>')+(k==='wait'||k==='bill'?'':'<td class="ow-n">'+esc(i.inv||'—')+'</td>')+'<td class="ow-c">'+flag+'</td></tr>';}).join('');
-  return '<details class="ow-sec '+c+'" data-owsec="'+k+'"'+(open?' open':'')+'><summary><span class="ow-sec-t">'+l+'</span><span class="ow-sec-n">'+(sq.trim()?R.length+' من '+R0.length:R.length)+' شغلانة · '+OW.m(tot)+' بعد الضريبة</span></summary><p class="ow-hint">'+hint+'</p>'+
+   return '<tr class="ow-r" data-ow="view" data-id="'+esc(i.id)+'" tabindex="0" title="دوس علشان تشوف التفاصيل"><td class="ow-n ow-no">'+(OW.no.get(i.id)||'')+'</td><td class="ow-n">'+esc(i.date?fmtDay(i.date):'—')+'</td>'+(OW.client==='all'?'<td>'+esc(OW.place(i))+'</td>':'')+'<td class="ow-tt">'+esc(i.title)+'</td>'+(k==='wait'?'<td class="ow-eng">'+((i.eng||'').trim()?esc(i.eng):'<span class="ow-noeng">—<span class="ow-int"> مش مكتوب</span></span>')+'</td>':'')+'<td class="ow-n">'+(i.amount==null?'—':OW.m(OW.after(i)))+'</td>'+(k==='wait'?'<td class="ow-n ow-prc">'+esc(i.pr||'—')+'</td>':'<td class="ow-n">'+esc(i.po||'—')+'</td>')+(k==='wait'||k==='bill'?'':'<td class="ow-n">'+esc(i.inv||'—')+'</td>')+'<td class="ow-c">'+flag+'</td></tr>';}).join('');
+  return '<details class="ow-sec '+c+'" data-owsec="'+k+'"'+(open?' open':'')+'><summary><span class="ow-sec-t">'+l+'</span><span class="ow-sec-n">'+(sq.trim()?R.length+' من '+R0.length:R.length)+' شغلانة · '+OW.m(tot)+' بعد الضريبة'+(k==='wait'&&R0.some(i=>!(i.eng||'').trim())?'<span class="ow-int ow-noeng-n"> · '+R0.filter(i=>!(i.eng||'').trim()).length+' من غير مهندس</span>':'')+'</span></summary><p class="ow-hint">'+hint+'</p>'+
   '<div class="ow-sqrow"><input type="search" class="ow-sq" data-owsq="'+k+'" autocomplete="off" placeholder="🔍 ابحث في «'+esc(l)+'» بس — اسم، PR، أمر توريد، فاتورة، مهندس، أو #رقم" value="'+esc(sq)+'">'+(sq.trim()?'<button type="button" class="ow-sqx" data-owsqx="'+k+'">مسح</button>':'')+'</div>'+
   (R.length?'<div class="ow-wrap"><table class="ow-t ow-fixed"><colgroup>'+cols.map(c=>'<col class="'+c[1]+'">').join('')+'</colgroup><thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>':'<p class="muted">'+(sq.trim()?'مفيش نتايج في القسم ده للبحث «'+esc(sq)+'».':'مفيش شغلانات هنا.')+'</p>')+'</details>';
  }).join('')+(rows.length?'':'<p class="muted">مفيش شغلانات بالبحث ده.</p>');
@@ -6671,7 +6671,7 @@ OW.view=it=>{
 OW.askList=()=>{
  const L=OW.sendItems();
  const by={};for(const i of L)(by[OW.place(i)]??=[]).push(i);
- const txt=Object.entries(by).map(([p,a])=>p+'\n'+a.map((i,k)=>(k+1)+') '+i.title+(i.date?' — '+fmtDay(i.date):'')+(i.amount!=null?' — '+OW.m(OW.after(i))+' جنيه بعد الضريبة':'')+(i.pr?' — PR '+i.pr:'')).join('\n')+'\nالإجمالي: '+OW.m(a.reduce((s,i)=>s+OW.after(i),0))).join('\n\n');
+ const txt=Object.entries(by).map(([p,a])=>p+'\n'+a.map((i,k)=>(OW.no.get(i.id)||k+1)+') '+i.title+(i.date?' — '+fmtDay(i.date):'')+((i.eng||'').trim()?' — م. '+i.eng.trim():'')+(i.amount!=null?' — '+OW.m(OW.after(i))+' جنيه بعد الضريبة':'')+(i.pr?' — PR '+i.pr:'')).join('\n')+'\nالإجمالي: '+OW.m(a.reduce((s,i)=>s+OW.after(i),0))).join('\n\n');
  const d=document.createElement('dialog');d.className='ow-dlg';
  d.innerHTML='<form method="dialog"><h2>أعمال تمت ومستنية أمر توريد</h2><p class="muted">'+L.length+' شغلانة'+(OW.client==='all'?'':' · '+esc(OW.client))+'. انسخ الكلام وابعته للمصنع.</p><textarea rows="14" readonly>'+esc(txt||'مفيش شغلانات مستنية أمر توريد.')+'</textarea><div class="group"><button type="button" class="primary" data-copy>نسخ</button><button value="x">قفل</button></div></form>';
  document.body.append(d);d.showModal();
@@ -6877,7 +6877,7 @@ OW.sendItems=()=>{OW.renum();return OW.data.items.filter(i=>OW.status_(i)==='wai
 OW.listPdf=async function(L,place){
  if(document.fonts){try{await Promise.all([document.fonts.load('400 20px "Work Arabic"'),document.fonts.load('700 20px "Work Arabic"')]);}catch{}}
  const pad=n=>String(n).padStart(2,'0'),per=20,pages=[];
- const rows=L.map((i,k)=>({n:pad(k+1),d:i.date?fmtDay(i.date):(i.dateText||'—'),t:i.title,e:i.eng||'',b:i.amount==null?'—':OW.m(OW.before(i)),a:i.amount==null?'—':OW.m(OW.after(i)),q:(i.files||[]).some(f=>f.k==='quote')?'✓':'—',pr:i.pr||'—'}));
+ const rows=L.map((i,k)=>({n:pad(k+1),d:i.date?fmtDay(i.date):(i.dateText||'—'),t:i.title,e:(i.eng||'').trim()||'—',b:i.amount==null?'—':OW.m(OW.before(i)),a:i.amount==null?'—':OW.m(OW.after(i)),q:(i.files||[]).some(f=>f.k==='quote')?'✓':'—',pr:i.pr||'—'}));
  for(let x=0;x<rows.length;x+=per)pages.push(rows.slice(x,x+per));if(!pages.length)pages.push([]);
  const totA=L.reduce((s,i)=>s+OW.after(i),0),totB=L.reduce((s,i)=>s+OW.before(i),0);
  const canvas=document.createElement('canvas'),images=[];
@@ -7224,6 +7224,44 @@ OW.setPr=function(it){
   d.querySelector('[data-owpr]')?.addEventListener('click',e=>{e.preventDefault();OW.setPr(it);});
  };
  document.head.insertAdjacentHTML('beforeend','<style>.ow-fixed .w-pr{width:130px}.ow-prc{font-variant-numeric:tabular-nums;color:#21578f}</style>');
+}
+
+/* ===== 3.44: المهندس — عمود في «مستنية أمر توريد» + زرار «＋ اكتب المهندس / ✏ تعديل» جوه أي شغلانة (طلب طه 20-12-2026) =====
+   نفس الحقل القديم item.eng. الاقتراحات = أسامي المهندسين المكتوبة قبل كده في القسم. */
+OW.engNames=()=>{const c=new Map();for(const i of OW.data.items){const e=(i.eng||'').trim();if(e)c.set(e,(c.get(e)||0)+1);}return [...c].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);};
+OW.setEng=function(it){
+ const d=document.createElement('dialog');d.className='ow-dlg';
+ d.innerHTML='<form method="dialog"><h2>'+(it.eng?'تعديل المهندس':'اكتب المهندس')+'</h2><p><b>'+esc(it.title)+'</b><br><span class="muted">'+esc(OW.place(it))+'</span></p>'+
+  '<label>المهندس (اكتب أو اختار من الليستة)<input name="eng" list="ow-englist" autocomplete="off" value="'+esc(it.eng||'')+'"></label><datalist id="ow-englist">'+OW.engNames().map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>'+
+  '<p class="muted">لو أكتر من مهندس اكتبهم بـ « \\ » بينهم (زي: عبدالرحمن \\ محمد فاروق). سيبها فاضية علشان تشيل الاسم.</p>'+
+  '<div class="group"><button class="primary" value="ok">حفظ</button><button value="x" formnovalidate>إلغاء</button></div></form>';
+ document.body.append(d);d.showModal();d.querySelector('[name=eng]').select();
+ d.addEventListener('close',()=>{
+  if(d.returnValue==='ok'){
+   const v=String(new FormData(d.querySelector('form')).get('eng')||'').replace(/\s+/g,' ').trim(),old=(it.eng||'').trim(),k=OW.status_(it);
+   if(v!==old){
+    (it.log??=[]).push({at:new Date().toISOString(),from:k,to:k,why:v?'المهندس: '+v+(old?' (كان '+old+')':''):'اتشال اسم المهندس '+old});
+    it.eng=v;OW.save();OW.toast(v?'✓ اتكتب المهندس «'+esc(v)+'».':'✓ اتشال اسم المهندس.');
+   }
+  }
+  d.remove();OW.view(it);
+ });
+};
+{
+ const baseView=OW.view;
+ OW.view=function(it){
+  baseView(it);
+  const d=[...document.querySelectorAll('dialog.ow-dlg[open]')].pop();if(!d||!it)return;
+  const kv=[...d.querySelectorAll('.ow-kv')].find(x=>x.firstChild?.textContent==='المهندس');
+  const btn='<button type="button" class="ow-lnk ow-int" data-oweng>'+((it.eng||'').trim()?'✏ تعديل':'＋ اكتب المهندس')+'</button>';
+  if(kv)kv.querySelector('b').insertAdjacentHTML('beforeend',' '+btn);
+  else{
+   const after=[...d.querySelectorAll('.ow-kv')].find(x=>x.firstChild?.textContent==='تاريخ التنفيذ')||[...d.querySelectorAll('.ow-kv')].find(x=>x.firstChild?.textContent==='العميل / المصنع');
+   after?.insertAdjacentHTML('afterend','<div class="ow-kv ow-int"><span>المهندس</span><b><span class="ow-noeng">مش مكتوب</span> '+btn+'</b></div>');
+  }
+  d.querySelector('[data-oweng]')?.addEventListener('click',e=>{e.preventDefault();d.close();OW.setEng(it);});
+ };
+ document.head.insertAdjacentHTML('beforeend','<style>.ow-fixed .w-e{width:150px}.ow-eng{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ow-noeng{color:#b7791f;font-weight:600}.ow-noeng-n{color:#b7791f}.dark .ow-noeng,.dark .ow-noeng-n{color:#f0b35a}</style>');
 }
 
 {const m=document.querySelector('header #demo');if(m)m.hidden=true;}
