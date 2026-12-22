@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.45 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.46 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -397,7 +397,7 @@ details.how-calc>summary{cursor:pointer;font-weight:700;color:#21578f}
 @media print{details.tip{display:none!important}}
 .po-summary h2{margin:0}
 .loan-tag{display:block;color:#8b371e;font-size:.78rem;font-weight:700}
-.loan-bar{justify-content:space-between}
+.loan-bar{justify-content:space-between}#form label[hidden]{display:none!important}
 @media print{.no-print{display:none!important}}
 .safety-bar{display:flex;flex-wrap:wrap;gap:.45rem .8rem;align-items:center;border:1px solid #e9d3a5;border-radius:8px;background:#fff7e5;padding:.55rem .85rem;margin:.4rem 0 .7rem;color:#6e470b;font-size:.92rem}
 .safety-bar button{padding:.3rem .7rem}
@@ -596,9 +596,9 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.45</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.46</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
-<main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف الكبيرة بتتسجّل من دليل الصنايعية «سلفة بالتقسيط»، وكشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
+<main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف بتتسجّل من «+» في عمود السلف في كشف المرتبات: تختار «تتخصم كاملة من قبض الأسبوع ده» أو «قسط كل أسبوع» (وموجودة برضه في دليل الصنايعية «سلفة بالتقسيط»). كشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
 <div id="print-payroll" dir="rtl" aria-hidden="true"></div><script>
 /* Compact reversible storage; portable backups are still plain JSON. */
@@ -2347,7 +2347,7 @@ function extendedPayrollActions(action,id){
   const row=viewWeek()?.docs.payroll.rows.find(r=>r.id===id);
   if(row&&!viewWeek().docs.payroll.closed){
    if(action==='gridAdjust')editPayAdjustments(row);
-   else editWeeklyPayment(row,null,'advance');
+   else advanceForm(row);
   }
   return true;
  }
@@ -2934,6 +2934,54 @@ function loansOverview(){
  const c=activeCompany,list=crew(db,c).map(w=>({w,b:loanBalance(db,c,w.id)})).filter(x=>x.b>0);
  if(!list.length)return '';
  return '<section class="panel"><div class="bar"><h2>السلف المفتوحة</h2><strong>'+fmt(sum(list,x=>x.b))+'</strong></div>'+columns(['الصنايعي','الباقي عليه','القسط',''],list.sort((a,b)=>b.b-a.b).map(x=>[esc(x.w.name),fmt(x.b),loanInstallment(db,c,x.w.id)?fmt(loanInstallment(db,c,x.w.id)):'—',button('كشف السلف','crewLoans',x.w.id)]))+'</section>';
+}
+/* ===== 3.46: «+» السلفة في كشف المرتبات بتسأل عن النوع: كاملة من قبض الأسبوع / قسط كل أسبوع (طلب طه 22-12-2026) =====
+   كاملة = دفعة advance على سطر الأسبوع (زي الأول). قسط = workerLoans + (اختياري) أول قسط loanRepay في نفس الحفظة. */
+function advanceForm(row){
+ const c=activeCompany,wid=row.workerId,known=!!wid&&crew(db,c).some(w=>w.id===wid);
+ const room=Math.max(0,earned('payroll',row)-rowPaid(row)),oldLoan=known?loanBalance(db,c,wid):0,hasInst=(row.loanRepay??0)>0;
+ const weekEnd=moveDay(weekSelected,6);
+ form('سلفة · '+row.label,[
+  ...(known?[pick('mode','نوع السلفة',[['full','تتخصم كاملة من قبض الأسبوع ده'],['inst','بالتقسيط: قسط كل أسبوع']])]:[]),
+  F('date','تاريخ خروج السلفة','date',true),money('amount','مبلغ السلفة',true),
+  ...(known?[money('installment','القسط كل أسبوع')]:[]),
+  ...(known&&!hasInst?[pick('first','أول قسط',[['later','البرنامج يقترحه وأنا أأكد وقت القبض'],['now','اخصمه من الأسبوع ده دلوقتي']])]:[]),
+  pick('account','خرجت من',[['direct','رصيد الشركة'],['petty','العهدة']]),F('ref','ملاحظة أو مرجع')
+ ],{date:today(),mode:'full',first:'later',account:'direct'},v=>{
+  if(!dayValid(v.date)||v.date>today()){alert('التاريخ لازم يكون فعلي ومش في المستقبل.');return false;}
+  if(!num(v.amount)||!v.amount){alert('أدخل مبلغ صحيح.');return false;}
+  if(v.mode!=='inst')return updateDoc(doc=>{
+   const x=doc.closed?null:doc.rows.find(r=>r.id===row.id);if(!x)return false;
+   const left=earned('payroll',x)-rowPaid(x);
+   if(v.amount>left){alert('السلفة ('+fmt(v.amount)+') أكبر من باقي أجر الأسبوع ('+fmt(left)+').'+(known?'\nاختار «بالتقسيط» علشان تتخصم على أسابيع.':''));return false;}
+   x.payments.push({id:uid(),date:v.date,kind:'advance',account:v.account,amount:v.amount,ref:v.ref});return true;
+  });
+  if(!num(v.installment)||!v.installment){alert('اكتب القسط اللي هيتخصم كل أسبوع.');return false;}
+  if(v.installment>v.amount){alert('القسط أكبر من السلفة نفسها.');return false;}
+  if(v.first==='now'&&v.date>weekEnd){alert('السلفة خرجت بعد نهاية الأسبوع المفتوح، فمينفعش يتخصم منه قسط.');return false;}
+  return updateDoc((doc,w,next)=>{
+   const x=doc.closed?null:doc.rows.find(r=>r.id===row.id);if(!x)return false;
+   (next.workerLoans??=[]).push({id:uid(),company:c,workerId:wid,kind:'loan',date:v.date,amount:v.amount,installment:v.installment,account:v.account,ref:v.ref,updated:ts()});
+   if(v.first==='now'){
+    const left=earned('payroll',x)-rowPaid(x);
+    if(v.installment>left){alert('القسط أكبر من باقي أجر الأسبوع ده ('+fmt(left)+'). اختار إن البرنامج يقترحه وقت القبض.');return false;}
+    x.loanRepay=v.installment;
+   }
+   return true;
+  });
+ },'<p class="muted" id="adv-help"></p>');
+ const f=$('form'),el=n=>f.elements.namedItem(n),show=(n,on)=>{const e=el(n);if(e)e.closest('label').hidden=!on;};
+ const refresh=()=>{
+  const inst=el('mode')?.value==='inst',a=cents(el('amount').value)||0,q=inst?cents(el('installment').value)||0:0;
+  show('installment',inst);show('first',inst);if(el('installment'))el('installment').required=inst;
+  const total=a+oldLoan;let s;
+  if(!inst)s='باقي أجر الأسبوع ده: '+fmt(room)+(a?(a>room?'. السلفة أكبر منه'+(known?'، اختار «بالتقسيط».':'.'):'. هيفضل له بعد السلفة: '+fmt(room-a)+'.'):'.');
+  else s=(oldLoan>0?'عليه سلفة قديمة باقي منها '+fmt(oldLoan)+'، فالإجمالي هيبقى '+fmt(total)+' والقسط الجديد هيمشي عليه كله. ':'')+
+   (a&&q&&q<=a?'عدد الأقساط: '+Math.ceil(total/q)+(total%q?' (آخر قسط '+fmt(total%q)+')':'')+'. ':'')+
+   (hasInst?'اتخصم منه قسط الأسبوع ده قبل كده، فالجديد يبدأ من الأسبوع الجاي. ':'')+'القسط بيتقترح في كشف المرتبات كل أسبوع، وبيتخصم لما تأكد.';
+  $('adv-help').textContent=s.replaceAll('ج.م..','ج.م.');
+ };
+ f.querySelector('.group').before($('adv-help'));f.oninput=refresh;f.onchange=refresh;refresh();
 }
 function gridLoanBar(doc){
  if(!doc||doc.closed)return '';
