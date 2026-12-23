@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.46 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.47 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.46</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.47</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف بتتسجّل من «+» في عمود السلف في كشف المرتبات: تختار «تتخصم كاملة من قبض الأسبوع ده» أو «قسط كل أسبوع» (وموجودة برضه في دليل الصنايعية «سلفة بالتقسيط»). كشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -4551,6 +4551,7 @@ payrollReport=function(w){
 };
 
 /* ---------- the sheet ---------- */
+/* 3.47 (طلب طه 23-12-2026): أي يوم في الأسبوع المفتوح بيتكتب فيه بالإيد حتى لو لسه ماجاش (زي الخميس يوم الأربع). الفاضي بيفضل «–» مش غياب. */
 const p3Cell=(r,k)=>!r?'':r[k]>0?String(r[k]/100):(r.pay?.src?.[k]||r.gridZeros?.includes(k)||r.dailyInputs?.[k]&&!r.dailyInputs[k].blank)?'0':'';
 const p3Money=n=>n?payStr(n):'0';
 const p3Btn=(label,action,id,extra='')=>'<button type="button" class="p3-cell'+extra+'" data-p3="'+action+'" data-id="'+esc(id)+'">'+label+'</button>';
@@ -4573,9 +4574,9 @@ payrollGrid=function(w){
    const past=on<date;
    if(i===todayI&&v==='')blank++;
    const tt=dayTot[i];if(v==='')(past?tt.off++:tt.blank++);else if(v==='0')tt.off++;else{tt.on++;if(Number(v)>1){tt.ot++;ot=true;}}
-   const tip=' title="'+esc(day+' '+gridShort(on)+(v===''&&past?' · مش متسجل = غياب (تقدر تكتب فيه)':'')+(src?' · اتسجلت من: '+(P3.src[src]||src):''))+'"';
+   const tip=' title="'+esc(day+' '+gridShort(on)+(v===''&&past?' · مش متسجل = غياب (تقدر تكتب فيه)':'')+(future&&!closed?' · اليوم ده لسه ماجاش (تقدر تكتب فيه)':'')+(src?' · اتسجلت من: '+(P3.src[src]||src):''))+'"';
    const c=cls(v,past)+(i===todayI?' is-today':'')+(src==='manual'?' is-manual':'');
-   return '<td class="p3-d'+(i===todayI?' col-today':'')+'">'+(closed||future?'<span class="p3-chip '+c+(future?' is-future':'')+'"'+tip+'>'+(v===''?(past||closed?'غ':'–'):v==='0'?'غ':v)+'</span>':'<input dir="rtl" class="p3-chip p3-day '+c+'"'+tip+' data-p3-key="'+esc(key)+'" data-p3-day="'+i+'" inputmode="decimal" maxlength="5" aria-label="'+esc(name+'، '+day)+'" value="'+(v==='0'?'غ':v)+'" placeholder=" " autocomplete="off"><span class="p3-ph">'+(past?'غ':'–')+'</span>')+'</td>';
+   return '<td class="p3-d'+(i===todayI?' col-today':'')+'">'+(closed?'<span class="p3-chip '+c+(future?' is-future':'')+'"'+tip+'>'+(v===''?(past||closed?'غ':'–'):v==='0'?'غ':v)+'</span>':'<input dir="rtl" class="p3-chip p3-day '+c+'"'+tip+' data-p3-key="'+esc(key)+'" data-p3-day="'+i+'" inputmode="decimal" maxlength="5" aria-label="'+esc(name+'، '+day)+'" value="'+(v==='0'?'غ':v)+'" placeholder=" " autocomplete="off"><span class="p3-ph">'+(past?'غ':'–')+'</span>')+'</td>';
   }).join('');
   if(x){for(const k of ['units','wage','allowance','short','deduction','bonus','transport'])sums[k]+=x[k];}
   sums.due+=due;sums.paid+=paidAll;
@@ -4618,7 +4619,7 @@ payrollGrid=function(w){
  '</div>'+
  '<div id="grid-status" role="status" class="grid-status"></div>'+
  (n?'<div class="p3-wrap"><table class="p3-table">'+head+'<tbody>'+body+'</tbody>'+foot+'</table></div>':empty('اضغط «⋯ ← إضافة صنايعي» وسجّل بياناته مرة واحدة.'))+
- (closed?'':'<p class="p3-hint">⌨️ اكتب الرقم ودوس <b>Enter</b> ينزل للي تحته، والأسهم بتتنقل بين الخانات. <b>غ</b> = غياب، وأي يوم فات من غير ما يتسجل بيتحسب غياب لوحده وتقدر تكتب فيه في أي وقت. اضغط على أي مبلغ في «الحساب» علشان تعدّله.</p>')+
+ (closed?'':'<p class="p3-hint">⌨️ اكتب الرقم ودوس <b>Enter</b> ينزل للي تحته، والأسهم بتتنقل بين الخانات. <b>غ</b> = غياب، وأي يوم فات من غير ما يتسجل بيتحسب غياب لوحده وتقدر تكتب فيه في أي وقت. وتقدر تسجّل يوم لسه ماجاش (زي الخميس) من دلوقتي. اضغط على أي مبلغ في «الحساب» علشان تعدّله.</p>')+
  gridLoanBar(doc)+
  (doc.events.length?'<details class="p3-log"><summary>سجل القفل وإعادة الفتح</summary><ul>'+doc.events.slice().reverse().map(e=>'<li>'+esc(e.action)+' · '+esc(fmtTime(e.at))+'</li>').join('')+'</ul></details>':'')+'</section>';
  p3Filter(p3Query);
@@ -6342,13 +6343,13 @@ P3.cellTxt=c=>!c.a&&!c.o?'':(c.a?String(c.a/100):'')+(c.o?(c.a?' + ':'')+'س'+c.
 P3.matrixHtml=function(M){
  const cur=today(),head='<tr><th>الصنايعي</th><th>سهر خميس<br><small>'+fmtDay(M.thu).slice(0,5)+'</small></th>'+workdays.map((l,i)=>'<th>'+l+'<br><small>'+fmtDay(moveDay(M.start,i)).slice(0,5)+'</small></th>').join('')+'<th>مواصلات</th><th>عجز</th></tr>';
  const body=M.rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+(r.thu?P3.uTxt(r.thu):'—')+'</td>'+r.d.map((c,i)=>'<td>'+(P3.cellTxt(c)||(moveDay(M.start,i)<=cur?'غ':''))+'</td>').join('')+'<td>'+(r.tr?payStr(r.tr):'—')+'</td><td>'+(r.cash?payStr(r.cash):'—')+'</td></tr>').join('');
- const foot='<tr class="p3-mt"><td>الإجمالي</td><td>'+(M.tot.thu?(M.rows.filter(r=>r.thu).length+' سهروا'):'ماحدش سهر')+'</td>'+M.tot.d.map((t,i)=>'<td>'+(moveDay(M.start,i)>cur?'':t.n?t.n+(t.o?' · س'+t.o:''):'ماحدش')+'</td>').join('')+'<td>'+(M.tot.tr?payStr(M.tot.tr):'—')+'</td><td>'+(M.tot.cash?payStr(M.tot.cash):'—')+'</td></tr>';
+ const foot='<tr class="p3-mt"><td>الإجمالي</td><td>'+(M.tot.thu?(M.rows.filter(r=>r.thu).length+' سهروا'):'ماحدش سهر')+'</td>'+M.tot.d.map((t,i)=>'<td>'+(moveDay(M.start,i)>cur&&!t.n&&!t.o?'':t.n?t.n+(t.o?' · س'+t.o:''):'ماحدش')+'</td>').join('')+'<td>'+(M.tot.tr?payStr(M.tot.tr):'—')+'</td><td>'+(M.tot.cash?payStr(M.tot.cash):'—')+'</td></tr>';
  return '<p class="muted">الرقم = الحضور بالأيام · «س» = سهر · «غ» = مفيش حاجة متسجلة في اليوم ده</p><div class="scroll"><table class="p3-prev p3-matrix"><thead>'+head+'</thead><tbody>'+body+foot+'</tbody></table></div>';
 };
 P3.matrixText=function(M){
  const cur=today(),lines=['مراجعة الأسبوع '+fmtDay(M.start).slice(0,5)+' – '+fmtDay(moveDay(M.start,6)).slice(0,5)+' (مع سهر الخميس '+fmtDay(M.thu).slice(0,5)+')',''];
  const thu=M.rows.filter(r=>r.thu);lines.push('سهر الخميس '+fmtDay(M.thu).slice(0,5)+':',...(thu.length?thu.map((r,i)=>(i+1)+'- '+r.name+' '+P3.uTxt(r.thu)):['ماحدش سهر']),'');
- workdays.forEach((l,i)=>{const d=moveDay(M.start,i);if(d>cur)return;const list=M.rows.filter(r=>r.d[i].a||r.d[i].o);
+ workdays.forEach((l,i)=>{const d=moveDay(M.start,i);const list=M.rows.filter(r=>r.d[i].a||r.d[i].o);if(d>cur&&!list.length)return;
   lines.push(l+' '+fmtDay(d).slice(0,5)+':',...(list.length?list.map((r,k)=>(k+1)+'- '+r.name+' '+(r.d[i].a?P3.uTxt(r.d[i].a):'')+(r.d[i].o?(r.d[i].a?' + ':'')+'سهر '+P3.uTxt(r.d[i].o):'')):['ماحدش']),'');});
  const tr=M.rows.filter(r=>r.tr),ca=M.rows.filter(r=>r.cash);
  lines.push('مواصلات:',...(tr.length?tr.map((r,i)=>(i+1)+'- '+r.name+' '+payStr(r.tr)+' ج'):['مفيش']),'','عجز:',...(ca.length?ca.map((r,i)=>(i+1)+'- '+r.name+' '+payStr(r.cash)+' ج'):['مفيش']),'','برجاء الرد بـ «تمام» لو كله مظبوط، أو اكتب التصحيح.');
@@ -6369,7 +6370,7 @@ P3.matrixPdf=async function(M){
   txt('الرقم = الحضور بالأيام · «س» = سهر · «غ» = مفيش حاجة متسجلة · برجاء الرد بـ «تمام» أو اكتب التصحيح',W-X,115,{size:20,color:'#5b7183',align:'right'});
   let y=150;line(cols.map(c=>c[0]),y,{head:true,bg:'#18566f'});y+=rowH;
   list.forEach((r,k)=>{line([r.name,r.thu?P3.uTxt(r.thu):'—',...r.d.map((c,i)=>P3.cellTxt(c)||(moveDay(M.start,i)<=cur?'غ':'')),r.tr?payStr(r.tr):'—',r.cash?payStr(r.cash):'—'],y,{bg:k%2?'#f4f7fa':undefined});y+=rowH;});
-  if(pi===pages.length-1){line(['الإجمالي',M.tot.thu?(M.rows.filter(r=>r.thu).length+' سهروا'):'ماحدش سهر',...M.tot.d.map((t,i)=>moveDay(M.start,i)>cur?'':t.n?t.n+(t.o?' · س'+t.o:''):'ماحدش'),M.tot.tr?payStr(M.tot.tr):'—',M.tot.cash?payStr(M.tot.cash):'—'],y,{bg:'#e5f3ec'});}
+  if(pi===pages.length-1){line(['الإجمالي',M.tot.thu?(M.rows.filter(r=>r.thu).length+' سهروا'):'ماحدش سهر',...M.tot.d.map((t,i)=>moveDay(M.start,i)>cur&&!t.n&&!t.o?'':t.n?t.n+(t.o?' · س'+t.o:''):'ماحدش'),M.tot.tr?payStr(M.tot.tr):'—',M.tot.cash?payStr(M.tot.cash):'—'],y,{bg:'#e5f3ec'});}
   txt('صفحة '+(pi+1)+' من '+pages.length,X,H-40,{size:18,color:'#8a97a3',align:'left'});
   images.push(snap());
  });
