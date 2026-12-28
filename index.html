@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.52 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.53 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.52</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.53</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف بتتسجّل من «+» في عمود السلف في كشف المرتبات: تختار «تتخصم كاملة من قبض الأسبوع ده» أو «قسط كل أسبوع» (وموجودة برضه في دليل الصنايعية «سلفة بالتقسيط»). كشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -4361,7 +4361,7 @@ function cashForecast(weeks=4){
  const avg=Math.round(sum(base,s=>sum(cats,k=>deskTotals(s,k)))/base.length);
  const thisWeekSoFar=sum(cats,k=>deskTotals(cur,k));
  const open=[];let overdue=0;
- for(const j of db.jobs)for(const i of metrics(j).inv)if(i.balance>0){
+ for(const j of db.jobs)if(!j.internal)for(const i of metrics(j).inv)if(i.balance>0){
   const due=i.due||moveDay(i.date,30);
   if(due<t)overdue+=i.balance;else open.push({due,amount:i.balance,label:i.ref+' · '+j.client});
  }
@@ -8022,4 +8022,97 @@ if(window.CLOUD?.on&&window.CLOUD.ready)window.CLOUD.ready.then(()=>{if(window.C
 else P3.migrate();
 try{render();}catch(e){console.error(e);}
 
+
+/* ===== 3.53 (طلب طه 28-12-2026): «ملخص سريع» — كل رقم بيفتح مكانه، و«!» بيقول الرقم ده ليه كده =====
+   TK.items() = [{k,label,html}] · TK.go[k]() بيفتح المكان · TK.why[k]() = HTML السبب، كله محسوب من نفس الأرقام المعروضة. */
+const TK=window.TK={cats:{payroll:'الصنايعية',general:'المصاريف',materials:'الخامات'}};
+{
+ const n0=v=>payStr(v),wk=(s)=>companyWeeks(db,LEDGER).find(w=>w.start===s),cur=()=>weekOf(today()),prev=()=>moveDay(cur(),-7),rowsOf=(s,k)=>wk(s)?.docs[k].rows??[];
+ const li=(a,b,c='')=>'<li'+(c?' class="'+c+'"':'')+'><span>'+a+'</span><b>'+b+'</b></li>',ul=x=>x.length?'<ul>'+x.join('')+'</ul>':'';
+ const dayN=()=>workdays.findIndex((_,i)=>moveDay(cur(),i)===today())+1;
+ const upto=(s,k)=>{const end=moveDay(s,dayN()-1);return k==='payroll'?sum(rowsOf(s,k),r=>sum(workdays.map((_,i)=>i<dayN()?r['d'+i]||0:0),v=>v)):sum(rowsOf(s,k).filter(r=>r.date<=end),r=>earned(k,r));};
+ const top=(s,k,n=4)=>rowsOf(s,k).map(r=>[r,earned(k,r)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,n);
+ const name=(k,r)=>esc(r.label)+(k!=='payroll'&&r.note?' <small>'+esc(r.note.slice(0,45))+'</small>':'');
+ TK.recv=()=>db.jobs.filter(j=>!j.internal).flatMap(j=>metrics(j).inv.filter(i=>i.balance>0&&i.date&&i.date<=today()).map(i=>({j,i,due:i.due||moveDay(i.date,P3.terms(j))}))).sort((a,b)=>a.due.localeCompare(b.due));
+ TK.owe=()=>{const m=new Map();for(const w of companyWeeks(db,LEDGER))for(const k of Object.keys(weekCats))for(const r of w.docs[k].rows){if(r.date>today())continue;const l=P3.left(k,r);if(l>0){const id=w.start+'|'+k;if(!m.has(id))m.set(id,{s:w.start,k,sum:0,rows:[]});const g=m.get(id);g.sum+=l;g.rows.push([r,l]);}}
+  return [...m.values()].sort((a,b)=>a.s.localeCompare(b.s)||b.sum-a.sum);};
+ const late=d=>{const x=P3.days(d,today());return x>0?'متأخرة '+x+' يوم':x===0?'مستحقة النهارده':'فاضل '+(-x)+' يوم';};
+ const catWhy=k=>()=>{
+  const c=cur(),p=prev(),a=deskTotals(c,k),b=deskTotals(p,k),A=upto(c,k),B=upto(p,k),dn=dayN(),out=[];
+  if(!b&&a)out.push('<p>الأسبوع اللي فات مفيش أي حاجة متسجلة في كشف '+TK.cats[k]+'، فمفيش نسبة مقارنة.</p>');
+  else if(!a)out.push('<p>لسه مفيش حاجة متسجلة الأسبوع ده.</p>');
+  else{
+   out.push('<p>'+(a<b?'أقل':a>b?'أكتر':'زي')+' من الأسبوع اللي فات'+(a===b?'':' بـ <b>'+n0(Math.abs(a-b))+'</b>')+'.'+(dn<7?' الأسبوع لسه ماخلصش: إحنا في يوم '+dn+' من 7، واللي فات محسوب كامل.':'')+'</p>');
+   if(dn<7){const f=k==='payroll'?v=>v/100+' يومية':n0;out.push('<p class="tk-fair">لو قارنا لحد يوم '+esc(P3.dn(today()))+' بس: <b>'+f(A)+'</b> الأسبوع ده، مقابل <b>'+f(B)+'</b> اللي فات'+(B?' ('+(A>=B?'▲ ':'▼ ')+Math.abs(Math.round((A-B)*100/B))+'٪)':'')+'.</p>');}
+  }
+  const T=top(c,k);if(T.length)out.push('<h4>أكبر البنود الأسبوع ده</h4>'+ul(T.map(([r,v])=>li(name(k,r)+(k==='payroll'?' <small>'+p3Units(r)/100+' يومية</small>':''),n0(v)))));
+  if(b){const T2=top(p,k,2);out.push('<h4>وأكبر اللي فات</h4>'+ul(T2.map(([r,v])=>li(name(k,r),n0(v)))));}
+  return out.join('');
+ };
+ TK.why={payroll:catWhy('payroll'),general:catWhy('general'),materials:catWhy('materials'),
+  total:()=>{const d=Object.keys(TK.cats).map(k=>[k,deskTotals(cur(),k),deskTotals(prev(),k)]),a=sum(d,x=>x[1]),b=sum(d,x=>x[2]),big=d.slice().sort((x,y)=>Math.abs(y[1]-y[2])-Math.abs(x[1]-x[2]))[0];
+   return '<p>مجموع الصنايعية والمصاريف والخامات'+(a===b?'.':'، '+(a>b?'أكتر':'أقل')+' من اللي فات بـ <b>'+n0(Math.abs(a-b))+'</b>. أكبر سبب: <b>'+TK.cats[big[0]]+'</b> ('+(big[1]>=big[2]?'زادت ':'قلّت ')+n0(Math.abs(big[1]-big[2]))+').')+'</p>'+ul(d.map(([k,x,y])=>li(TK.cats[k]+' <small>اللي فات '+n0(y)+'</small>',n0(x))));},
+  recv:()=>{const l=TK.recv(),o=l.filter(x=>x.due<today());return '<p><b>'+l.length+'</b> '+(l.length>2&&l.length<11?'فواتير':'فاتورة')+' لسه ما اتحصّلتش بالكامل، شاملة الضريبة.'+(o.length?' منها <b class="tk-red">'+o.length+' متأخرة بـ '+n0(sum(o,x=>x.i.balance))+'</b>.':' مفيش حاجة متأخرة.')+'</p>'+ul(l.slice().sort((a,b)=>b.i.balance-a.i.balance).slice(0,5).map(x=>li('فاتورة '+esc(x.i.ref)+' · '+esc(x.j.client)+' <small>'+esc(x.j.title.slice(0,40))+' · '+late(x.due)+'</small>',n0(x.i.balance))))+(l.length>5?'<p><small>و'+(l.length-5)+' كمان، دوس على الرقم تشوف الكل.</small></p>':'');},
+  owe:()=>{const g=TK.owe(),c=g.filter(x=>x.s===cur()&&x.k==='payroll');return '<p>حاجات اتسجلت ولسه ما اتدفعتش.'+(c.length?' منها <b>'+n0(sum(c,x=>x.sum))+'</b> مرتبات الأسبوع ده، ودي طبيعي لسه ماجاش ميعاد قبضها.':'')+'</p>'+ul(g.map(x=>li(p3CatName[x.k]+' أسبوع '+fmtDay(x.s).slice(0,5)+' <small>'+x.rows.length+' بند</small>',n0(x.sum))));},
+  avail:()=>{const z=partnerFigures(db,LEDGER);if(!z.s)return '<p>لسه رأس المال مش متحدد، فالبرنامج مش بيحسب متاح للسحب.</p>';
+   const room=z.f.balance-z.capital-z.openCosts-z.taxHeldNow-z.extras,why=[];
+   if(z.available<=0){
+    if(z.partnerProfit<=0)why.push('التكاليف أكبر من الفواتير اللي طلعت، فمفيش ربح لسه.');
+    if(!z.f.collected&&z.f.invoiced)why.push('مفيش ولا فاتورة اتحصّلت لسه. الربح موجود على الورق ('+n0(z.partnerProfit)+')، بس فلوسه عند العملاء.');else if(z.collectedProfit<=0)why.push('اللي اتحصّل من العملاء لسه ما غطّاش التكاليف.');
+    if(room<=0)why.push('الرصيد بعد المحجوز أقل من رأس المال بـ '+n0(-room)+'.');
+    if(!why.length)why.push('الشريكين سحبوا كل نصيبهم المتاح.');
+   }else{const m=Math.min(z.partnerProfit,z.collectedProfit,room);why.push('المتاح محسوب على أقل رقم من التلاتة: '+(m===room?'السيولة بعد المحجوز':m===z.collectedProfit?'الربح اللي اتحصّل فعلًا':'ربح الشغل')+' ('+n0(m)+')'+(z.totalDraws?'، ناقص المسحوبات '+n0(z.totalDraws):'')+'.');}
+   return why.map(x=>'<p>'+x+'</p>').join('')+'<h4>الحسبة</h4>'+ul([li('الرصيد دلوقتي',n0(z.f.balance)),li('− رأس المال المحجوز',n0(z.capital)),li('− فلوس لسه عليك',n0(z.openCosts)),li('− محجوز للضرايب',n0(z.taxHeldNow)),...(z.extras?[li('− احتياطي',n0(z.extras))]:[]),li('= اللي يفضل',(room<0?'− ':'')+n0(Math.abs(room)),room<0?'tk-red':'')]);},
+  fc:()=>{const f=cashForecast(),inn=sum(f.rows,r=>r.inflow),ou=sum(f.rows,r=>r.outflow),ins=f.rows.flatMap(r=>r.ins).sort((a,b)=>b.amount-a.amount);
+   return '<p>ده توقع، مش فلوس في إيدك: معتمد إن العملاء يدفعوا في ميعادهم.</p>'+ul([li('الرصيد دلوقتي',n0(f.now)),li('+ فواتير ميعادها في الأربع أسابيع',n0(inn)),li('− صرف متوقع <small>متوسط الأسبوع '+n0(f.avg)+'</small>',n0(ou)),li('= المتوقع',(f.rows.at(-1).bal<0?'− ':'')+n0(Math.abs(f.rows.at(-1).bal)))])+(ins.length?'<h4>أكبر الفواتير المنتظرة</h4>'+ul(ins.slice(0,3).map(x=>li(esc(x.label)+' <small>'+fmtDay(x.due)+'</small>',n0(x.amount)))):'')+(ins[0]&&f.rows.at(-1).bal>0&&ins[0].amount>f.rows.at(-1).bal/2?'<p class="tk-fair">لو «'+esc(ins[0].label)+'» اتأخرت، الرقم يبقى '+(f.rows.at(-1).bal-ins[0].amount<0?'− ':'')+n0(Math.abs(f.rows.at(-1).bal-ins[0].amount))+'.</p>':'')+(f.overdue?'<p>فيه '+n0(f.overdue)+' فواتير متأخرة مش محسوبة هنا.</p>':'');}
+ };
+ const sheet=(s,k)=>{EX.on=false;current=null;selectedReport='';topTab='weekly';weekSelected=s;weekCategory=k;render();window.scrollTo(0,0);},cash=(sel)=>{if(activeCompany!==LEDGER){$('company').value=LEDGER;$('company').dispatchEvent(new Event('change',{bubbles:true}));}current=null;selectedReport='';partnerSelected='';topTab='cash';render();const e=document.querySelector(sel);if(e){e.closest('details')?.setAttribute('open','');const s=e.closest('section')||e;s.scrollIntoView({block:'start',behavior:'smooth'});s.classList.add('tk-hit');setTimeout(()=>s.classList.remove('tk-hit'),2500);}};
+ TK.go={payroll:()=>sheet(cur(),'payroll'),general:()=>sheet(cur(),'general'),materials:()=>sheet(cur(),'materials'),total:()=>sheet('archive','payroll'),avail:()=>cash('.company-partners'),fc:()=>cash('.fc-table'),
+  recv:()=>{const l=TK.recv();p3Dialog('باقي على العملاء · '+fmt(sum(l,x=>x.i.balance)),'<p class="muted">مترتبة بأقرب ميعاد. دوس على الفاتورة تفتح الشغلانة.</p><div class="tk-list">'+l.map(x=>'<button type="button" data-tkj="'+esc(x.j.id)+'"><span><b>فاتورة '+esc(x.i.ref)+' · '+esc(x.j.client)+'</b><small>'+esc(x.j.title)+'</small><small class="'+(x.due<today()?'tk-red':'')+'">الاستحقاق '+fmtDay(x.due)+' · '+late(x.due)+(x.i.paid?' · اتدفع منها '+n0(x.i.paid):'')+'</small></span><b>'+n0(x.i.balance)+'</b></button>').join('')+'</div>',{wide:true});},
+  owe:()=>{const g=TK.owe();p3Dialog('عليك لسه · '+fmt(sum(g,x=>x.sum)),'<p class="muted">دوس على الكشف يفتح في أسبوعه وتدفع منه.</p><div class="tk-list">'+g.map(x=>'<button type="button" data-tks="'+x.s+'|'+x.k+'"><span><b>'+p3CatName[x.k]+' · أسبوع '+fmtDay(x.s)+'</b><small>'+x.rows.slice().sort((a,b)=>b[1]-a[1]).slice(0,6).map(([r,v])=>esc(r.label)+' '+n0(v)).join('، ')+(x.rows.length>6?' و'+(x.rows.length-6)+' كمان':'')+'</small></span><b>'+n0(x.sum)+'</b></button>').join('')+'</div>',{wide:true});}
+ };
+ TK.items=()=>{
+  const out=[];
+  for(const [k,label] of Object.entries(TK.cats)){const a=deskTotals(cur(),k),b=deskTotals(prev(),k),d=b?Math.round((a-b)*100/b):null;
+   out.push([k,label+': <b>'+fmt(a)+'</b> <small>الأسبوع ده لحد دلوقتي</small> · <small>اللي فات</small> '+fmt(b)+(d===null?'':' <span class="'+(d===0?'tk-same':d>0?'tk-up':'tk-down')+'">'+(d>0?'▲ '+d+'٪':d<0?'▼ '+Math.abs(d)+'٪':'=')+'</span>')]);}
+  const t=s=>sum(Object.keys(TK.cats),k=>deskTotals(s,k));out.push(['total','إجمالي تكاليف الأسبوع: <b>'+fmt(t(cur()))+'</b> · <small>اللي فات</small> '+fmt(t(prev()))]);
+  try{const z=partnerFigures(db,LEDGER);out.push(['recv','باقي على العملاء: <b>'+fmt(z.f.receivables)+'</b>']);if(z.f.payables>0)out.push(['owe','💸 عليك لسه: <b>'+fmt(z.f.payables)+'</b>']);out.push(['avail','المتاح للشريكين: <b>'+fmt(z.available)+'</b>']);}catch(e){console.error(e);}
+  try{out.push(['fc','الرصيد المتوقع بعد 4 أسابيع: <b>'+fmt(cashForecast().rows.at(-1).bal)+'</b>']);}catch(e){console.error(e);}
+  return out;
+ };
+ deskTicker=function(){
+  const L=TK.items(),row=dup=>L.map(([k,h])=>'<span class="tk-item'+(k==='owe'?' tk-owe':'')+'"'+(dup?' aria-hidden="true"':'')+'><button type="button" class="tk-go" data-tk="'+k+'"'+(dup?' tabindex="-1"':'')+' title="دوس تفتح التفاصيل">'+h+'</button><button type="button" class="tk-why" data-tkw="'+k+'"'+(dup?' tabindex="-1"':'')+' aria-label="ليه الرقم ده؟">!</button></span>').join('');
+  return '<div class="desk-ticker" aria-label="ملخص سريع"><span class="tk-label">ملخص سريع</span><div class="tk-view"><div class="tk-track">'+row(false)+row(true)+'</div></div></div>';
+ };
+ /* the «why» bubble */
+ let pop=null,timer=0,pinned=false,anchor=null;
+ const close=()=>{clearTimeout(timer);pop?.remove();pop=null;pinned=false;anchor?.classList.remove('on');anchor=null;document.querySelector('.desk-ticker')?.classList.remove('hold');};
+ const open=(b,pin)=>{
+  clearTimeout(timer);if(anchor===b&&pop){pinned=pinned||pin;return;}close();const k=b.dataset.tkw;let h='';try{h=TK.why[k]();}catch(e){console.error(e);h='<p>مقدرتش أحسب السبب دلوقتي.</p>';}
+  const title=(TK.items().find(x=>x[0]===k)?.[1]||'').split(':')[0].replace(/<[^>]*>/g,'');
+  document.querySelector('.desk-ticker')?.classList.add('hold');anchor=b;b.classList.add('on');pinned=pin;
+  pop=document.createElement('div');pop.className='tk-pop';pop.dir='rtl';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','سبب الرقم');
+  pop.innerHTML='<h3>'+title+'</h3>'+h+'<button type="button" class="primary" data-tk="'+k+'">افتح التفاصيل ←</button>';document.body.appendChild(pop);
+  const r=b.getBoundingClientRect(),w=pop.offsetWidth,ph=pop.offsetHeight;pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
+  const below=innerHeight-r.bottom-16,up=ph>below&&r.top>below,room=Math.max(200,(up?r.top:innerHeight-r.bottom)-16);pop.style.maxHeight=Math.min(room,innerHeight-16)+'px';const h2=Math.min(ph,room);pop.style.top=Math.max(8,Math.min(up?r.top-h2-8:r.bottom+8,innerHeight-h2-8))+'px';
+ };
+ const later=()=>{clearTimeout(timer);if(!pinned)timer=setTimeout(close,350);};
+ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest?.('.tk-why');if(b){clearTimeout(timer);timer=setTimeout(()=>open(b,false),120);}else if(e.target.closest?.('.tk-pop'))clearTimeout(timer);else if(pop)later();else clearTimeout(timer);});
+ window.addEventListener('click',e=>{
+  const q=e.target.closest?.('[data-tkw]');if(q){e.preventDefault();e.stopImmediatePropagation();if(pop&&anchor===q&&pinned)close();else open(q,true);return;}
+  const g=e.target.closest?.('[data-tk]');if(g){e.preventDefault();e.stopImmediatePropagation();close();TK.go[g.dataset.tk]?.();return;}
+  const j=e.target.closest?.('[data-tkj]');if(j){e.preventDefault();e.stopImmediatePropagation();$('p3-dlg')?.remove();topTab='today';deskState.sel=j.dataset.tkj;render();document.querySelector('.desk-view')?.scrollIntoView({block:'nearest'});return;}
+  const s=e.target.closest?.('[data-tks]');if(s){e.preventDefault();e.stopImmediatePropagation();$('p3-dlg')?.remove();sheet(...s.dataset.tks.split('|'));return;}
+  if(pop&&!e.target.closest?.('.tk-pop'))close();
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop){const a=anchor;close();a?.focus();}});
+ window.addEventListener('scroll',e=>{if(pop&&!(e.target instanceof Element&&e.target.closest('.tk-pop')))close();},true);
+ const base=render;render=function(){close();base.apply(this,arguments);};
+ document.head.insertAdjacentHTML('beforeend','<style>.desk-ticker.hold .tk-track,.desk-ticker:focus-within .tk-track{animation-play-state:paused}.tk-item{align-items:center!important}.tk-go{all:unset;min-height:0!important;cursor:pointer;display:inline-flex;gap:.45rem;align-items:baseline;white-space:nowrap;color:#23403a;padding:.2rem .35rem;border-radius:7px}.tk-go:hover{background:#d8efe1;text-decoration:underline;text-underline-offset:4px}.tk-go:focus-visible,.tk-why:focus-visible{outline:2px solid #1f6b43;outline-offset:1px}'+
+ '.tk-why{all:unset;cursor:pointer;box-sizing:border-box;width:1.45rem!important;height:1.45rem!important;min-height:0!important;min-width:0!important;padding:0!important;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:.85rem;color:#8a4b00;background:#fff3d6;border:1.5px solid #e7b93c;flex:none}.tk-why:hover,.tk-why.on{background:#e7b93c;color:#3b2c00}'+
+ '.tk-pop{position:fixed;z-index:9998;width:min(24rem,calc(100vw - 16px));overflow:auto;background:#fff;color:#172a43;border:1px solid #cbd8e2;border-radius:14px;box-shadow:0 14px 40px #0f2a3d40;padding:.8rem 1rem;font-size:.92rem;line-height:1.65}.tk-pop h3{margin:0 0 .3rem;font-size:1.02rem;color:#14532d}.tk-pop h4{margin:.6rem 0 .1rem;font-size:.86rem;color:#4b6072}.tk-pop p{margin:.25rem 0}.tk-pop ul{list-style:none;margin:.2rem 0;padding:0}.tk-pop li{display:flex;justify-content:space-between;gap:.8rem;border-bottom:1px solid #eef2f5;padding:.22rem 0}.tk-pop li b{white-space:nowrap;font-variant-numeric:tabular-nums}.tk-pop small{color:#5b6b7b}.tk-pop .primary{margin-top:.6rem;width:100%}.tk-fair{background:#eef8f2;border-radius:8px;padding:.35rem .6rem}.tk-red,.tk-red b,.tk-list small.tk-red{color:#b42318!important}'+
+ '.tk-list{display:grid;gap:.45rem}.tk-list button{display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:start;background:#f7fafc;border:1px solid #d5e0ea;border-radius:10px;padding:.55rem .8rem;color:#172a43}.tk-list button:hover{border-color:#1f6b43;background:#eef8f2}.tk-list small{display:block;font-weight:400;color:#4b6072}.tk-list button>b{white-space:nowrap}.tk-hit{box-shadow:0 0 0 3px #e7b93c;transition:box-shadow .4s}'+
+ 'html.dark .tk-pop{background:#16232f;color:#e6edf3;border-color:#33475a}html.dark .tk-pop h3{color:#8fd6ae}html.dark .tk-pop h4,html.dark .tk-pop small{color:#a9bac9}html.dark .tk-pop li{border-color:#2a3b4b}html.dark .tk-fair{background:#1d3a2c}html.dark .tk-red,html.dark .tk-red b{color:#ff9b8f!important}</style>');
+}
+try{if(topTab==='today')render();}catch(e){console.error(e);}
 </script><p class="muted" style="text-align:center;font-size:12px;margin:24px 0 12px">تعليمات تشغيل النظام (لأي حد أو أي AI قبل ما يشتغل): <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/00%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85.md" target="_blank" rel="noopener noreferrer">دليل النظام</a> · <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/System" target="_blank" rel="noopener noreferrer">فولدر System</a></p></html>
