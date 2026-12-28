@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.51 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.52 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.51</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.52</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف بتتسجّل من «+» في عمود السلف في كشف المرتبات: تختار «تتخصم كاملة من قبض الأسبوع ده» أو «قسط كل أسبوع» (وموجودة برضه في دليل الصنايعية «سلفة بالتقسيط»). كشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -4790,7 +4790,7 @@ function p3Strip(line){
   .replace(/^\s*[-•*▪️✔✅☑️]+\s*/,'').replace(/^\s*[\d٠-٩]+\s*[.)\-ـ]\s*/,'').trim();
 }
 function p3NameOf(line){
- return cleanName(digitText(line).replace(/\d+(?:\.\d+)?/g,' ').replace(/(^|\s)(سهر(ة|ان)?|يومين|يوم|و\s?نص(ف)?|نص(ف)?|ربع|حضور|ح|غ|غياب|ساعات|ساعه|ساعة)(?=\s|$)/g,' ').replace(/[:=+\-–—|,،.()]/g,' '));
+ return cleanName(digitText(line).replace(/\d+(?:\.\d+)?/g,' ').replace(/(^|\s)(سهر(ة|ان)?|يومين|يوم|و\s?نص(ف)?|نص(ف)?|ربع|حضور|ح|غ|غياب|ساعات|ساعه|ساعة|الساعه|الساعة|ساعتين|لحد|لغايه|لغاية|صباحا|الصبح|مساء|بليل|بالليل|الفجر|زياده|زيادة)(?=\s|$)/g,' ').replace(/[:=+\-–—|,،.()]/g,' '));
 }
 function p3Lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;const d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
 function p3Match(name,people){
@@ -4798,7 +4798,7 @@ function p3Match(name,people){
  const exact=people.filter(w=>aliases(w).includes(name));if(exact.length===1)return {id:exact[0].id,how:'exact'};
  const part=people.filter(w=>aliases(w).some(a=>a.startsWith(name+' ')||name.startsWith(a+' ')||a===name));if(part.length===1)return {id:part[0].id,how:'part'};
  let best=null,bd=9,tie=false;for(const w of people)for(const a of aliases(w)){const dd=p3Lev(a,name);if(dd<bd){bd=dd;best=w;tie=false;}else if(dd===bd&&best&&best.id!==w.id)tie=true;}
- return best&&bd<=2&&!tie?{id:best.id,how:'near'}:{id:'',how:''};
+ return best&&bd<=2&&!tie?{id:best.id,how:bd===2?'near2':'near'}:{id:'',how:''};
 }
 /* text → [{text,name,att,ot,workerId,how}] ; heading lines switch between «حضور» and «سهر» */
 /* money inside a line: مواصلات 30 → transport · ناقص/عجز 150 → cash shortage · 50 جنيه (no type) → flagged */
@@ -4838,16 +4838,16 @@ P3.dayWord=(line,base)=>{const t=' '+P3.normAr(line)+' ',b=base||today();return 
 P3.allLine=line=>{const t=P3.normAr(line);if(!/(^|\s)(للجميع|الجميع|للكل|الكل|كلهم|كله)(?=\s|$)/.test(t)||t.length>45)return null;
  const u=t.replace(/(^|\s)(للجميع|الجميع|للكل|الكل|كلهم|كله|(?:ال)?سهر(ه|و|وا)?|لمده)(?=\s|$)/g,' ').trim();
  if(u.replace(/(^|\s)(و?نصف?|يوم|يومين|ربع|كامل|و|[\d.]+)(?=\s|$)/g,' ').replace(/(^|\s)(و?نصف?|يوم|يومين|ربع|كامل|و|[\d.]+)(?=\s|$)/g,' ').trim())return null;
- const v=p3Value(u);return v&&v<=300?{ot:v,said:/سهر/.test(t)}:null;};
+ const v=p3Value(u);return v&&v<=300?{ot:v,said:/سهر/.test(t)}:!u&&/سهر/.test(t)?{ot:null,said:true}:null;};
 /* a heading line that says only the kind and the amount, no day and no name: «سهر نصف يوم» · «قائمة الحضور سهر نص يوم» */
 P3.otLine=function(line){
  const t=P3.normAr(line);if(t.length>45||!/سهر/.test(t)||new RegExp(P3.dayRe.source).test(t))return null;
- const left=(' '+t+' ').replace(/[\d.]+/g,' ').replace(/ و(?=نص)/g,' ').replace(/ (?=\S)/g,'  ').replace(/ (و?(ال)?(قا[ئي]مه|لي?سته|كشف|بيان|اسماء|اسامي|حضور|تمام|سهر|سهره|سهرو|سهروا|سهرانين|يوم|يومين|نص|نصف|ربع|كامل|النهارده|انهارده|اليوم|امبارح|مبارح|زائد|زايد|زياده|الاساسي)|و) /g,' ').trim();
+ const left=(' '+t+' ').replace(/[\d.]+/g,' ').replace(/ و(?=نص)/g,' ').replace(/ (?=\S)/g,'  ').replace(/ (و?(ال)?(قا[ئي]مه|لي?سته|كشف|بيان|اسماء|اسامي|حضور|تمام|سهر|سهره|سهرو|سهروا|سهرانين|يوم|يوم كامل|يومين|نص|نصف|ربع|النهارده|انهارده|اليوم|امبارح|مبارح|زائد|زايد|زياده|الاساسي)|و) /g,' ').trim();
  return left?null:P3.otHead(line);
 };
 /* text → [{text,name,att,ot,tr,cash,unk,flags,workerId,how}] ; headings switch between «حضور» «سهر» «مواصلات» «عجز» */
-function p3Parse(text,people,startMode='att',otDef=null){
- let mode=startMode,def=otDef??50;const out=new Map(),order=[];
+function p3Parse(text,people,startMode='att',otDef=null,opt={}){
+ const miss=opt.miss??50,wn=new Set(people.flatMap(w=>aliases(w).join(' ').split(' ')).filter(x=>x[0]==='و'));let mode=startMode,def=otDef??miss,defX=otDef!=null;const out=new Map(),order=[];
  for(const raw of String(text).split(/\r?\n/)){
   const line=p3Strip(raw).replace(/[\-–—_()\[\]]/g,' ').replace(/\s+/g,' ').trim();if(!line)continue;
   const plain=cleanName(line);
@@ -4856,32 +4856,39 @@ function p3Parse(text,people,startMode='att',otDef=null){
   if(/^(ال)?(عجز|ناقص|ناقصه|فلوس ناقصه|الفلوس الناقصه)$/.test(hp)){mode='cash';continue;}
   const heading=line.length<60&&cleanName(digitText(line)).replace(/[\d\/.:\-–—=*()،,!؟?]+/g,' ').replace(P3.head,' ').replace(/[\d\/.:\-–—=*()،,!؟?]+/g,' ').trim()==='';
   const al=P3.allLine(line);
-  if(al&&(al.said||mode==='ot'||mode==='both')&&mode!=='tr'&&mode!=='cash'&&order.length){
-   for(const k of order){const e=out.get(k);if(e.noOt||e.moneyOnly||(!e.att&&!e.ot))continue;if(!e.ot||e.defd){e.ot=al.ot;e.otx=true;e.defd=false;}}
+  if(al&&opt.ask&&!al.said&&mode==='att'&&order.length){ /* «نص يوم للجميع» in an attendance list */
+   for(const k of order){const e=out.get(k);if(e.attSet||e.noOt||e.moneyOnly||!e.att)continue;if(al.ot<100){e.att=al.ot;e.half=al.ot;}else if(al.ot>100)e.ot=al.ot-100;}
    continue;}
-  const oh=P3.otLine(line);if(oh){mode=oh.both?'both':'ot';def=oh.ot??50;continue;}
-  if(/سهر/.test(plain)&&heading){mode='ot';def=P3.otHead(line)?.ot??50;continue;}
+  if(al&&(al.said||mode==='ot'||mode==='both')&&mode!=='tr'&&mode!=='cash'&&order.length){
+   for(const k of order){const e=out.get(k);if(e.noOt||e.moneyOnly||(!e.att&&!e.ot))continue;if(!e.ot||e.defd){e.ot=al.ot??miss;e.otx=true;e.defd=false;e.noAmt=al.ot===null;}}
+   continue;}
+  const oh=P3.otLine(line);if(oh){mode=oh.both?'both':'ot';def=oh.ot??miss;defX=oh.ot!==null;continue;}
+  if(/سهر/.test(plain)&&heading){mode='ot';{const v=P3.otHead(line)?.ot;def=v??miss;defX=v!=null;}continue;}
   if(/(حضور|الحضور)/.test(plain)&&heading){mode='att';continue;}
   if(heading||P3.headInfo(line,today()))continue;
   const mo=P3.money(line);let rest=mo.rest,noOt=false;
   rest=rest.replace(/(^|\s)(من\s+غير|بدون|بلا|مفيش|مافيش|ما)\s*(ال)?سهر(ش|ة|ه)?(?=\s|$)/g,()=>{noOt=true;return ' ';});
   if((mode==='tr'||mode==='cash')&&!mo.tr&&!mo.cash&&!mo.unk){const q=digitText(rest).match(/(\d+(?:\.\d+)?)/);if(q){mo[mode]+=Math.round(Number(q[1])*100);rest=digitText(rest).replace(q[0],' ');}}
-  rest=rest.replace(/(^|\s)و(?=\s|$)/g,' ').replace(/\s(و)(?=\S)/g,' ');
+  rest=rest.replace(/(^|\s)و(?=\s|$)/g,' ').replace(/\s(و)(?!\s?نص)(\S+)/g,(m,_,w)=>wn.has('و'+w)?m:' '+w);
   const name=p3NameOf(rest);if(!name||name.length<3)continue;
   const hasMoney=mo.tr||mo.cash||mo.unk,dayish=/(\d|يوم|نص|ربع|سهر|حضور|غياب)/.test(digitText(rest).replace(name,''));
-  const m=p3Match(name,people),k=m.id||'?'+name;
+  const m=p3Match(name,people),k=m.id?(opt.ask&&/^(part|near)/.test(m.how)?m.id+'|'+name:m.id):'?'+name;
   let e=out.get(k);if(!e){e={text:line,name,att:0,ot:0,tr:0,cash:0,unk:0,flags:[],workerId:m.id,how:m.how,otOnly:false,money:false};out.set(k,e);order.push(k);}else e.text+=' / '+line;
   e.tr+=mo.tr;e.cash+=mo.cash;e.unk+=mo.unk;
   if(mode==='tr'||mode==='cash'||(hasMoney&&!dayish)){e.money=true;continue;}
   const pl=cleanName(rest),inlineOt=/سهر/.test(pl);
+  if(opt.ask){const tm=digitText(rest).match(P3.TIME);if(tm&&(mode!=='att'||!/^\s*\d+\s*$/.test(tm[0]))){e.time=tm[0].trim();rest=digitText(rest).replace(P3.TIME,' ');if(mode==='att'&&!inlineOt){e.att=Math.max(e.att,100);e.ot=miss;e.noAmt=true;e.otx=true;continue;}}}
+  else if(mode==='att'&&/ساع|صباح|الصبح|الفجر|بليل|بالليل/.test(rest)&&P3.TIME.test(digitText(rest)))e.flags.push('مكتوب وقت سهر — راجع المقدار');
+  P3.TIME.lastIndex=0;
   let val=p3Value(rest.replace(/[؀-ۿ\s]+/g,x=>' '+x+' '));
   const isOt=mode==='ot'||inlineOt;
   if(isOt||mode==='both')e.otx=!noOt;
-  if(noOt)e.noOt=true;if((isOt||mode==='both')&&!noOt&&!inlineOt&&val===null)e.defd=true;
+  if(noOt)e.noOt=true;if((isOt||mode==='both')&&!noOt&&!inlineOt&&val===null){e.defd=true;if(!defX)e.noAmt=true;}
+  if(opt.ask&&mode==='att'&&!noOt&&!inlineOt){if(val===null&&opt.half){val=opt.half;}if(val===50)e.half=50;}
   if(noOt)e.att=Math.max(e.att,val&&val<=100?val:100);
   else if(mode==='both'&&!inlineOt){e.att=Math.max(e.att,100);e.ot=Math.max(e.ot,val??def);}
   else if(isOt&&!inlineOt){e.ot+=val??def;}
-  else if(inlineOt){const base=rest.split(/سهر/)[0],after=rest.split(/سهر/).slice(1).join(' ');const a=p3Value(base),o=p3Value(after);if(a!==null)e.attSet=true;e.att=Math.max(e.att,a&&a<=100?a:100);e.ot+=o??(mode==='both'?def:50);}
+  else if(inlineOt){const base=rest.split(/سهر/)[0],after=rest.split(/سهر/).slice(1).join(' ');const a=p3Value(base),o=p3Value(after);if(a!==null)e.attSet=true;e.att=Math.max(e.att,a&&a<=100?a:100);e.ot+=o??(mode==='both'?def:miss);if(o===null&&!(mode==='both'&&defX))e.noAmt=true;}
   else{if(val!==null)e.attSet=true;if(val!==null&&val>100){e.att=Math.max(e.att,100);e.ot+=val-100;}else e.att=Math.max(e.att,val??100);}
  }
  for(const k of order){const e=out.get(k);if(!e.att&&e.ot){e.att=100;e.otOnly=true;}
@@ -4911,12 +4918,12 @@ P3.headInfo=(line,base)=>{
   const dist=x=>Math.abs(Date.parse(x)-Date.parse(b))+(x>b?864e5*3:0);c.sort((x,y)=>dist(x)-dist(y));date=c[0]||'';}
  if(!date&&wd){const ws=weekOf(base||today());date=moveDay(ws,wd[1]);if(date>(base||today()))date=moveDay(date,-7);}
  if(!date)return null;
- if(wd&&dm&&workdays[wd[1]]!==P3.dn(date))return {date,kind:'att',bad:'اليوم «'+workdays[wd[1]]+'» مش هو '+fmtDay(date)+' ('+P3.dn(date)+')'};
+ if(wd&&dm&&workdays[wd[1]]!==P3.dn(date)){const o=P3.otHead(line);return {date,kind:o&&!o.both?'ot':/(مواصلات|انتقالات)/.test(t)?'tr':/(عجز|ناقص)/.test(t)?'cash':'att',...(o?{both:o.both,ot:o.ot}:{}),bad:'اليوم «'+workdays[wd[1]]+'» مش هو '+fmtDay(date)+' ('+P3.dn(date)+')'};}
  const oh=P3.otHead(line);if(oh)return {date,kind:oh.both?'att':'ot',both:oh.both,ot:oh.ot,fix:/تصحيح/.test(t)};
  const kind=/سهر/.test(t)?'ot':/(مواصلات|انتقالات)/.test(t)?'tr':/(عجز|ناقص)/.test(t)?'cash':/(تمام|حضور|اسماء|أسماء|يوم|تصحيح)/.test(t)?'att':'';
  if(!kind)return null;
  if(kind==='att'){const u=P3.normAr(line).replace(P3.dayRe,' ').replace(P3.dayRe,' '),v=p3Value(u.replace(/اليوم/g,' '));
-  if(v&&v<=300&&!/ساع/.test(u)&&(v>100||/(زياده|زائد|زايد|اضافي)/.test(u))){const fri=P3.dn(date)===workdays[0],o=v>100?v-(fri?150:100):v; /* Friday is already a day and a half */ if(o>0)return {date,kind,both:true,ot:o,fix:/تصحيح/.test(t)};}}
+  if(v&&v<=300&&!/ساع/.test(u)&&(v>100||/(زياده|زائد|زايد|اضافي)/.test(u))){const fri=P3.dn(date)===workdays[0],o=v>100?v-(fri?150:100):v; /* Friday is already a day and a half */ if(o>0)return {date,kind,both:true,ot:o,fix:/تصحيح/.test(t)};}if(v===50)return {date,kind,half:50,fix:/تصحيح/.test(t)};}
  return {date,kind,fix:/تصحيح/.test(t)};
 };
 P3.chatMsgs=function(text){
@@ -4990,23 +4997,23 @@ P3.blocks=function(msgs){
  return out.filter(b=>b.text.trim()).map(b=>{delete b.await;delete b.dateFirst;delete b.word;return b;});
 };
 P3.KIND={att:'✅ حضور',ot:'🌙 سهر',tr:'🚌 مواصلات',cash:'💵 عجز',money:'💰 مصروف',none:'⚠ من غير عنوان'};
-/* ===== 3.51 (طلب طه 28-12-2026): الكلام زي ما بيتكتب ← يتحوّل للشكل اللي البرنامج بيقراه، قبل القراية (اللصق بس، مش ملف الـAI) =====
+/* ===== 3.51 / 3.52 (طلب طه 28-12-2026): الكلام زي ما بيتكتب ← يتحوّل للشكل اللي البرنامج بيقراه، قبل القراية (اللصق بس، مش ملف الـAI) =====
    «سهر ليهم / لجميع الحضور» تحت الأسامي = للكل · «سهر للأسامي دي» = للي تحته · «سهر فلان وفلان» في سطر واحد · «للجميع ماعدا فلان»
    · عنوان فيه يوم وأسامي مع بعض · اليوم والتاريخ مكتوبين تحت الأسامي بدل فوقهم. أي سطر مش مفهوم بيتساب زي ما هو (يطلع أحمر). */
 {
  const ALL='(?:ل|ال)?(?:لجميع|جميع|كل)(?: (?:ال)?(?:حضور|ناس|عمال|صنايعيه|اسامي|اسماء|موجودين|رجاله|فريق))?|للحضور|للموجودين|للكل|للجميع|الكل|الجميع|كلهم|ليهم|لهم|ليهم كلهم';
  const BELOW='(?:ل|لل|ال)?(?:اسامي|اسماء|ناس|اتيه|اتي|تاليه|تالي)|الاتيه اسماءهم|دي|دول|ده|هذه|كذا|تحت|اللي|الذين|هما|هم|كان|كانت|بس|فقط|بتاع|بتاعت|في|ف|يوم|ليوم|بتاريخ|تاريخ|الموافق|و|تم|لمده|لحد|من';
- const AMT='يومين|يوم(?: كامل)?(?: و ?نصف?)?|نصف? يوم|و?نصف?|ربع يوم|ربع|\\d+(?:\\.\\d+)?(?: يوم)?|زياده|زائد|زايد|كامل';
+ const AMT='يومين|يوم(?: كامل)?(?: و ?نصف?)?|نصف? يوم|و?نصف?|ربع يوم|ربع|\\d+(?:\\.\\d+)?(?: يوم)?|زياده|زائد|زايد';
  const KIND='(?:و ?)?(?:ال)?سهر(?:ه|ات|و|وا|ان|انين)?|(?:ال)?حضور|تمام|(?:ال)?(?:قا[ئي]مه|لي?سته|كشف|بيان)';
  const cut=(t,re)=>{const R=new RegExp('(^| )(?:'+re+')(?= |$)','g');let p;do{p=t;t=t.replace(R,' ').replace(/\s+/g,' ');}while(t!==p);return t.trim();};
  const norm=l=>P3.normAr(String(l).replace(/[،,؛;]/g,' ¦¦ ').replace(/[.](?=\s+\S)/g,' ¦¦ ').replace(/[.](?=\s*$)/g,' '));
  const noDate=t=>t.replace(P3.dayRe,' ').replace(P3.dayRe,' ').replace(/\s+/g,' ').trim();
  const amount=t=>{const h=P3.otHead(t);return h&&h.ot!==null?h.ot:null;};
- const amtTxt=v=>v===null?'نص يوم':v/100+' يوم';
+ const amtTxt=v=>v===null?'':v/100+' يوم'; /* no amount written = left empty → the reader asks */
  /* «محمد صبري وجارحي أحمد» → the workers, or null when any part is not a known name */
  const names=(t,people)=>{
-  const al=people.flatMap(w=>aliases(w).map(a=>[P3.normAr(a),w])).sort((a,b)=>b[0].length-a[0].length),out=[];
-  let s=t.trim(),sep=true;
+  const j=x=>x.replace(/(^|[ ول])عبد ال/g,'$1عبدال').replace(/(^|[ ول])(ابو|ام) (?=\S)/g,'$1$2'),al=people.flatMap(w=>aliases(w).map(a=>[j(P3.normAr(a)),w])).sort((a,b)=>b[0].length-a[0].length),out=[];
+  let s=j(t.trim()),sep=true;
   while(s){
    const q=s.match(/^(?:¦¦|و|\/|-) ?(?= |\S)/);if(q&&/^(¦¦|\/|-|و )/.test(s)){s=s.slice(q[0].length).trim();sep=true;continue;}
    let hit=null;
@@ -5016,19 +5023,20 @@ P3.KIND={att:'✅ حضور',ot:'🌙 سهر',tr:'🚌 مواصلات',cash:'💵
     let c=s.split(/ (?:¦¦|و|\/|-) /)[0].replace(/ ¦¦$/,'');
     for(const [a] of al){const f=a.split(' ')[0],i=c.indexOf(' و'+f+' ')>=0?c.indexOf(' و'+f+' '):c.endsWith(' و'+f)?c.length-f.length-2:-1;if(i>0)c=c.slice(0,i);}
     let m=p3Match(cleanName(c),people);if(!m.id&&/^ل/.test(c))m=p3Match(cleanName(c.slice(1)),people);
+    if(!m.id||m.how==='part'&&c.split(' ').length>3){const z=al.map(([a,w])=>[p3Lev(a,c.replace(/^ل(?=\S{4})/,x=>al.some(([a])=>a.startsWith(x))?x:'')),w]).sort((a,b)=>a[0]-b[0]);m={id:z[0]&&z[0][0]<=2&&c.length>6&&(!z[1]||z[1][0]>z[0][0]||z[1][1]===z[0][1])?z[0][1].id:''};}
     if(!m.id)return null;hit=[people.find(w=>w.id===m.id),c.length];
    }
    out.push(hit[0]);s=s.slice(hit[1]).trim();sep=false;
   }
   return out.length?out:null;
  };
- P3.tidy=function(text,base,people){
+ P3.tidy=function(text,base,people,notes=[]){
   const L=String(text).split(/\r?\n/).map(raw=>{
    const s=p3Strip(raw).replace(/([\d٠-٩])\s*[\/\\]\s*(?=[\d٠-٩])/g,'$1/'),kk=P3.kindOnly(s);
    /* «الحضور (اسم المشرف):» — the supervisor is not a worker line */
    const t=norm(kk?s.replace(/\(([^)]*)\)/g,(m,a)=>/(^|\s)(السهر|سهر|يوم|نص|نصف|لجميع|للكل|للجميع)(\s|$)/.test(a)?m:' '):s);
    const h=P3.headInfo(s,base),d0=P3.dateOnly(s,base),k=kk,dw=/سهر|حضور|تمام/.test(t)?P3.dayWord(s,base):'';
-   return {raw,s,t,date:h?.date||d0?.date||'',word:dw,bad:!!(h?.bad||d0?.bad),k,ot:/(^| )(و ?)?(ال)?سهر(ه|ات|و|وا|ان|انين)?( |$)/.test(t),att:/(حضور|تمام)/.test(t),other:/(مواصل|انتقال|مصروف|مصاريف|عجز|ناقص|جنيه|تصحيح|غياب)/.test(t)};
+   return {raw,s,t,date:h?.date||d0?.date||'',word:dw,bad:!!(h?.bad||d0?.bad),k,ab:/(^| )(ال)?(غياب|غايب|غايبين|مجاش|ماجاش|ما جاش|مجوش|ماجوش|محضرش|ماحضرش|ما حضرش|محضروش|ماحضروش|اجازه)( |$)/.test(t),ot:/(^| )(و ?)?(ال)?سهر(ه|ات|و|وا|ان|انين)?( |$)/.test(t),att:/(حضور|تمام)/.test(t),other:/(مواصل|انتقال|مصروف|مصاريف|عجز|ناقص|جنيه|تصحيح)/.test(t)};
   }).filter(x=>x.s);
   const out=[];let grp=null; /* the current list: {head: index in out, date, kind, n names} */
   const push=(x)=>out.push(x),D=d=>{const p=d.split('-');return Number(p[2])+'/'+Number(p[1])+'/'+p[0];};
@@ -5036,6 +5044,34 @@ P3.KIND={att:'✅ حضور',ot:'🌙 سهر',tr:'🚌 مواصلات',cash:'💵
   const isHead=x=>!!(x.k||x.date)&&!x.nm,nameLines=i=>{let n=0;for(let j=i+1;j<L.length;j++){const x=L[j];if(x.k||x.date||x.ot&&!/^\S+ \S+.*سهر/.test(x.t))break;n++;}return n;};
   for(let i=0;i<L.length;i++){
    const x=L[i];
+   /* الغياب: مش بيتسجل، بس بيتقال */
+   if(x.ab&&!x.other){
+    const q=cut(noDate(x.t),'(?:ال)?(?:غياب|غايب|غايبين|مجاش|ماجاش|مجوش|ماجوش|محضرش|ماحضرش|محضروش|ماحضروش|اجازه)|ما (?:جاش|حضرش)|النهارده|اليوم|'+BELOW),w=q?names(q,people):[];
+    if(!q&&(!x.date||!grp||grp.date===x.date)){const l=[];while(L[i+1]&&!L[i+1].k&&!L[i+1].date&&!L[i+1].ot&&!L[i+1].other&&!L[i+1].ab){const m=p3Match(p3NameOf(L[i+1].s),people);l.push(m.id?people.find(p=>p.id===m.id).name:L[i+1].s);i++;}if(l.length)notes.push('غياب (مش هيتسجل لهم حاجة): '+l.join('، '));continue;}
+    if(w){notes.push('غياب (مش هيتسجل له حاجة): '+w.map(p=>p.name).join('، '));continue;}
+   }
+   /* «نفس ناس امبارح» [ماعدا فلان] */
+   if(/(^| )(نفس|زي)( |$)/.test(x.t)&&/(امبارح|اللي فات|الناس|ناس|الاسامي|الحضور|حضور|القائمه|اللسته|العمال)/.test(x.t)&&!x.other){
+    const ex=x.t.match(/ (?:ما ?عدا|الا|باستثناء|من غير|غير|بدون) (.+)$/),out0=ex?names(noDate(ex[1]),people)||[]:[],dm=/\d{1,2}\/\d{1,2}/.test(x.t),b0=base||today(),on=(grp&&grp.date)||(dm?x.date:'')||b0;
+    const rx=noDate(x.t.replace(/\d{1,2}\/\d{1,2}(?:\/\d{2,4})?/g,' ')),tail=x.t.replace(/^.*?(نفس|زي) /,''),wd=P3.DAYW.find(([re])=>re.test(tail)),want=/امبارح|مبارح/.test(tail)?moveDay(b0,-1):wd&&!/\d\/\d/.test(tail)?(d=>d>=on?moveDay(d,-7):d)(moveDay(weekOf(on),wd[1])):'';
+    let lc=P3.lastCrew(want?moveDay(want,1):on);if(lc&&want&&lc.date!==want){notes.push('⚠ '+P3.dl(want)+' مفيش حضور متسجل فيه، فمقدرتش أجيب «'+x.s+'». أقرب يوم متسجل: '+P3.dl(lc.date));continue;}
+    if(lc&&!(ex&&!out0.length)){
+     if(!grp||x.date||!grp.date){push('حضور يوم '+D(on)+(x.ot?' سهر '+amtTxt(amount(x.t)):''));grp={head:out.length-1,date:on,kind:'att',n:0,own:true};}
+     const w=lc.who.filter(p=>!out0.includes(p));for(const p of w)push(p.name);grp.n+=w.length;grp.known=(grp.known||0)+w.length;
+     notes.push(P3.dl(on)+': «'+x.s+'» = ناس '+P3.dl(lc.date)+' ('+w.length+')'+(out0.length?' ماعدا '+out0.map(p=>p.name).join('، '):''));continue;}
+   }
+   /* «مواصلات 150 لكل واحد» then the names */
+   const mt=x.t.match(/^(?:ال)?(مواصلات|انتقالات|عجز) (\d+(?:\.\d+)?)(?: جنيه)?(?: (?:لكل (?:واحد|فرد|صنايعي)|للواحد|للفرد|للكل|للجميع|ليهم|لهم))?$/)||noDate(x.t).match(/^(?:ال)?(مواصلات|انتقالات|عجز) (\d+(?:\.\d+)?)(?: جنيه)?(?: (?:لكل (?:واحد|فرد|صنايعي)|للواحد|للفرد|للكل|للجميع|ليهم|لهم))?$/);
+   if(mt){
+    const l=[];let j=i+1;while(L[j]&&!L[j].k&&!L[j].date&&!L[j].ot&&!L[j].other&&!L[j].ab){l.push(L[j].s);j++;}
+    if(l.length){const g0=grp&&grp.date;push('مصروف:');if(x.date||g0)push(D(x.date||g0));for(const s of l){const w=names(norm(s),people);for(const q of w?w.map(p=>p.name):[s])push(q+' '+mt[2]+' '+(mt[1]==='عجز'?'عجز':'مواصلات'));}grp=null;i=j-1;continue;}
+    if(grp&&grp.n&&grp.list&&(!x.date||x.date===grp.date)){push('مصروف:');if(grp.date)push(D(grp.date));for(const q of grp.list)push(q+' '+mt[2]+' '+(mt[1]==='عجز'?'عجز':'مواصلات'));grp=null;continue;}
+   }
+   /* «نص يوم» / «يوم ونص» alone on a line */
+   if(!x.ot&&!x.k&&!x.date&&/[\u0621-\u064a\d]/.test(x.t)&&!cut(x.t,AMT+'|'+ALL+'|و')&&p3Value(x.t)&&!x.other){
+    if(grp&&grp.n){push('للجميع '+p3Value(x.t)/100+' يوم');continue;}
+    if(grp&&grp.date&&!grp.n&&grp.kind==='att'&&grp.own){out[grp.head]='حضور يوم '+D(grp.date)+' '+p3Value(x.t)/100+' يوم';continue;}
+   }
    if(x.other||x.bad||x.t.length>140){push(x.raw);if(isHead(x)&&x.date)grp={head:out.length-1,date:x.date,kind:'x',n:0};continue;}
    let left=bare(x);const v=amount(x.t),date=x.date||x.word;
    if(x.ot||date||x.k||x.att){
@@ -5050,8 +5086,8 @@ P3.KIND={att:'✅ حضور',ot:'🌙 سهر',tr:'🚌 مواصلات',cash:'💵
      const below=nameLines(i);
      if(x.ot&&!x.att0&&grp&&grp.kind==='att'&&(!date||date===grp.date)&&!(x.att&&x.k==='att')){
       /* «سهر ليهم» / «سهر السبت 26/12 نص يوم» under the names and nothing after it = everybody in the list */
-      if(grp.n&&!below&&(all||v!==null||date)){push('سهر '+amtTxt(v)+' للجميع');continue;}
-      if(!grp.n&&(all||v!==null)){push('سهر '+amtTxt(v));continue;}
+      if(grp.n&&!below&&(all||v!==null||date||!left)){push('سهر '+amtTxt(v)+' للجميع');continue;}
+      if(!grp.n&&(all||v!==null)){push(v===null?'حضور وسهر':'سهر '+amtTxt(v));continue;}
       if(grp.n&&below&&!date&&left){push('سهر '+amtTxt(v));grp.sub={at:out.length-1};grp.n0=grp.n;continue;}
      }
      /* the day written UNDER its names: move it above them */
@@ -5098,17 +5134,24 @@ P3.KIND={att:'✅ حضور',ot:'🌙 سهر',tr:'🚌 مواصلات',cash:'💵
    }
    /* «محمد صبري، جارحي أحمد، أحمد حمزة» on one line */
    const who=/ (و\S*|¦¦) ?/.test(' '+x.t+' ')?names(left,people):null;
+   /* several names on one line and one of them is unknown: each on its own line, so nobody is dropped silently */
+   if(!who&&x.t.length<200&&/ (و|¦¦)/.test(x.t)){
+    const first=new Set(people.flatMap(w=>aliases(w).map(a=>P3.normAr(a).split(' ')[0]))),parts=[];
+    for(const c of x.t.split(/ ?¦¦ ?/)){let cur='';for(const w of c.split(' ')){if(w==='و'||w[0]==='و'&&w.length>2&&(cur.includes(' ')||people.some(p=>aliases(p).some(a=>P3.normAr(a)===cur)))&&!/^(عبد|ابو|ام)$/.test(cur.split(' ').pop())&&(first.has(w.slice(1))||people.some(p=>aliases(p).some(a=>P3.normAr(a)===cur))||[...first].some(f=>f.length>3&&p3Lev(f,w.slice(1))<=(f.length>4?2:1)))){parts.push(cur);cur=w==='و'?'':w.slice(1);}else cur+=(cur?' ':'')+w;}parts.push(cur);}
+    const P=parts.map(p=>p.trim()).filter(Boolean);if(P.length>1&&P.filter(p=>p3Match(p3NameOf(p),people).id).length&&P.every(p=>p.split(' ').length<=5)){for(const p of P)push(p);if(!grp)grp={head:out.length-P.length,date:'',kind:'att',n:0,own:false};grp.n+=P.length;grp.known=(grp.known||0)+P.length;(grp.list??=[]).push(...P);continue;}
+   }
    if(who&&who.length>1){const tail=v===null&&p3Value(x.t)?' '+p3Value(x.t)/100+' يوم':'';for(const w of who)push(w.name+tail);}else push(x.raw);
    if(!grp)grp={head:out.length-1-(who&&who.length>1?who.length-1:0),date:'',kind:'att',n:0,own:false};
-   const cnt=who&&who.length>1?who.length:1;grp.n+=cnt;if(cnt>1||x.t.length<60&&p3Match(p3NameOf(x.s),people).id)grp.known=(grp.known||0)+cnt;
+   const cnt=who&&who.length>1?who.length:1;grp.n+=cnt;{const w=who&&who.length>1?who.map(p=>p.name):[p3NameOf(x.s)];(grp.list??=[]).push(...w);}if(cnt>1||x.t.length<60&&p3Match(p3NameOf(x.s),people).id)grp.known=(grp.known||0)+cnt;
   }
   return out.join('\n');
  };
 }
 P3.imp=(row,k)=>row?.pay?.imp?.[k]||{};
 /* the preview: one line per worker per day, with its status */
-P3.plan=function(text,source){
- const people=crew(db,LEDGER).filter(w=>w.active),blocks=P3.blocks(P3.chatMsgs(text).map(m=>source==='ai'?m:{...m,text:P3.tidy(m.text,m.base,people)})),rows=[];
+P3.plan=function(text,source,A,Q){
+ if(source!=='ai')return P3.planAsk(text,A,Q);
+ const people=crew(db,LEDGER).filter(w=>w.active),blocks=P3.blocks(P3.chatMsgs(text)),rows=[];
  for(const b of blocks){
   if(b.kind==='none'||b.bad||!b.date){rows.push({blk:true,date:b.date,kind:b.kind,text:b.text.trim().split('\n').slice(0,3).join(' / '),flags:[b.bad||'مالقيتش فوق الكلام ده اليوم والتاريخ (زي «الحضور:» وتحتها «الاثنين 14/12») — مش هيتسجل'],include:false,decided:true,locked:true});continue;}
   const mode=b.kind==='tr'?'tr':b.kind==='cash'?'cash':b.kind==='ot'?'ot':b.both?'both':'att';
@@ -5116,12 +5159,16 @@ P3.plan=function(text,source){
    rows.push({...e,date:b.date,kind:b.kind,fix:b.fix,src:source});
   }
  }
- /* merge the same worker on the same day (a «تمام» block + a «سهر» block of the same date) */
+ const list=P3.mergeRows(rows);
+ for(const r of list)if(!r.blk)P3.check(r);
+ return list;
+};
+/* merge the same worker on the same day (a «تمام» block + a «سهر» block of the same date) */
+P3.mergeRows=function(rows){
  const by=new Map(),list=[];
  for(const r of rows){if(r.blk||!r.workerId){list.push(r);continue;}const k=r.date+'|'+r.workerId;const o=by.get(k);
   if(!o){const n={...r,kinds:new Set([r.kind])};by.set(k,n);list.push(n);continue;}
-  o.text+=' / '+r.text;o.att=Math.max(o.att,r.att);o.ot+=r.ot;o.tr+=r.tr;o.cash+=r.cash;o.unk+=r.unk;o.flags.push(...r.flags);o.attSet=o.attSet||r.attSet;o.kinds.add(r.kind);o.fix=o.fix||r.fix;o.money=o.money||r.money;o.otx=o.otx||r.otx;o.moneyOnly=!!(o.moneyOnly&&r.moneyOnly);o.otOnly=false;}
- for(const r of list)if(!r.blk)P3.check(r);
+  o.text+=' / '+r.text;o.att=Math.max(o.att,r.att);o.ot+=r.ot;o.tr+=r.tr;o.cash+=r.cash;o.unk+=r.unk;o.flags.push(...r.flags);o.attSet=o.attSet||r.attSet;o.kinds.add(r.kind);o.fix=o.fix||r.fix;o.money=o.money||r.money;o.otx=o.otx||r.otx;o.noAmt=o.noAmt||r.noAmt;o.half=o.half||r.half;o.time=o.time||r.time;if(r.noAmt||r.half)o.k0=r.k0;if(o.noOt||r.noOt){o.noOt=true;o.ot=0;o.noAmt=false;}o.moneyOnly=!!(o.moneyOnly&&r.moneyOnly);o.otOnly=false;}
  return list;
 };
 /* decide what one line will do, and whether it is allowed */
@@ -5140,7 +5187,7 @@ P3.check=function(r){
  r.attU=att;r.otU=r.ot;
  /* 3.28: Thursday's attendance is written with Wednesday's (the week closes Wednesday) — tomorrow's Thursday is not «future» */
  P3.thuAhead=d=>d===moveDay(today(),1)&&P3.dn(d)===workdays[6];
- if(r.date>today()&&!P3.thuAhead(r.date))r.flags.push('التاريخ ده لسه ماجاش');
+ if(r.date>today()&&!P3.thuAhead(r.date)&&!r.okFut)r.flags.push('التاريخ ده لسه ماجاش');
  if(!r.workerId){r.include=false;r.decided=false;return;}
  if(doc?.closed){
   if(i===6&&(onlyOT||(!attWanted&&(r.tr||r.cash)))){
@@ -5162,8 +5209,9 @@ P3.check=function(r){
   if(r.tr&&row.pay?.trLog?.[r.date]!=null&&!r.fix)r.dup='مواصلات اليوم ده متسجلة له قبل كده';
   if(r.cash&&P3.shortItems(row.pay).some(it=>it.kind==='cash'&&it.date===r.date)&&!r.fix)r.dup='عجز اليوم ده متسجل له قبل كده';
  }
- if(onlyOT&&!r.thu&&!(row&&(imp.a!=null||row[k]>0)))r.flags.push('سهر من غير حضور في نفس اليوم');
+ if(onlyOT&&!r.okOt&&!r.thu&&!(row&&(imp.a!=null||row[k]>0)))r.flags.push('سهر من غير حضور في نفس اليوم');
  if(r.unk)r.flags.push(payStr(r.unk)+' ج من غير نوع — اختار تحت');
+ r.dupDiff=null;if(r.dup&&row&&!r.fix&&row.pay?.src?.[k]!=='manual'&&(attWanted||r.ot)&&!doc.closed){const now=(attWanted?att:(imp.a||0))+(attWanted||r.ot?r.ot:0),was=row[k]||0;if(now!==was&&!(attWanted&&!r.ot&&(imp.o||0)>0&&att===imp.a))r.dupDiff={old:was,now};}
  if(r.dup){r.include=false;r.decided=true;r.locked=true;return;}
  r.include=!r.flags.length;r.decided=!r.flags.length;
 };
@@ -5188,7 +5236,7 @@ function p3PaintPreview(){
   const red=!r.decided,grey=r.locked;
   return '<tr class="'+(red?'p3-bad':grey?'p3-dup':'')+'"><td>'+(grey?'':'<input type="checkbox" data-p3n="'+n+'" data-f="include"'+(r.include?' checked':'')+' title="يتسجل">')+'</td>'+
    '<td><small>'+esc(r.text)+'</small>'+(r.flags||[]).map(f=>'<br><small class="p3-warn">'+esc(f)+'</small>').join('')+(r.dup?'<br><small class="p3-muted">'+esc(r.dup)+'</small>':'')+'</td>'+
-   '<td>'+(r.blk?'':'<select data-p3n="'+n+'" data-f="workerId"'+(grey?' disabled':'')+'><option value="">— اختار الصنايعي —</option>'+people.map(w=>'<option value="'+w.id+'"'+(w.id===r.workerId?' selected':'')+'>'+esc(w.name)+'</option>').join('')+'</select>'+(r.how==='near'?'<small class="p3-warn">اتطابق بالتقريب، اتأكد</small>':'')+(!r.workerId&&!grey&&r.name?'<br><button type="button" class="p3-neww" data-p3new="'+n+'">➕ ضيفه صنايعي جديد</button>':''))+'</td>'+
+   '<td>'+(r.blk?'':'<select data-p3n="'+n+'" data-f="workerId"'+(grey?' disabled':'')+'><option value="">— اختار الصنايعي —</option>'+people.map(w=>'<option value="'+w.id+'"'+(w.id===r.workerId?' selected':'')+'>'+esc(w.name)+'</option>').join('')+'</select>'+(/^near/.test(r.how)?'<small class="p3-warn">اتطابق بالتقريب، اتأكد</small>':'')+(!r.workerId&&!grey&&r.name?'<br><button type="button" class="p3-neww" data-p3new="'+n+'">➕ ضيفه صنايعي جديد</button>':''))+'</td>'+
    '<td>'+(r.blk||grey||(!r.attU&&!r.otU)?esc(P3.whatTxt(r)):'<input dir="ltr" class="grid-unit" data-p3n="'+n+'" data-f="value" value="'+P3.rowValue(r)/100+'"> <small>'+esc(P3.whatTxt(r))+'</small>')+'</td>'+
    '<td>'+(r.unk&&!grey?'<select data-p3n="'+n+'" data-f="unk"><option value="">'+payStr(r.unk)+' ج دول…</option><option value="tr">مواصلات</option><option value="cash">عجز</option><option value="no">تجاهلهم</option></select>':(P3.moneyTxt(r)||'—'))+'</td>'+
    '<td>'+(red&&!grey?'<label class="p3-radio"><input type="checkbox" data-p3n="'+n+'" data-f="skip"> تجاهل السطر</label>':'')+'</td></tr>';
@@ -5245,20 +5293,26 @@ P3.applyRows=function(next,pick,source,notes){
 };
 function p3ImportApply(){
  if(!p3Draft)return 'اضغط «اقرا الكلام» الأول.';
+ if(p3Draft.q?.some(q=>q.must&&q.a==null))return 'جاوب على الأسئلة اللي فوق الأول.';
+ if($('p3-text')&&$('p3-text').value!==p3Draft.text)return 'الكلام اتغيّر. دوس «اقرا الكلام» تاني.';
  if(p3Draft.rows.some(r=>!r.decided))return 'فيه سطور بالأحمر محتاجة قرارك.';
  const pick=p3Draft.rows.filter(r=>r.include&&r.workerId&&!r.locked);
  const seen=new Map(),dups=[];for(const r of pick){const k=r.date+'|'+r.workerId;if(seen.has(k))dups.push((crew(db,LEDGER).find(w=>w.id===r.workerId)?.name||'')+' ('+P3.dn(r.date)+' '+fmtDay(r.date)+')');else seen.set(k,1);}
  if(dups.length)return 'متكرر في نفس اليوم: '+dups.join('، ')+'. شيل العلامة من سطر منهم.';
  if(pick.some(r=>!num(P3.rowValue(r))||P3.rowValue(r)>500))return 'راجع الأرقام (من 0 لحد 5 أيام).';
- const next=structuredClone(db),notes=[];
+ const next=structuredClone(db),notes=[],later=p3Draft.rows.filter(r=>r.later);
+ if(!pick.length&&!later.length)return 'مفيش سطور هتتسجل.';
  const res=P3.applyRows(next,pick,p3Draft.source,notes);if(typeof res==='string')return res;
+ /* «ده مين؟» answered once = remembered as another spelling of the worker */
+ for(const q of p3Draft.q||[])if(q.learn&&q.a&&q.a!=='skip'){const w=(next.workers||[]).find(x=>x.id===q.a),n=q.isNew;if(w&&n.length>4&&n.includes(' ')&&!(next.workers||[]).some(x=>aliases(x).includes(cleanName(n))))w.aliases=[w.aliases,n].filter(Boolean).join('، ');}
  const dates=[...new Set(pick.map(r=>r.date))].sort(),what=dates.map(d=>P3.dn(d)+' '+fmtDay(d)).join('، ');
  const id=uid();
+ const nl=later.length?P3.pendSave(next,later,id):0;if(nl)notes.push(nl+' اسم جديد محفوظ في الرئيسية لحد ما تسجله.');
  for(const [start,rows] of Object.entries(res.snap)){const d=p3Week(next,start).docs.payroll;(d.imports??=[]).push({id,date:dates[0],dates,at:ts(),source:p3Draft.source,count:pick.length,text:p3Draft.text.slice(0,8000),undo:rows});
   /* keep the undo copy for the last 3 imports only */
   const withUndo=d.imports.filter(x=>x.undo);for(const x of withUndo.slice(0,-3))delete x.undo;}
  if(!commit(next,false,'استيراد حضور '+what+' ('+(p3Draft.source==='ai'?'ملف المحاسب':'لصق')+') · '+pick.length+' سطر'))return 'ما اتحفظش.';
- p3Draft=null;render();$('notice').textContent='اتسجل '+pick.length+' سطر: '+what+'.'+(notes.length?' ⚠ '+notes.join(' · '):'')+' لو فيه غلط: «↩ تراجع عن آخر استيراد».';
+ p3Draft=null;render();$('notice').textContent='اتسجل '+pick.length+' سطر'+(what?': '+what:'')+'.'+(notes.length?' ⚠ '+notes.join(' · '):'')+' لو فيه غلط: «↩ تراجع عن آخر استيراد».';
 }
 /* «↩ تراجع عن آخر استيراد»: puts the payroll rows of the touched weeks back as they were */
 P3.lastImport=()=>{let best=null;for(const w of companyWeeks(db,LEDGER))for(const x of w.docs.payroll.imports??[])if(x.undo&&x.id&&(!best||x.at>best.at))best=x;return best;};
@@ -5271,6 +5325,7 @@ P3.undoImport=function(){
  for(const w of companyWeeks(next,LEDGER)){const d=w.docs.payroll,x=(d.imports??[]).find(y=>y.id===last.id);if(!x)continue;
   if(rowsPaidChanged(d.rows,x.undo)){alert('فيه دفعات اتسجلت بعد الاستيراد ده في أسبوع '+fmtDay(w.start)+'. التراجع هيمسحها — اتراجع بإيدك.');return;}
   d.rows=x.undo;d.imports=d.imports.filter(y=>y.id!==last.id);d.updated=ts();}
+ if(next.pendingWorkers)next.pendingWorkers=P3.pend(next).map(p=>({...p,days:p.days.filter(x=>x.imp!==last.id)})).filter(p=>p.days.length);
  if(commit(next,false,'تراجع عن استيراد حضور '+last.dates.map(fmtDay).join('، ')))render();
 };
 const rowsPaidChanged=(now,before)=>{const pay=rs=>JSON.stringify(rs.map(r=>[r.id,r.payments,r.loanRepay??0]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))));const b=new Map(before.map(r=>[r.id,r]));return now.some(r=>r.payments.length&&(!b.has(r.id)||JSON.stringify(r.payments)!==JSON.stringify(b.get(r.id).payments)));};
@@ -6469,6 +6524,192 @@ P3.breakdown=function(rows){
  const base=p3PaintPreview;
  p3PaintPreview=function(){base();const box=$('p3-preview');if(box&&p3Draft)box.insertAdjacentHTML('afterbegin',P3.breakdown(p3Draft.rows));};
 }
+/* ===== 3.52 (طلب طه 28-12-2026): «تقصد إيه؟» — أي حاجة ليها معنيين البرنامج بيسأل عنها بزراير بدل ما يخمّن =====
+   P3.plan(text,'paste',A,Q): A = الإجابات {id: قيمة} · Q = الأسئلة اللي طلعت. كل إجابة بتعيد القراية من الأول، فالنتيجة دايمًا من الكلام + الإجابات.
+   الأسئلة: day (أنهي يوم) · kind (حضور ولا سهر) · bad (اليوم غير التاريخ) · fut (تاريخ لسه ماجاش) · amt (السهر كام) · half («نص يوم» جنب الاسم)
+   · base (سهر من غير حضور) · who (اسم مش معروف) · big (رقم كبير) · unk (فلوس من غير نوع) · chg (متسجل غير المكتوب) · closed (كشف مقفول). */
+P3.AMTS=[['50','نص يوم'],['100','يوم'],['150','يوم ونص'],['200','يومين']];
+P3.TIME=/(?:لحد|لغايه|لغاية|الي|إلى|الى|ل)?\s*(?:ال)?(?:ساعه|ساعة)?\s*\d{1,2}(?::\d\d)?\s*(?:و ?نصف?)?\s*(?:صباحا|الصبح|صباح|ص|مساء|بليل|بالليل|ليلا|الفجر|فجرا|م)(?=\s|$)|(?:لحد|لغايه|لغاية|الي|الى|لل|ل)?\s*(?:ال)?(?:ساعه|ساعة)\s*\d{1,2}(?::\d\d)?|\d{1,2}\s*(?:ساعات|ساعه|ساعة)|ساعتين|(?:لحد|لغايه|لغاية)\s+(?:الفجر|الصبح|بليل|بالليل)/g;
+/* everyday words → the words the reader knows */
+P3.HI=/^[\s\p{P}\p{S}\p{Extended_Pictographic}]*(?:(?:السلام عليكم|سلام عليكم|السلامو?|سلامو|وعليكم|صباح|مساء|تسلم|شكرا|شكراً|اهلا|أهلا|اتفضل|تحياتي|جمعه مباركه|جمعة مباركة)(?:\s|$).{0,45}|(?:تمام|كده|خلاص|بس|حاضر|ماشي|اوك|ok)(?:\s+(?:كده|يا|باشا|هندسه|هندسة|باشمهندس|بشمهندس|ريس|تمام|خلاص))+[\s\p{P}\p{S}]*|[\s\p{P}\p{S}\p{Extended_Pictographic}]*)$/iu;
+P3.syn=text=>String(text).split(/\r?\n/).filter(l=>!l.trim()||P3.stamp.test(l)&&/^\s*\u200e?\[/.test(l)||!P3.HI.test(l)).map(l=>l
+ .replace(/(\d|[٠-٩])\s*½/g,'$1.5').replace(/½/g,'نص').replace(/¼/g,'ربع').replace(/(^|[\s:(])([\d٠-٩]{1,2})\s*[-\/\\]\s*([\d٠-٩]{1,2})(?=\s*(?:[-\/\\]\s*[\d٠-٩]{2,4})?(?:[\s):،,.]|$))/g,'$1$2/$3').replace(/([\d٠-٩]\/[\d٠-٩]{1,2})\s*[-\/\\]\s*([\d٠-٩]{2,4})/g,'$1/$2')
+ .replace(/(^|\s)(?:ال)?موافق[هة]?(?=\s)/g,'$1').replace(/(^|\s)(ل?يوم\s+)?الحد(?=[\s:(،,.]|$)/g,'$1$2الاحد').replace(/(^|\s)(?:الاربعا|الأربعا|لاربع|الربع|الاربعه)(?=[\s:(،,.]|$)/g,'$1الاربعاء').replace(/(^|\s)(?:التلاتاء|التلاته|الثلاثه|التلاتا)(?=[\s:(،,.]|$)/g,'$1الثلاثاء').replace(/(^|\s)(?:الخميث|الخميص)(?=[\s:(،,.]|$)/g,'$1الخميس')
+ .replace(/(?:ال)?(?:[أا]وفر|over)\s*-?\s*(?:تايم|time)/gi,'سهر').replace(/(^|\s)(?:وقت|شغل|ساعات)\s+[إا]ضافي[ةه]?(?=\s|:|$)/g,'$1سهر').replace(/(^|\s)(?:ال)?[إا]ضافي(?=\s|:|$)/g,'$1سهر')
+ .replace(/(^|\s)(?:ال)?(?:حظور|حضوور|حضورر)(?=\s|:|$)/g,'$1حضور').replace(/(^|\s)(?:اللي|الي)\s+(?:حضروا|حضرو|حضر|جم|جه|اشتغلوا|اشتغلو)(?=\s|:|$)/g,'$1حضور').replace(/(^|\s)(?:حضروا|حضرو)(?=\s|:|$)/g,'$1حضور')
+ .replace(/(^|\s)(?:ال)?(?:سهرر|سهررة|صهر|سحر)(?=\s|:|$)/g,'$1سهر').replace(/(^|\s)(?:اللي|الي)\s+(سهر\S*)/g,'$1$2').replace(/(^|\s)(?:كملوا|كملو)\s+سهر/g,'$1سهر')
+
+ .replace(/(يوم(?:ين)?)\s+و\s+(نصف?)(?=\s|$|[)،,.])/g,'$1 و$2').replace(/[✓✔✅☑👍]/gu,' ').replace(/(^|\s)(?:يوم\s+)?عادي(?=\s|$|[)،,.])/g,'$1من غير سهر').replace(/يوم\s+كامل(?=\s|$|[،,.)])/g,'يوم').replace(/نصف?\s+يومي[ةه]/g,'نص يوم').replace(/(^|\s)يومي[ةه]\s+(و\s?نصف?)(?=\s|$)/g,'$1يوم $2').replace(/(^|[^\d\/])1\/2\s*يوم/g,'$1نص يوم').replace(/(^|\s)نص\s+نهار/g,'$1نص يوم')).join('\n');
+/* the last day before «date» that has attendance → its workers («نفس ناس امبارح») */
+P3.lastCrew=function(date){
+ for(let k=1;k<=10;k++){const d=moveDay(date,-k),w=gridWeek(db,weekOf(d)),i=workdays.findIndex((_,j)=>moveDay(weekOf(d),j)===d);
+  const ids=(w?.docs.payroll.rows??[]).filter(r=>r['d'+i]>0&&r.workerId).map(r=>r.workerId);if(ids.length)return {date:d,who:crew(db,LEDGER).filter(p=>ids.includes(p.id))};}
+ return null;
+};
+/* nearest known names for an unknown one */
+P3.near=function(name,people){
+ const n=P3.normAr(name),nt=n.split(' ');
+ const score=w=>Math.max(...aliases(w).map(a=>{const x=P3.normAr(a),xt=x.split(' ');const hit=nt.filter(t=>xt.some(u=>u===t||t.length>2&&p3Lev(u,t)<=(t.length>3?2:1))).length;return hit*3+(xt[0]===nt[0]?2:0)-p3Lev(x,n)/6-Math.abs(xt.length-nt.length)*.3;}));
+ return people.map(w=>[score(w),w]).filter(x=>x[0]>1.2).sort((a,b)=>b[0]-a[0]).slice(0,4).map(x=>x[1]);
+};
+P3.dl=d=>P3.dn(d)+' '+fmtDay(d).slice(0,5);
+P3.planAsk=function(text,A={},Q=[]){
+ const people=crew(db,LEDGER).filter(w=>w.active),rows=[],notes=[],nm=l=>{const u=[...new Set(l)];return u.slice(0,6).join('، ')+(u.length>6?' و'+(u.length-6)+' كمان':'');};
+ const ask=q=>{if(!Q.some(x=>x.id===q.id))Q.push({must:true,...q,a:A[q.id]});return A[q.id];};
+ const near=b=>[[b,'النهارده'],[moveDay(b,-1),'امبارح'],[moveDay(b,-2),''],[moveDay(b,-3),'']].map(([d,l])=>[d,(l?l+' · ':'')+P3.dl(d)]);
+ P3.chatMsgs(P3.syn(text)).forEach((m,mi)=>{
+  const base=m.base||today();
+  for(const b of P3.blocks([{...m,text:P3.tidy(m.text,m.base,people,notes)}])){
+   const k0=mi+'|'+(b.date||''),known=()=>p3Parse(b.text,people,'att').filter(e=>e.workerId);
+   if(b.bad){
+    const di=workdays.indexOf((b.bad.match(/«(.+?)»/)||[])[1]),c=[-7,0,7].map(x=>moveDay(moveDay(weekOf(b.date),di),x)).sort((x,y)=>Math.abs(Date.parse(x)-Date.parse(b.date))-Math.abs(Date.parse(y)-Date.parse(b.date)));
+    const past=c.find(x=>x<=today())||c[0],a=ask({id:'bad|'+k0,t:'اليوم مش راكب على التاريخ: مكتوب «'+workdays[di]+'» و '+fmtDay(b.date).slice(0,5)+'. تقصد أنهي يوم؟',opts:[...new Set([past,b.date])].map(d=>[d,P3.dl(d)]),date:true});
+    if(a){b.date=a;b.bad='';}
+   }else if(!b.date||b.kind==='none'){
+    const kn=known();if(kn.length){
+     const who=nm(kn.map(e=>people.find(w=>w.id===e.workerId).name));
+     if(b.kind==='none'){const a=ask({id:'kind|'+mi,t:'الأسامي دي حضور ولا سهر؟',s:who,opts:[['att','حضور'],['both','حضور + سهر'],['ot','سهر بس']]});if(a){b.kind=a==='ot'?'ot':'att';b.both=a==='both';}}
+     if(!b.date){const a=ask({id:'day|'+mi,t:(b.kind==='ot'?'السهر':b.kind==='att'?'الحضور':'الكلام')+' ده بتاع أنهي يوم؟',s:who,opts:near(base),date:true});if(a)b.date=a;}
+    }}
+   if(b.kind==='none'||b.bad||!b.date){rows.push({blk:true,date:b.date,kind:b.kind,text:b.text.trim().split('\n').slice(0,3).join(' / '),flags:[b.bad||'مالقيتش فوق الكلام ده اليوم والتاريخ (زي «الحضور:» وتحتها «الاثنين 14/12») — مش هيتسجل'],include:false,decided:true,locked:true});continue;}
+   let okFut=false;
+   if(b.date>today()&&!(b.date===moveDay(today(),1)&&P3.dn(b.date)===workdays[6])){const a=ask({id:'fut|'+b.date,t:P3.dl(b.date)+' لسه ماجاش. تقصد إيه؟',opts:[...near(base).slice(0,2),['keep','أيوه، سجله من دلوقتي']],date:true});if(a==='keep')okFut=true;else if(a)b.date=a;}
+   const mode=['tr','cash','ot'].includes(b.kind)?b.kind:b.both?'both':'att',am=A['amt|'+k0];
+   for(const e of p3Parse(b.text,people,mode,b.ot,{ask:true,miss:am?Number(am):null,half:b.half})){
+    const r={...e,date:b.date,kind:b.kind,fix:b.fix,src:'paste',okFut,k0};
+    if(e.time&&e.noAmt){r.k0=k0+'|'+e.time;r.ot=Number(A['amt|'+r.k0]||50);}
+    /* «محمد أحمد حسني» starts with «محمد أحمد» but may be «محمد أحمد حسين»: never settle for the shorter name silently */
+    if(e.how==='part'){const x=P3.normAr(e.name),w0=people.find(w=>w.id===e.workerId),a0=aliases(w0).map(P3.normAr).filter(a=>x.startsWith(a+' ')).sort((p,q)=>q.length-p.length)[0];
+     if(a0&&(x.slice(a0.length).trim().split(' ').length>1||people.some(w=>w!==w0&&aliases(w).some(a=>P3.normAr(a).startsWith(a0+' ')||p3Lev(P3.normAr(a),x)<=2))))e.how='near2';}
+    const short=e.name.split(' ').length<=5&&e.name.length<=36;
+    if((!e.workerId||e.how==='near2')&&short){
+     const c=P3.near(e.name,people),g=e.workerId?people.find(w=>w.id===e.workerId):null,list=[...new Set([g,...c].filter(Boolean))].slice(0,4);
+     const pw=P3.pendOf(e.name);if(pw&&!('who|'+e.name in A))A['who|'+e.name]='later';
+     const a=ask({id:'who|'+e.name,t:'«'+e.name+'» ده مين؟',s:P3.dl(b.date),opts:[...list.map(w=>[w.id,w.name]),['later','⏳ جديد، هسجله بعدين'],['skip','تجاهله']],isNew:e.name,learn:true});
+     if(a==='skip')continue;if(a==='later'){r.later=true;r.workerId='';notes.push('⏳ «'+e.name+'» مش هيضيع: حضور '+P3.dl(b.date)+' محفوظ، وهيفضل في الرئيسية لحد ما تسجله.');}else if(a&&people.some(w=>w.id===a)){r.workerId=a;r.how='hand';}else if(e.how==='near2'){r.workerId='';}
+    }
+    if(e.half){const a=A['half|'+r.k0];if(a==='ot'){r.att=100;r.ot+=e.half;r.attSet=false;r.otx=true;}}
+    rows.push(r);
+   }
+  }
+ });
+ const list=P3.mergeRows(rows);
+ for(const r of list)if(!r.blk){
+  P3.check(r);
+  if((r.flags||[]).some(f=>/سهر من غير حضور/.test(f))){const a=A['base|'+r.date];
+   if(a==='yes'){r.kinds.add('att');r.att=100;r.attSet=false;r.flags=[];P3.check(r);}else if(a==='no'){r.okOt=true;r.flags=[];P3.check(r);}}
+ }
+ for(const r of list)if(r.later){r.decided=true;r.include=false;}
+ const live=list.filter(r=>!r.blk&&!r.locked&&(r.workerId||r.later)),pn=r=>people.find(w=>w.id===r.workerId)?.name||r.name,by=(f,key)=>{const m=new Map();for(const r of live.filter(f)){const k=key(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r);}return m;};
+ for(const [k,l] of by(r=>r.half,r=>r.k0))ask({id:'half|'+k,t:'مكتوب «نص يوم» في حضور '+P3.dl(l[0].date)+'. تقصد إيه؟',s:nm(l.map(pn)),opts:[['ot','يوم كامل + سهر نص يوم'],['att','اشتغلوا نص يوم بس']]});
+ for(const [k,l] of by(r=>r.noAmt,r=>r.k0)){const tm=[...new Set(l.map(r=>r.time).filter(Boolean))];ask({id:'amt|'+k,t:'سهر '+P3.dl(l[0].date)+' محسوب كام؟',s:nm(l.map(pn))+(tm.length?' · مكتوب «'+tm.join('»، «')+'»':''),opts:P3.AMTS,num:true});}
+ for(const [d,l] of by(r=>r.okOt||(r.flags||[]).some(f=>/سهر من غير حضور/.test(f))||A['base|'+r.date]&&!r.kinds.has('x')&&r.baseQ,r=>r.date))ask({id:'base|'+d,t:'الناس دي مكتوب لها سهر '+P3.dl(d)+' بس، وحضورهم مش متسجل. حضروا اليوم الأساسي كمان؟',s:nm(l.map(pn)),opts:[['yes','أيوه: يوم + السهر'],['no','لأ، سهر بس']]});
+ for(const r of live){const n=(r.att||0)+(r.ot||0),id='big|'+r.date+'|'+r.workerId;if((r.flags||[]).some(f=>/^رقم كبير/.test(f))||A[id]){
+   const a=ask({id,t:pn(r)+' مكتوب له '+n/100+' يوم في '+P3.dl(r.date)+'. صح كده؟',opts:[[String(n),'أيوه، '+n/100],['100','يوم'],['150','يوم ونص'],['200','يومين']],num:true});
+   if(a){const v=Number(a);r.att=Math.min(v,100);r.ot=Math.max(0,v-100);r.attSet=true;r.flags=r.flags.filter(f=>!/^رقم كبير/.test(f));P3.check(r);}}}
+ for(const [d,l] of by(r=>r.unk||A['unk|'+r.date],r=>r.date)){const w=l.filter(r=>r.unk);if(!w.length)continue;const a=ask({id:'unk|'+d,t:'فلوس '+P3.dl(d)+' دي إيه؟',s:w.map(r=>pn(r)+' '+payStr(r.unk)).join('، '),opts:[['tr','مواصلات'],['cash','عجز'],['no','تجاهلها']]});
+  if(a)for(const r of w){if(a==='tr')r.tr+=r.unk;if(a==='cash')r.cash+=r.unk;r.unk=0;r.flags=r.flags.filter(f=>!/من غير نوع/.test(f));P3.check(r);if(!r.attU&&!r.otU&&!r.tr&&!r.cash)r.include=false;}}
+ for(const [d,l] of by(r=>(r.flags||[]).some(f=>/مقفول/.test(f)),r=>r.ws)){const a=ask({id:'closed|'+d,t:'كشف أسبوع '+fmtDay(d)+' مقفول، فمش هينفع يتسجل فيه غير لما تفتحه.',s:nm(l.map(pn)),opts:[['skip','تجاهل السطور دي']]});if(a)for(const r of l){r.include=false;r.decided=true;}}
+ /* already in the sheet with another number: optional, nothing changes unless he picks it */
+ const diff=list.filter(r=>r.dupDiff),dm=new Map();for(const r of diff){if(!dm.has(r.date))dm.set(r.date,[]);dm.get(r.date).push(r);}
+ for(const [d,l] of dm){const a=ask({id:'chg|'+d,must:false,t:P3.dl(d)+' متسجل قبل كده بأرقام غير المكتوبة. أغيّرها؟',s:l.map(r=>pn(r)+': متسجل '+r.dupDiff.old/100+' والمكتوب '+r.dupDiff.now/100).join('، '),opts:[['keep','سيب المتسجل'],['new','خلّيها زي المكتوب']]});
+  if(a==='new')for(const r of l){r.fix=true;if(r.kinds.has('att'))r.kinds.add('ot');r.dup='';r.locked=false;r.flags=[];P3.check(r);}}
+ P3.notes=notes;
+ return list;
+};
+/* ---------- the cards ---------- */
+P3.askHtml=function(Q,notes){
+ const e=esc,open=Q.filter(q=>q.a==null),done=Q.filter(q=>q.a!=null);
+ const lab=q=>q.opts.find(o=>o[0]===q.a)?.[1]||(q.date&&dayValid(q.a)?P3.dl(q.a):Number(q.a)/100+' يوم');
+ return (notes?.length?'<div class="p3-qn">'+notes.map(x=>'ℹ '+e(x)).join('<br>')+'</div>':'')+
+ (open.length?'<div class="p3-qs">'+open.map(q=>'<div class="p3-q'+(q.must?'':' opt')+'"><b>'+(q.must?'❓ ':'')+e(q.t)+'</b>'+(q.s?'<small>'+e(q.s)+'</small>':'')+'<div class="p3-qo">'+q.opts.map(([v,l])=>'<button type="button" data-p3a="'+e(q.id)+'" data-v="'+e(v)+'">'+e(l)+'</button>').join('')+
+  (q.num?'<span><input inputmode="decimal" dir="ltr" placeholder="رقم تاني" aria-label="رقم تاني" data-p3i="'+e(q.id)+'"><button type="button" data-p3a="'+e(q.id)+'" data-num="1">تمام</button></span>':'')+
+  (q.date?'<span><input type="date" aria-label="يوم تاني" data-p3i="'+e(q.id)+'"><button type="button" data-p3a="'+e(q.id)+'" data-date="1">تمام</button></span>':'')+
+  (q.isNew?'<button type="button" class="p3-neww" data-p3newq="'+e(q.isNew)+'">➕ صنايعي جديد</button>':'')+'</div></div>').join('')+'</div>':'')+
+ (done.length?'<div class="p3-qd">'+done.map(q=>'<span>✓ '+e(q.id.startsWith('who|')?'«'+q.isNew+'» = ':q.id.startsWith('amt|')?'السهر = ':'')+e(lab(q))+' <button type="button" data-p3a="'+e(q.id)+'" data-undo="1">تغيير</button></span>').join('')+'</div>':'');
+};
+P3.replan=function(){const d=p3Draft;d.q=[];d.rows=P3.plan(d.text,d.source,d.ans,d.q);
+ for(const x of d.edits){const r=d.rows.find(r=>!r.blk&&r.date+'|'+r.text===x.k);if(r)P3.setField(r,x.f,x.v,x.c);}
+ d.notes=d.source==='ai'?[]:P3.notes||[];p3PaintPreview();};
+p3Preview=function(){const text=$('p3-text').value,source=$('p3-src').value,same=p3Draft&&p3Draft.text===text&&p3Draft.source===source;p3Draft={source,text,ans:same?p3Draft.ans:{},edits:same?p3Draft.edits:[],q:[],rows:[]};P3.replan();};
+{
+ const setTimeoutPaint=p3PaintPreview;
+ P3.wrapPaint=()=>{const base=p3PaintPreview;p3PaintPreview=function(){base();const box=$('p3-preview'),d=p3Draft;if(!box||!d?.q)return;
+  const sc=box.closest('dialog')?.scrollTop;box.insertAdjacentHTML('afterbegin',P3.askHtml(d.q,d.notes));
+  const open=d.q.filter(q=>q.must&&q.a==null).length,ok=$('p3-ok');
+  if(open){if(ok)ok.disabled=true;}
+  else if(ok&&ok.disabled&&d.rows.some(r=>r.later)&&!d.rows.some(r=>!r.decided))ok.disabled=false;
+  if(open);else if(d.q.length&&ok&&!ok.disabled)box.querySelector('.p3-qd')?.insertAdjacentHTML('beforeend','<b class="p3-qok">كله واضح — راجع ودوس «اعتماد»</b>');
+  if(sc!=null)box.closest('dialog').scrollTop=sc;};};
+}
+document.addEventListener('click',e=>{
+ const n=e.target.closest('[data-p3newq]');if(n&&p3Draft){e.preventDefault();e.stopImmediatePropagation();const i=p3Draft.rows.findIndex(r=>!r.blk&&!r.workerId&&r.name===n.dataset.p3newq);if(i<0)return;
+  const b=document.createElement('button');b.dataset.p3new=i;b.hidden=true;b.type='button';document.body.appendChild(b);b.click();b.remove();const cnt=crew(db,LEDGER).length;$('dialog').addEventListener('close',()=>setTimeout(()=>{if(!p3Draft)return;if(crew(db,LEDGER).length===cnt)p3Draft.ans['who|'+n.dataset.p3newq]='later';P3.replan();},0),{once:true});return;}
+ const b=e.target.closest('[data-p3a]');if(!b||!p3Draft)return;e.preventDefault();e.stopImmediatePropagation();
+ const id=b.dataset.p3a;let v=b.dataset.v;
+ if(b.dataset.undo){p3Draft.ans[id]=null;P3.replan();return;}
+ if(b.dataset.num||b.dataset.date){const i=b.parentElement.querySelector('input');if(b.dataset.num){const u=parseUnits(i.value.trim());if(!u||u>500){i.focus();i.style.borderColor='#a12d32';return;}v=String(u);}else{v=i.value;if(!dayValid(v)){i.focus();return;}}}
+ p3Draft.ans[id]=v;P3.replan();
+},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.dataset?.p3i)return;e.preventDefault();e.stopImmediatePropagation();e.target.parentElement.querySelector('button').click();},true);
+document.head.insertAdjacentHTML('beforeend','<style>.p3-qs{display:grid;gap:.6rem;margin:.6rem 0}.p3-q{background:#fff8e6;border:2px solid #e7b93c;border-radius:12px;padding:.7rem .9rem;display:grid;gap:.45rem;color:#3b2c00}.p3-q.opt{background:#f4f8fb;border:1px solid #b9cbd8;color:#172a43}.p3-q small{color:#5d5130}.p3-q.opt small{color:#4b6072}.p3-qo{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.p3-qo button{background:#fff;border:1.5px solid #18566f;color:#113244;border-radius:999px;padding:.35rem 1rem;font-weight:700}.p3-qo button:hover{background:#18566f;color:#fff}.p3-qo span{display:inline-flex;gap:.3rem;align-items:center}.p3-qo input{width:6.5rem;min-height:0;padding:.35rem .5rem}.p3-qo input[type=date]{width:9.5rem}.p3-qd{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;color:#1f6b45;margin:.4rem 0;font-size:.92rem}.p3-qd button{padding:.05rem .5rem;min-height:0;font-size:.78rem}.p3-qok{flex-basis:100%}.p3-qn{background:#eef4fb;border-radius:10px;padding:.45rem .8rem;color:#21456b;margin:.5rem 0}</style>');
+P3.wrapPaint();
+/* ===== 3.52: صنايعي جديد مستني التسجيل (طلب طه 28-12-2026) =====
+   اسم مش في الدليل ومااتسجلش وقت القراية ← db.pendingWorkers (اختياري) = [{id,name,at,days:[{date,att,ot,tr,cash,imp}]}] (الأيام بالـ1/100 والفلوس بالقروش).
+   بيطلع في «محتاج منك» وفوق كشف المرتبات. لما يتسجل، حضوره كله بينزل في الكشف لوحده. */
+P3.pend=(d=db)=>Array.isArray(d.pendingWorkers)?d.pendingWorkers:[];
+P3.pendOf=name=>P3.pend().find(p=>P3.normAr(p.name)===P3.normAr(name));
+P3.pendTxt=p=>p.days.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>P3.dl(x.date)+': '+([x.att?x.att/100+' يوم':'',x.ot?'سهر '+x.ot/100:'',x.tr?'مواصلات '+payStr(x.tr):'',x.cash?'عجز '+payStr(x.cash):''].filter(Boolean).join(' + ')||'—')).join(' · ');
+/* keep the «later» names of an import; the same day again replaces, never adds */
+P3.pendSave=function(next,rows,imp){
+ const list=next.pendingWorkers=structuredClone(P3.pend(next)),by=new Map();
+ for(const r of rows){const k=P3.normAr(r.name)+'|'+r.date,o=by.get(k);if(!o)by.set(k,{name:r.name,date:r.date,att:r.attU||0,ot:r.otU||0,tr:r.tr||0,cash:r.cash||0});else{o.att=Math.max(o.att,r.attU||0);o.ot+=r.otU||0;o.tr+=r.tr||0;o.cash+=r.cash||0;}}
+ for(const {name,...x} of by.values()){let p=list.find(p=>P3.normAr(p.name)===P3.normAr(name));if(!p)list.push(p={id:uid(),name,at:ts(),days:[]});
+  const o=p.days.find(d=>d.date===x.date);if(o){for(const k of ['att','ot','tr','cash'])if(x[k])o[k]=x[k];o.imp=imp;}else p.days.push({...x,imp});}
+ return by.size;
+};
+/* the name is known now → write his saved days */
+P3.pendApply=function(pid,wid){
+ const p=P3.pend().find(x=>x.id===pid),w=crew(db,LEDGER).find(x=>x.id===wid);if(!p||!w)return;
+ const next=structuredClone(db),pick=[],keep=[],why=[],notes=[];
+ for(const x of p.days){
+  const r={date:x.date,workerId:wid,name:p.name,text:p.name,att:x.att,ot:x.ot,tr:x.tr,cash:x.cash,unk:0,flags:[],attSet:true,src:'paste',okOt:true,okFut:true,otx:true,how:'hand',moneyOnly:!x.att&&!x.ot,kind:x.att?'att':x.ot?'ot':'money',kinds:new Set([x.att?'att':'',x.ot?'ot':''].filter(Boolean))};
+  P3.check(r);
+  if(r.include)pick.push(r);else if(r.dup)why.push(P3.dl(x.date)+': '+r.dup);else{keep.push(x);why.push(P3.dl(x.date)+': '+r.flags.join('، '));}
+ }
+ if(pick.length){const res=P3.applyRows(next,pick,'paste',notes);if(typeof res==='string'){alert(res);return;}}
+ const nw=next.workers.find(x=>x.id===wid);if(p.name.includes(' ')&&!next.workers.some(x=>aliases(x).includes(cleanName(p.name))))nw.aliases=[nw.aliases,p.name].filter(Boolean).join('، ');
+ next.pendingWorkers=P3.pend(next).flatMap(x=>x.id!==pid?[x]:keep.length?[{...x,days:keep}]:[]);
+ if(!commit(next,false,'حضور '+w.name+' اللي كان مستني التسجيل نزل في الكشف ('+pick.length+' يوم)'))return;
+ render();$('notice').textContent='✓ «'+w.name+'»: نزل له '+pick.length+' يوم في الكشف.'+([...why,...notes].length?' ⚠ '+[...why,...notes].join(' · '):'');
+ if(keep.length)alert('الأيام دي مانزلتش ولسه محفوظة لـ'+w.name+':\n'+why.join('\n'));
+};
+P3.pendNew=function(pid){
+ const p=P3.pend().find(x=>x.id===pid);if(!p)return;const before=new Set(crew(db,LEDGER).map(w=>w.id));
+ workerForm(null);const f=$('form');f.querySelector('[name="name"]').value=p.name;f.querySelector('[name="aliases"]').value=p.name;setTimeout(()=>f.querySelector('[name="role"]')?.focus(),30);
+ $('dialog').addEventListener('close',()=>{const fresh=crew(db,LEDGER).filter(w=>!before.has(w.id));if(fresh.length===1)P3.pendApply(pid,fresh[0].id);},{once:true});
+};
+P3.pendOld=function(pid){
+ const p=P3.pend().find(x=>x.id===pid);if(!p)return;const people=crew(db,LEDGER).filter(w=>w.active).sort((a,b)=>a.name.localeCompare(b.name,'ar')),near=P3.near(p.name,people);
+ p3Dialog('«'+esc(p.name)+'» ده مين؟','<p class="muted">'+esc(P3.pendTxt(p))+'</p><label>الصنايعي<select name="w"><option value="">— اختار —</option>'+[...near,...people.filter(w=>!near.includes(w))].map(w=>'<option value="'+w.id+'">'+esc(w.name)+'</option>').join('')+'</select></label>',{ok:'نزّل حضوره عليه',onOk:d=>{const v=d.querySelector('[name=w]').value;if(!v)return 'اختار الصنايعي.';setTimeout(()=>P3.pendApply(pid,v),0);}});
+};
+P3.pendBtns=p=>button('سجّله','pendNew',p.id)+button('ده صنايعي موجود','pendOld',p.id)+button('امسحه','pendDel',p.id);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action^="pend"]');if(!b||!['pendNew','pendOld','pendDel'].includes(b.dataset.action))return;e.preventDefault();e.stopImmediatePropagation();const id=b.dataset.id;
+ if(b.dataset.action!=='pendDel'){P3[b.dataset.action](id);return;}
+ const p=P3.pend().find(x=>x.id===id);if(!p||!confirm('تمسح «'+p.name+'» وحضوره المحفوظ؟\n'+P3.pendTxt(p)))return;
+ const next=structuredClone(db);next.pendingWorkers=P3.pend(next).filter(x=>x.id!==id);if(commit(next,false,'مسح صنايعي مستني التسجيل: '+p.name))render();
+},true);
+{
+ const base=todayItems;
+ todayItems=function(){return [...P3.pend().map(p=>({tone:'warn',text:'👷 صنايعي جديد مستني التسجيل: «'+p.name+'» — '+P3.pendTxt(p),btn:'<span class="pend-b">'+P3.pendBtns(p)+'</span>'})),...base()];};
+ const r0=render;render=function(){r0.apply(this,arguments);
+  const g=topTab==='weekly'&&weekCategory==='payroll'&&document.querySelector('.p3-toolbar');if(!g||document.querySelector('.pend-bar'))return;
+  const l=P3.pend().filter(p=>p.days.some(x=>weekOf(x.date)===weekSelected));if(l.length)g.insertAdjacentHTML('beforebegin','<div class="pend-bar"><b>👷 صنايعية لسه مش متسجلين، وحضورهم محفوظ ومش محسوب في الكشف:</b>'+l.map(p=>'<div><span><b>'+esc(p.name)+'</b> — '+esc(P3.pendTxt(p))+'</span><span class="pend-b">'+P3.pendBtns(p)+'</span></div>').join('')+'</div>');
+ };
+ const w0=p3Warnings;p3Warnings=function(w){return [...P3.pend().filter(p=>p.days.some(x=>weekOf(x.date)===w.start)).map(p=>'«'+p.name+'» لسه مش متسجل صنايعي، وحضوره مش محسوب في الكشف: '+P3.pendTxt(p)),...w0(w)];};
+}
+document.head.insertAdjacentHTML('beforeend','<style>.pend-b{display:inline-flex;gap:.35rem;flex-wrap:wrap}.pend-bar{background:#fff8e6;color:#3b2c00;border:2px solid #e7b93c;border-radius:12px;padding:.6rem .9rem;margin-bottom:.6rem;display:grid;gap:.4rem}.pend-bar>div{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:center}</style>');
 /* 2) «📋 مراجعة»: pick a kind and days → sheet → WhatsApp text or PDF */
 P3.revText=function(secs,from,to){
  return 'مراجعة '+(from===to?P3.dn(from)+' '+fmtDay(from).slice(0,5):'من '+fmtDay(from).slice(0,5)+' لـ '+fmtDay(to).slice(0,5))+'\n\n'+
@@ -6634,16 +6875,19 @@ document.addEventListener('click',e=>{
  else if(a==='p3Uncarry')p3Uncarry();
  else if(a==='folder'){void P3.folderUrl().then(u=>{if(u)window.open(u,'_blank','noopener');else alert('افتح '+P3.where()+'.');});}
 },true);
+P3.setField=function(r,f,v,c){
+ if(f==='include'){r.include=c;if(c)r.decided=true;}
+ else if(f==='skip'){r.decided=c;r.include=false;}
+ else if(f==='workerId'){r.workerId=v;r.how='hand';r.flags=(r.flags||[]).filter(x=>!/عنوان/.test(x));r.dup='';r.locked=false;if(v){P3.check(r);}else{r.include=false;r.decided=false;}}
+ else if(f==='value'){const u=parseUnits(v);if(u!==null&&u>=0){if(r.attU&&r.otU){r.otU=Math.max(0,u-r.attU);}else if(r.otU)r.otU=u;else r.attU=u;}else 0;}
+ else if(f==='unk'){if(v==='tr')r.tr+=r.unk;else if(v==='cash')r.cash+=r.unk;if(v){r.unk=0;r.flags=r.flags.filter(x=>!/من غير نوع/.test(x));if(!r.flags.length&&!r.dup){r.include=true;r.decided=true;}else if(v==='no')r.decided=true;}}
+};
 document.addEventListener('change',e=>{
  const t=e.target;
  if(t.id==='p3-absent'&&p3Draft){p3Draft.absent=t.checked;return;}
  if(t.dataset?.p3n===undefined||!p3Draft)return;
  const r=p3Draft.rows[Number(t.dataset.p3n)],f=t.dataset.f;if(!r)return;
- if(f==='include'){r.include=t.checked;if(t.checked)r.decided=true;}
- else if(f==='skip'){r.decided=t.checked;r.include=false;}
- else if(f==='workerId'){r.workerId=t.value;r.how='hand';r.flags=(r.flags||[]).filter(x=>!/عنوان/.test(x));r.dup='';r.locked=false;if(t.value){P3.check(r);}else{r.include=false;r.decided=false;}}
- else if(f==='value'){const u=parseUnits(t.value);if(u!==null&&u>=0){if(r.attU&&r.otU){r.otU=Math.max(0,u-r.attU);}else if(r.otU)r.otU=u;else r.attU=u;}else t.value=P3.rowValue(r)/100;}
- else if(f==='unk'){if(t.value==='tr')r.tr+=r.unk;else if(t.value==='cash')r.cash+=r.unk;if(t.value){r.unk=0;r.flags=r.flags.filter(x=>!/من غير نوع/.test(x));if(!r.flags.length&&!r.dup){r.include=true;r.decided=true;}else if(t.value==='no')r.decided=true;}}
+ (p3Draft.edits??=[]).push({k:r.date+'|'+r.text,f,v:t.value,c:t.checked});P3.setField(r,f,t.value,t.checked);
  p3PaintPreview();
 },true);
 
