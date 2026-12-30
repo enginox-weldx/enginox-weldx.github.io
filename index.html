@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.57 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.58 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.57</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.58</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف بتتسجّل من «+» في عمود السلف في كشف المرتبات: تختار «تتخصم كاملة من قبض الأسبوع ده» أو «قسط كل أسبوع» (وموجودة برضه في دليل الصنايعية «سلفة بالتقسيط»). كشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -7994,7 +7994,7 @@ EX.calc=x=>{
  const day=Math.round(units*(x.day??0)/100),ot=Math.round(hours*(x.hour??0)/100);
  return {units,hours,day,ot,items,total:day+ot+items};
 };
-EX.ref=x=>{const c=EX.calc(x);return x.kind==='car'?[c.units?c.units/100+' يوم':'',c.hours?c.hours/100+' ساعة سهر':''].filter(Boolean).join(' + '):'';};
+EX.ref=x=>{const c=EX.calc(x);return x.kind==='car'?[c.units?c.units/100+' يوم':'',c.hours?c.hours/100+' سهرة':''].filter(Boolean).join(' + '):'';};
 EX.note=x=>(x.items??[]).map(i=>i.t+' '+payStr(i.a)).join('، ');
 /* people of this week = active ones + anyone who already has a row in it */
 EX.list=w=>{
@@ -8026,9 +8026,9 @@ EX.edit=function(who){
  const row=EX.row(w,who),old=row?.exp??{},car=p.kind==='car',m=v=>v?String(v/100):'';
  const line=(i={})=>'<div class="ex-line"><input name="ext" value="'+esc(i.t??'')+'" placeholder="'+(car?'بنزين، كارتة…':'مواصلات، أكل…')+'" aria-label="البيان"><input name="exa" inputmode="decimal" dir="ltr" value="'+m(i.a)+'" placeholder="المبلغ" aria-label="المبلغ"><button type="button" class="ex-x" aria-label="شيل السطر">×</button></div>';
  const items=old.items??[],blank=Math.max(car?1:3-items.length,1);
- const body=(car?'<table class="p3-list ex-days"><thead><tr><th>اليوم</th><th>حضرت</th><th>ساعات سهر</th></tr></thead><tbody>'+
-   workdays.map((d,i)=>{const v=old.days?.[i]??0,o=[[0,'—'],[50,'نص يوم'],[100,'✓ يوم'],[150,'يوم ونص'],[200,'يومين']];return '<tr><th>'+d+' <small class="muted">'+esc(fmtDay(moveDay(w.start,i)).split('/').slice(0,2).join('/'))+'</small></th><td><select name="exd'+i+'" aria-label="حضور '+d+'">'+o.map(([a,b])=>'<option value="'+a+'"'+(a===v?' selected':'')+'>'+b+'</option>').join('')+'</select></td><td><input name="exo'+i+'" inputmode="decimal" dir="ltr" value="'+m(old.ot?.[i])+'" placeholder="0" aria-label="سهر '+d+'"></td></tr>';}).join('')+'</tbody></table>'+
-   '<details class="ex-job"><summary>السعر الأسبوع ده: اليوم '+m(old.day??p.day)+' · الساعة '+m(old.hour??p.hour)+'</summary><div class="p3-two"><label>اليوم بكام<input name="exday" inputmode="decimal" dir="ltr" value="'+m(old.day??p.day)+'"></label><label>ساعة السهر بكام<input name="exhour" inputmode="decimal" dir="ltr" value="'+m(old.hour??p.hour)+'"></label></div></details><p class="muted ex-sub">مصاريف تانية على العربية</p>':'')+
+ const body=(car?'<table class="p3-list ex-days"><thead><tr><th>اليوم</th><th>حضرت</th><th>سهرة</th></tr></thead><tbody>'+
+   workdays.map((d,i)=>{const v=old.days?.[i]??0,o=[[0,'—'],[50,'نص يوم'],[100,'✓ يوم'],[150,'يوم ونص'],[200,'يومين']];return '<tr><th>'+d+' <small class="muted">'+esc(fmtDay(moveDay(w.start,i)).split('/').slice(0,2).join('/'))+'</small></th><td><select name="exd'+i+'" aria-label="حضور '+d+'">'+o.map(([a,b])=>'<option value="'+a+'"'+(a===v?' selected':'')+'>'+b+'</option>').join('')+'</select></td><td><select name="exo'+i+'" aria-label="سهرة '+d+'">'+EX.nights(old.ot?.[i]??0)+'</select></td></tr>';}).join('')+'</tbody></table>'+
+   '<p class="muted ex-sub">اليوم '+payStr(old.day??p.day)+' · السهرة '+payStr(old.hour??p.hour)+'. تتغير من زرار «الأسعار».</p><input type="hidden" name="exday" value="'+m(old.day??p.day)+'"><input type="hidden" name="exhour" value="'+m(old.hour??p.hour)+'"><p class="muted ex-sub">مصاريف تانية على العربية</p>':'')+
   '<div id="ex-lines">'+items.map(line).join('')+line().repeat(blank)+'</div><button type="button" id="ex-add">＋ سطر</button>'+
   '<details class="ex-job"'+(row?.job?' open':'')+'><summary>ربط بشغلانة</summary><select aria-label="الشغلانة"  name="exjob">'+jobOptions(activeCompany).map(([v,l])=>'<option value="'+esc(v)+'"'+(v===(row?.job??'')?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></details><p class="ex-total" id="ex-total" aria-live="polite"></p>';
  const read=d=>{
@@ -8037,8 +8037,8 @@ EX.edit=function(who){
   for(const l of d.querySelectorAll('.ex-line')){const t=l.querySelector('[name=ext]').value.trim(),a=val(l.querySelector('[name=exa]'),t||'المبلغ');if(a)x.items.push({t:t||'مصروف',a});else if(t)bad||='اكتب مبلغ «'+t+'».';}
   if(car){
    x.day=val(d.querySelector('[name=exday]'),'سعر اليوم');x.hour=val(d.querySelector('[name=exhour]'),'سعر الساعة');
-   x.days=workdays.map((_,i)=>Number(d.querySelector('[name=exd'+i+']').value));x.ot=workdays.map((n,i)=>val(d.querySelector('[name=exo'+i+']'),'سهر '+n));
-   if(x.days.some(Boolean)&&!x.day)bad||='اكتب سعر اليوم.';if(x.ot.some(Boolean)&&!x.hour)bad||='اكتب سعر ساعة السهر.';
+   x.days=workdays.map((_,i)=>Number(d.querySelector('[name=exd'+i+']').value));x.ot=workdays.map((_,i)=>Number(d.querySelector('[name=exo'+i+']').value));
+   if(x.days.some(Boolean)&&!x.day)bad||='اكتب سعر اليوم.';if(x.ot.some(Boolean)&&!x.hour)bad||='اكتب سعر السهرة من زرار «الأسعار».';
   }
   return {x,bad};
  };
@@ -8047,7 +8047,7 @@ EX.edit=function(who){
   const err=EX.save(p,x,d.querySelector('[name=exjob]').value);if(err)return err;
   render();$('notice').textContent='اتحفظت '+EX.label(p)+' ('+fmt(EX.calc(x).total)+') في المصاريف العمومية.';
  }});
- const upd=()=>{const {x}=read(d),c=EX.calc(x);$('ex-total').innerHTML=(car?c.units/100+' يوم = '+payStr(c.day)+' · '+c.hours/100+' ساعة سهر = '+payStr(c.ot)+(c.items?' · تانية = '+payStr(c.items):'')+'<br>':'')+'الإجمالي: <b>'+fmt(c.total)+'</b>';};
+ const upd=()=>{const {x}=read(d),c=EX.calc(x);$('ex-total').innerHTML=(car?c.units/100+' يوم = '+payStr(c.day)+' · '+c.hours/100+' سهرة = '+payStr(c.ot)+(c.items?' · تانية = '+payStr(c.items):'')+'<br>':'')+'الإجمالي: <b>'+fmt(c.total)+'</b>';};
  d.addEventListener('input',upd);d.addEventListener('change',upd);
  d.addEventListener('click',e=>{if(e.target.id==='ex-add'){$('ex-lines').insertAdjacentHTML('beforeend',line());$('ex-lines').lastElementChild.querySelector('input').focus();}
   if(e.target.classList.contains('ex-x')){e.target.closest('.ex-line').remove();upd();}});
@@ -8059,7 +8059,7 @@ EX.person=function(id){
  const p=id?EX.people().find(x=>x.id===id):null;if(id&&!p)return;
  const m=v=>v?String(v/100):'';
  const d=p3Dialog(p?'⚙ '+esc(p.name):'＋ شخص أو عربية','<label>الاسم<input name="pn" value="'+esc(p?.name??'')+'"></label><label>النوع<select name="pk"><option value="person">شخص (مصاريف بالبند)</option><option value="car"'+(p?.kind==='car'?' selected':'')+'>عربية (باليوم والسهر)</option></select></label>'+
-  '<div class="p3-two" id="ex-rates"><label>اليوم بكام<input name="pd" inputmode="decimal" dir="ltr" value="'+m(p?.day)+'"></label><label>ساعة السهر بكام<input name="ph" inputmode="decimal" dir="ltr" value="'+m(p?.hour)+'"></label></div>'+
+  '<div class="p3-two" id="ex-rates"><label>اليوم بكام<input name="pd" inputmode="decimal" dir="ltr" value="'+m(p?.day)+'"></label><label>السهرة بكام<input name="ph" inputmode="decimal" dir="ltr" value="'+m(p?.hour)+'"></label></div>'+
   (p?'<label class="p3-radio"><input type="checkbox" name="pa"'+(p.active?' checked':'')+'> بيظهر كل أسبوع</label><p class="muted">السعر الجديد بيمشي على الأسابيع الجاية. أسبوع متسجل بيفضل بسعره.</p>':''),{onOk:d=>{
   const q=n=>d.querySelector('[name='+n+']'),name=q('pn').value.trim(),kind=q('pk').value,day=p3Num(d,'pd'),hour=p3Num(d,'ph');
   if(!name)return 'اكتب الاسم.';if(kind==='car'&&!day)return 'اكتب سعر اليوم.';if(day===null||hour===null)return 'راجع الأسعار.';
@@ -8085,7 +8085,7 @@ EX.page=function(w){
    const r=EX.row(w,p.id),l=r?P3.left('general',r):0,man=closed?[]:EX.manual(w,p),info=r?[r.ref,r.note].filter(Boolean).join(' · '):'';
    return ['<b>'+esc(p.name)+'</b>'+(info?'<small class="muted ex-info" title="'+esc(info)+'">'+esc(info)+'</small>':'')+(man.length?'<small class="ex-warn">⚠ مكتوب في العمومية بإيدك: '+man.map(x=>payStr(x.amount)).join('، ')+'</small>':''),
     r?'<b>'+payStr(r.amount)+'</b>'+(l>0?(l<r.amount?'<small class="muted ex-info">باقي '+payStr(l)+'</small>':''):' <span class="p3-paid">✓ اتصرف</span>'):'—',
-    (closed?'':act('edit',p.id,r?'تعديل':'اكتب',r?'':'primary'))+(r?act('slip',r.id,'سركي'):'')];
+    (closed?'':act('edit',p.id,r?'تعديل':'اكتب',r?'':'primary'))+(r?act('slip',r.id,'سركي'):'')+(p.kind==='car'?EX.priceBtn(w,p):'')];
   }))+'<div class="ex-foot"><button type="button" class="p3-rb" data-ex="add">＋ شخص أو عربية</button>'+off.map(p=>act('gear',p.id,esc(p.name)+' (موقوف)')).join('')+'</div></section>';
  const h=$('app').querySelector('.p3-title h1');if(h)h.firstChild.textContent='مصاريف الأشخاص ';$('app').querySelector('.p3-title small')?.remove();$('app').querySelector('.p3-allbar')?.remove();
 };
@@ -8107,7 +8107,7 @@ EX.payOpen=function(){
 EX.slipParts=function(r){
  const x=r.exp,c=EX.calc(x),lines=[];
  if(c.day)lines.push(['حضور العربية',c.units/100+' يوم × '+payStr(x.day),c.day]);
- if(c.ot)lines.push(['سهر',c.hours/100+' ساعة × '+payStr(x.hour),c.ot]);
+ if(c.ot)lines.push(['سهر',c.hours/100+' سهرة × '+payStr(x.hour),c.ot]);
  for(const i of x.items??[])lines.push([i.t,'',i.a]);
  const n=x.kind==='car'?7:9,parts=[];for(let i=0;i<lines.length;i+=n)parts.push(lines.slice(i,i+n));
  return parts.map((l,i)=>({r,lines:l,i,n:parts.length}));
@@ -8119,7 +8119,7 @@ EX.paintSlip=function(g,X,Y,W,H,w,{r,lines,i,n}){
  g.save();g.setLineDash([10,8]);g.strokeStyle='#9aa9b8';g.lineWidth=2;g.strokeRect(X+6,Y+6,W-12,H-12);g.restore();
  const R=X+W-30,L=X+30;let y=Y+36;
  txt('إنجينوكس + ويلدكس · سركي المصاريف'+(n>1?' ('+(i+1)+' من '+n+')':''),R,y,{size:18,color:'#21578f',bold:true});txt(fmtDay(w.start)+' – '+fmtDay(moveDay(w.start,6)),L,y,{size:17,align:'left',color:'#415570'});
- y+=38;txt(x.name,R,y,{size:28,bold:true});if(x.kind==='car')txt('اليوم '+payStr(x.day)+' · ساعة السهر '+payStr(x.hour),L,y,{size:18,align:'left',color:'#415570'});
+ y+=38;txt(x.name,R,y,{size:28,bold:true});if(x.kind==='car')txt('اليوم '+payStr(x.day)+' · السهرة '+payStr(x.hour),L,y,{size:18,align:'left',color:'#415570'});
  y+=36;
  if(x.kind==='car'){
   const cw=(R-L)/8;rect(L,y-16,R-L,32,'#eef4f9');
@@ -8403,7 +8403,7 @@ EX.detailData=function(w){
  return {t,rows:EX.paperRows(w).map(r=>{
   const x=r.exp,c=EX.calc(x),paid=rowPaid(r),on=(a)=>(a??[]).map((v,i)=>v?shortDays[i]:'').filter(Boolean).join(' '),lines=[];
   if(c.day)lines.push(['حضور '+c.units/100+' يوم × '+payStr(x.day)+' ('+on(x.days)+')',c.day]);
-  if(c.ot)lines.push(['سهر '+c.hours/100+' ساعة × '+payStr(x.hour)+' ('+on(x.ot)+')',c.ot]);
+  if(c.ot)lines.push(['سهر '+c.hours/100+' سهرة × '+payStr(x.hour)+' ('+on(x.ot)+')',c.ot]);
   for(const i of x.items??[])lines.push([i.t,i.a]);
   t.due+=r.amount;t.paid+=paid;t.net+=r.amount-paid;return {name:r.label,lines,due:r.amount,paid,net:r.amount-paid};})};
 };
@@ -8435,4 +8435,25 @@ EX.envOpen=function(){
  d.querySelector('.p3-body').insertAdjacentHTML('beforeend',box('tag','اكتب كلمة «مصاريف» تحت الاسم')+box('flip','الاسم بيطلع مقلوب؟ علّم هنا يتعدل'));
 };
 window.addEventListener('click',e=>{const b=e.target.closest?.('[data-action="exDetails"],[data-action="exEnv"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();b.dataset.action==='exEnv'?EX.envOpen():EX.detailOpen();},true);
+
+/* ===== 3.58 (طلب طه 30-12-2026): العربية = يوم بسعر ثابت + سهرة بسعر ثابت (علامة قدام اليوم)، والسعرين من زرار «الأسعار».
+   نفس الحقول القديمة: exp.ot بالـ1/100 (100 = سهرة) و day/hour = سعر اليوم والسهرة، فالحساب زي ما هو. ===== */
+EX.nights=v=>[[0,'—'],[100,'✓ سهرة'],...(v&&v!==100?[[v,v/100+' سهرة']]:[])].map(([a,b])=>'<option value="'+a+'"'+(a===v?' selected':'')+'>'+b+'</option>').join('');
+EX.priceBtn=(w,p)=>{const x=EX.row(w,p.id)?.exp;return '<button type="button" class="p3-rb" data-action="exPrice" data-id="'+esc(p.id)+'">⚙ الأسعار: يوم '+payStr(x?.day??p.day)+' · سهرة '+payStr(x?.hour??p.hour)+'</button>';};
+EX.priceOpen=function(id){
+ const p=EX.people().find(x=>x.id===id);if(!p)return;const m=v=>v?String(v/100):'';
+ p3Dialog('⚙ أسعار '+esc(p.name),'<div class="p3-two"><label>اليومية بكام<input name="pd" inputmode="decimal" dir="ltr" value="'+m(p.day)+'"></label><label>السهرة بكام<input name="ph" inputmode="decimal" dir="ltr" value="'+m(p.hour)+'"></label></div><p class="muted">السعر الجديد بيمشي على الأسبوع الحالي لو لسه مفتوح، وعلى اللي بعده. الأسابيع القديمة بتفضل بسعرها.</p>',{ok:'حفظ',onOk:d=>{
+  const day=p3Num(d,'pd'),hour=p3Num(d,'ph');if(day===null||hour===null)return 'راجع الأسعار.';if(!day)return 'اكتب سعر اليوم.';
+  const next=structuredClone(db),list=EX.people(next);Object.assign(list.find(x=>x.id===id),{day,hour});next.expPeople=list;
+  for(const w of companyWeeks(next,LEDGER)){
+   const r=EX.row(w,id);if(!r||w.start<weekOf(today())||w.docs.general.closed)continue;
+   const x={...r.exp,day,hour};if(!hour&&(x.ot??[]).some(Boolean))return 'اكتب سعر السهرة، فيه سهرات متسجلة الأسبوع ده.';
+   const c=EX.calc(x);if(c.total<rowPaid(r))return 'اللي اتدفع الأسبوع ده ('+payStr(rowPaid(r))+') أكبر من الإجمالي بالسعر الجديد ('+payStr(c.total)+').';
+   Object.assign(r,{exp:x,amount:c.total,ref:EX.ref(x)});w.docs.general.updated=ts();
+  }
+  if(!commit(next,false,'أسعار '+p.name+': اليوم '+payStr(day)+' · السهرة '+payStr(hour)))return 'ما اتحفظش.';
+  render();$('notice').textContent='اتحفظت أسعار '+p.name+'.';
+ }});
+};
+window.addEventListener('click',e=>{const b=e.target.closest?.('[data-action="exPrice"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();EX.priceOpen(b.dataset.id);},true);
 </script><p class="muted" style="text-align:center;font-size:12px;margin:24px 0 12px">تعليمات تشغيل النظام (لأي حد أو أي AI قبل ما يشتغل): <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/00%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85.md" target="_blank" rel="noopener noreferrer">دليل النظام</a> · <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/System" target="_blank" rel="noopener noreferrer">فولدر System</a></p></html>
