@@ -13,7 +13,7 @@
 =====================================================================
 -->
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الشغل والحسابات 3.56 | ENGINOX &amp; WELDX</title>
+<title>إدارة الشغل والحسابات 3.57 | ENGINOX &amp; WELDX</title>
 <script>/* ===== ENGINOX cloud mode (2.9): data lives in Taha's OneDrive, login with Microsoft ===== */
 (()=>{
 /* ?test=1 : test mode. Data is pulled from OneDrive read-only into THIS TAB only (sessionStorage); nothing is pushed, uploaded or backed up. */
@@ -596,7 +596,7 @@ main .app-tabs{position:sticky;top:var(--hdr,60px);z-index:19;background:#f4f7fc
 .wa-table select,.wa-table .wa-cell{min-width:2.9rem;padding:.12rem .2rem;font-size:.8rem;max-width:9rem}
 .wa-table thead th,.wa-table tr:first-child th{position:sticky;top:calc(var(--hdr,60px) + var(--tabs,48px));z-index:5;background:#e9f0f8}
 </style>
-<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.56</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
+<header id="app-header" data-company="ENGINOX"><div class="company-identity" aria-live="polite" aria-atomic="true"><div class="company-logo-plate"><img id="company-logo" alt="" decoding="sync"></div><div class="company-caption"><small>الشركة الحالية</small><strong id="company-brand-name">إنجينوكس</strong><small>إدارة الشغل والحسابات · 3.57</small></div></div><div class="group"><select id="company" aria-label="الشركة"><option value="ENGINOX">إنجينوكس</option><option value="WELDX">ويلدكس</option></select><button id="demo">مثال تجريبي</button><button id="backup">حفظ نسخة احتياطية</button><button id="restore">استعادة نسخة</button><input type="file" id="file" accept=".json" hidden></div></header>
 <script>{const h=document.getElementById('app-header');const set=()=>{document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');const n=document.querySelector('main .app-tabs');if(n)document.documentElement.style.setProperty('--tabs',n.offsetHeight+'px');};if(window.ResizeObserver)new ResizeObserver(set).observe(h);addEventListener('load',set);addEventListener('resize',set);setTimeout(set,300);}</script>
 <main><nav class="bar app-tabs" aria-label="أقسام البرنامج"><div class="group"><button data-top="today" aria-pressed="true">الرئيسية <span id="work-alert-count" class="work-alert-count">0</span></button><button data-top="sales" aria-pressed="false">الشغل</button><button data-top="weekly" aria-pressed="false">المصاريف الأسبوعية</button><button data-top="cash" aria-pressed="false">الحسابات</button><button type="button" id="sp-archive" lang="en" dir="ltr" title="فتح أرشيف الشركة المختارة في علامة تبويب جديدة">SharePoint</button></div><div class="global-search"><input id="global-search" type="search" placeholder="ابحث: عميل، فاتورة، صنايعي" autocomplete="off" aria-label="بحث في الشركة المختارة"><div id="global-results" hidden></div></div><button type="button" id="theme-btn" title="الوضع الغامق">☾</button></nav><details class="release-help"><summary>الحفظ والنسخ الاحتياطية</summary><p>الملف بيحفظ الشغل على المتصفح ده فقط. خُد نسخة احتياطية بعد التعديلات المهمة وقبل تغيير الملف أو المتصفح. زر «استعادة نسخة» بيستبدل البيانات الحالية بعد التأكيد. ملف النسخة الاحتياطية فيه بيانات الشركتين، فاحتفظ بيه في مكان خاص. عند الاستعادة تقدر تختار شركة واحدة بس، وقبلها بيتنزّل ملف أمان بالبيانات الحالية.</p><p>على Edge أو Chrome تقدر تختار مجلد (مثلًا مجلد OneDrive خاص) والبرنامج يحفظ فيه نسخة تلقائيًا بعد كل تعديل: ملف باسم اليوم وملف «latest». المتصفح ممكن يطلب إذن مرة في كل جلسة. <button type="button" id="auto-folder" hidden>اختيار مجلد للحفظ التلقائي</button></p><p>أكتر من شغلانة ممكن تبقى على نفس الـPO لنفس العميل، وصفحة الشغلانة بتوري ملخص الأمر كله. الفاتورة الواحدة ممكن تتقسم على شغلانات نفس الـPO بنفس رقمها، والدفعة تتسجل مرة واحدة وتتوزع.</p><p>ضريبة 14٪ والضريبة العامة (1٪) بيتشالوا من قسمة الشراكة. لما تاخد فلوس الضرايب علشان تسددها، سجّلها من «ملخص الشركة» ← «سحب فلوس ضرايب»؛ مش بتتحسب من مسحوباتك.</p><p>السلف بتتسجّل من «+» في عمود السلف في كشف المرتبات: تختار «تتخصم كاملة من قبض الأسبوع ده» أو «قسط كل أسبوع» (وموجودة برضه في دليل الصنايعية «سلفة بالتقسيط»). كشف المرتبات بيقترح القسط كل أسبوع ومش بيخصمه غير لما تأكد. كشف سلف كل صنايعي بيوضح اللي اتخصم واللي باقي.</p><p>لو البرنامج مفتوح في نافذتين، كل نافذة بتتحدّث بآخر حفظ، ومش ممكن نافذة قديمة تكتب فوق تعديلات أحدث.</p><p><button type="button" id="open-log">سجل التعديلات</button></p><p id="storage-meter" class="muted"></p><p>«مثال تجريبي» منفصل؛ أي تعديل فيه مش بيتحفظ في بيانات الشغل. المكتبة بتحفظ السجلات وروابط الملفات، مش نسخة من الـPDF المرتبط.</p></details><div id="notice" role="status"></div><div id="safety" aria-live="polite"></div><div id="app"></div></main>
 <dialog id="dialog" data-company="ENGINOX" aria-labelledby="dialog-title"><div class="company-dialog-identity"><div class="company-logo-plate"><img id="dialog-company-logo" alt="" decoding="sync"></div><div><small>تسجيل في شركة</small><strong id="dialog-company-name">إنجينوكس</strong></div></div><h2 id="dialog-title"></h2><form id="form"></form></dialog>
@@ -8080,7 +8080,7 @@ EX.page=function(w){
  const closed=w.docs.general.closed,list=EX.list(w),rows=EX.rows(w),due=sum(rows,r=>r.amount),left=sum(rows,r=>P3.left('general',r));
  const off=EX.people().filter(p=>!list.some(x=>x.id===p.id));
  const act=(a,id,t,cls='')=>'<button type="button" class="p3-rb '+cls+'" data-ex="'+a+'" data-id="'+esc(id)+'">'+t+'</button>';
- $('app').innerHTML=P3.sheetHead(w,'general')+'<section class="panel ex-page"><div class="bar"><h2>الإجمالي '+fmt(due)+'</h2><div class="group">'+(left>0?'<button type="button" class="primary" data-ex="pay">💵 صرف</button>':'')+(rows.length?'<button type="button" data-ex="slips">🧾 السركي</button>':'')+'</div></div>'+
+ $('app').innerHTML=P3.sheetHead(w,'general')+'<section class="panel ex-page"><div class="bar"><h2>الإجمالي '+fmt(due)+'</h2><div class="group">'+(left>0?'<button type="button" class="primary" data-ex="pay">💵 صرف</button>':'')+(rows.length?'<button type="button" data-ex="slips">🧾 طباعة السركي</button><button type="button" data-action="exDetails">🖨️ التفاصيل</button><button type="button" data-action="exEnv">✉️ الأظرف</button>':'')+'</div></div>'+
   columns(['الاسم','المبلغ',''],list.map(p=>{
    const r=EX.row(w,p.id),l=r?P3.left('general',r):0,man=closed?[]:EX.manual(w,p),info=r?[r.ref,r.note].filter(Boolean).join(' · '):'';
    return ['<b>'+esc(p.name)+'</b>'+(info?'<small class="muted ex-info" title="'+esc(info)+'">'+esc(info)+'</small>':'')+(man.length?'<small class="ex-warn">⚠ مكتوب في العمومية بإيدك: '+man.map(x=>payStr(x.amount)).join('، ')+'</small>':''),
@@ -8342,19 +8342,19 @@ P3.detailPaper=function(w){
  });
 };
 /* DL envelope 22 × 11 cm, same as Taha's approved sample (29-12): Ruqaa bold 44pt, centred, baseline 27.5 mm from the top edge; flip = the printer feeds it upside down */
-P3.envPaper=function(names,flip){
+P3.envPaper=function(names,flip,tag=''){
  const W=2200,H=1100;
  return P3.paper(names.length,W,H,[220,110],1.1,(g,i)=>{
   if(flip){g.translate(W,H);g.rotate(Math.PI);}
   const f=s=>'700 '+s+'px "Aref Ruqaa WX", "Work Arabic", Tahoma, sans-serif';let s=155.2;g.font=f(s);const ww=g.measureText(names[i]).width;if(ww>1800)s=Math.floor(s*1800/ww);
-  g.font=f(s);g.fillStyle='#000';g.textAlign='center';g.textBaseline='alphabetic';g.direction='rtl';g.fillText(names[i],W/2,274.8);
+  g.font=f(s);g.fillStyle='#000';g.textAlign='center';g.textBaseline='alphabetic';g.direction='rtl';g.fillText(names[i],W/2,274.8);if(tag){g.font=f(88);g.fillText(tag,W/2,430);}
  });
 };
 
 /* ---------- dialogs ---------- */
-P3.paperPick=function(w,rows,title,note,money,go,on=()=>true){
- const body='<p class="muted">'+note+'</p><div class="scroll"><table class="p3-list"><thead><tr><th><input type="checkbox" id="p3-all" checked aria-label="الكل"></th><th>الصنايعي</th><th>'+(money?'المستحق':'الوظيفة')+'</th></tr></thead><tbody>'+
-  rows.map(r=>'<tr><td><input type="checkbox" name="slip" value="'+esc(r.id)+'"'+(on(r)?' checked':'')+' aria-label="'+esc(r.label)+'"></td><td>'+esc(r.label)+'</td><td>'+(money?payStr(payrollTotal(r)):esc(r.ref))+'</td></tr>').join('')+'</tbody></table></div>';
+P3.paperPick=function(w,rows,title,note,col,go,on=()=>true){
+ const body='<p class="muted">'+note+'</p><div class="scroll"><table class="p3-list"><thead><tr><th><input type="checkbox" id="p3-all" checked aria-label="الكل"></th><th>الاسم</th><th>'+col[0]+'</th></tr></thead><tbody>'+
+  rows.map(r=>'<tr><td><input type="checkbox" name="slip" value="'+esc(r.id)+'"'+(on(r)?' checked':'')+' aria-label="'+esc(r.label)+'"></td><td>'+esc(r.label)+'</td><td>'+esc(col[1](r))+'</td></tr>').join('')+'</tbody></table></div>';
  const run=(d,pdf)=>{const ids=[...d.querySelectorAll('[name=slip]:checked')].map(x=>x.value);if(!ids.length)return 'علّم على صنايعي واحد على الأقل.';go(ids,pdf,d);};
  const d=p3Dialog(title+' · '+esc(weekLabel(w.start)),body,{ok:'🖨️ طباعة',onOk:d=>run(d,false),extra:'<button type="button" id="p3-paperpdf">تنزيل PDF</button>'});
  d.querySelector('#p3-paperpdf').addEventListener('click',()=>{const e=run(d,true);if(e)d.querySelector('#p3-err').textContent=e;else d.close();});
@@ -8363,7 +8363,7 @@ P3.paperPick=function(w,rows,title,note,money,go,on=()=>true){
 };
 p3SlipsOpen=function(){
  const w=viewWeek();if(!w)return;const rows=P3.paperRows(w);if(!rows.length){alert('مفيش حد ليه مستحق في الأسبوع ده.');return;}
- P3.paperPick(w,rows,'🧾 طباعة السركي','كل ورقة A4 فيها 3 سركي، تقصّها وتحط كل واحد في ظرفه.',true,(ids,pdf)=>void P3.paperGo(()=>P3.slipPaper(w,ids),'Week '+w.start+' - Payslips','السركي ('+ids.length+' صنايعي).',pdf));
+ P3.paperPick(w,rows,'🧾 طباعة السركي','كل ورقة A4 فيها 3 سركي، تقصّها وتحط كل واحد في ظرفه.',['المستحق',r=>payStr(payrollTotal(r))],(ids,pdf)=>void P3.paperGo(()=>P3.slipPaper(w,ids),'Week '+w.start+' - Payslips','السركي ('+ids.length+' صنايعي).',pdf));
 };
 P3.detailOpen=function(){
  const w=viewWeek();if(!w)return;if(!P3.paperRows(w).length){alert('مفيش حد ليه مستحق في الأسبوع ده.');return;}
@@ -8372,7 +8372,7 @@ P3.detailOpen=function(){
 P3.envOpen=function(){
  const w=viewWeek();if(!w)return;const rows=P3.paperRows(w);if(!rows.length){alert('مفيش حد ليه مستحق في الأسبوع ده.');return;}
  const left=rows.some(r=>payrollTotal(r)>rowPaid(r)); /* اللي قبض خلاص بيتشال علامته، إلا لو الكل قبض */
- const d=P3.paperPick(w,rows,'✉️ أسامي الأظرف','ظرف 22 × 11 سم، كل صنايعي على ظرف. جرّب ظرف واحد الأول، وفي شاشة الطابعة خلّي المقاس DL أو 110 × 220.',false,(ids,pdf,d)=>{
+ const d=P3.paperPick(w,rows,'✉️ أسامي الأظرف','ظرف 22 × 11 سم، كل صنايعي على ظرف. جرّب ظرف واحد الأول، وفي شاشة الطابعة خلّي المقاس DL أو 110 × 220.',['الوظيفة',r=>r.ref],(ids,pdf,d)=>{
   const flip=d.querySelector('[name=flip]').checked,names=rows.filter(r=>ids.includes(r.id)).map(r=>r.label);void P3.paperGo(()=>P3.envPaper(names,flip),'Week '+w.start+' - Envelopes','أسامي الأظرف ('+names.length+').',pdf);},r=>!left||payrollTotal(r)>rowPaid(r));
  d.querySelector('.p3-body').insertAdjacentHTML('beforeend','<label style="display:flex;gap:.5rem;align-items:center;margin-top:.6rem"><input type="checkbox" name="flip" style="width:auto"> الاسم بيطلع مقلوب؟ علّم هنا يتعدل</label>');
 };
@@ -8384,4 +8384,55 @@ P3.rateToDirectory=function(next,start,row,rate){
  if(companyWeeks(next,LEDGER).some(z=>z.start>start&&z.docs.payroll.rows.some(x=>x.workerId===row.workerId)))return;
  const p=(next.workers??[]).find(x=>x.id===row.workerId);if(p)p.rate=rate;
 };
+
+/* ===== 3.57 (طلب طه 30-12-2026): نفس الطباعة لـ«مصاريف الأشخاص»: السركي على طول + التفاصيل + الأظرف. عرض وطباعة بس ===== */
+EX.paperRows=w=>EX.rows(w).filter(r=>r.amount>0).map(r=>({...r,label:r.exp.name})).sort((a,b)=>a.label.localeCompare(b.label,'ar'));
+EX.slipPaper=(w,ids)=>{const parts=EX.paperRows(w).filter(r=>ids.includes(r.id)).flatMap(EX.slipParts);return P3.paper(Math.ceil(parts.length/3),1190,1684,[210,297],1.6,(g,i)=>{for(let j=0;j<3;j++)if(parts[i*3+j])EX.paintSlip(g,0,j*1684/3,1190,1684/3,w,parts[i*3+j]);});};
+EX.print=function(ids){
+ const w=viewWeek(),rows=EX.paperRows(w).filter(r=>ids.includes(r.id));if(!rows.length)return;
+ const one=rows.length===1?' - '+rows[0].label.replace(/[\\/:*?"<>|#%]/g,' '):'';
+ void P3.paperGo(()=>EX.slipPaper(w,ids),'Week '+w.start+' - Expense Slips'+one,'سركي المصاريف ('+rows.length+').',EX.asPdf);EX.asPdf=false;
+};
+EX.none=w=>{if(w&&EX.paperRows(w).length)return false;alert('مفيش مصاريف أشخاص متسجلة في الأسبوع ده.');return true;};
+EX.slipsOpen=function(){
+ const w=viewWeek();if(EX.none(w))return;
+ P3.paperPick(w,EX.paperRows(w),'🧾 طباعة سركي المصاريف','كل ورقة A4 فيها 3 سركي.',['المستحق',r=>payStr(r.amount)],(ids,pdf)=>{EX.asPdf=pdf;EX.print(ids);});
+};
+EX.detailData=function(w){
+ const t={due:0,paid:0,net:0};
+ return {t,rows:EX.paperRows(w).map(r=>{
+  const x=r.exp,c=EX.calc(x),paid=rowPaid(r),on=(a)=>(a??[]).map((v,i)=>v?shortDays[i]:'').filter(Boolean).join(' '),lines=[];
+  if(c.day)lines.push(['حضور '+c.units/100+' يوم × '+payStr(x.day)+' ('+on(x.days)+')',c.day]);
+  if(c.ot)lines.push(['سهر '+c.hours/100+' ساعة × '+payStr(x.hour)+' ('+on(x.ot)+')',c.ot]);
+  for(const i of x.items??[])lines.push([i.t,i.a]);
+  t.due+=r.amount;t.paid+=paid;t.net+=r.amount-paid;return {name:r.label,lines,due:r.amount,paid,net:r.amount-paid};})};
+};
+EX.detailPaper=function(w){
+ const {rows,t}=EX.detailData(w),W=1190,H=1684,M=36,lh=30,top=170,at=fmtTime(ts());
+ const cols=[['م',34],['الاسم',190],['البيان',380],['المبلغ',100],['التوتال',110],...(t.paid?[['اتصرف',100]]:[]),['الصافي في الظرف',140],['✓',44]],sc=(W-2*M)/cols.reduce((a,c)=>a+c[1],0);
+ const h=r=>Math.max(1,r.lines.length)*lh+12,pages=[[]];let y=top;
+ rows.forEach((r,n)=>{if(y+h(r)>H-110&&pages.at(-1).length){pages.push([]);y=top;}pages.at(-1).push({...r,n});y+=h(r);});
+ return P3.paper(pages.length,W,H,[210,297],1.6,(g,pi)=>{
+  const rect=(x,y,ww,hh,c)=>{g.fillStyle=c;g.fillRect(x,y,ww,hh);};
+  const txt=(v,x,y,{size=19,bold=false,color='#111',align='right',max}={})=>{const s=String(v);g.font=(bold?'700 ':'400 ')+size+'px "Work Arabic", Tahoma, Arial, sans-serif';g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.direction=/[؀-ۿ]/.test(s)?'rtl':'ltr';max?g.fillText(s,x,y,max):g.fillText(s,x,y);};
+  txt('تفاصيل مصاريف الأشخاص',W-M,54,{size:32,bold:true});txt('إنجينوكس + ويلدكس · من '+fmtDay(w.start)+' إلى '+fmtDay(moveDay(w.start,6)),W-M,98,{size:20,color:'#333'});
+  txt('صفحة '+(pi+1)+' من '+pages.length,M,50,{size:18,align:'left',color:'#333'});txt('اتطبع '+at+(w.docs.general.closed?'':' · لسه مفتوح'),M,98,{size:16,align:'left',color:'#333'});
+  let y=top-42;const y0=y;
+  const line=(cells,hh,{head=false,total=false,bg}={})=>{rect(M,y,W-2*M,hh,bg);let r=W-M;cells.forEach((v,i)=>{const cw=cols[i][1]*sc,right=i===1||i===2,list=Array.isArray(v)?v:[v],st=y+hh/2-(list.length-1)*lh/2;list.forEach((s,k)=>txt(s,right?r-8:r-cw/2,st+k*lh,{align:right?'right':'center',size:head?17:i===1?20:19,bold:head||total||i===1||i>3,max:cw-14,color:head?'#fff':'#111'}));r-=cw;});y+=hh;};
+  line(cols.map(c=>c[0]),42,{head:true,bg:'#182f4e'});
+  for(const r of pages[pi]){line([r.n+1,r.name,r.lines.map(l=>l[0]),r.lines.map(l=>payStr(l[1])),payStr(r.due),...(t.paid?[r.paid?'− '+payStr(r.paid):'']:[]),payStr(r.net),''],h(r),{bg:r.n%2?'#f0f4f8':'#fff'});rect(M,y-1,W-2*M,1,'#c3ced8');}
+  const last=pi===pages.length-1;if(last)line(['','الإجمالي · '+rows.length,'','',payStr(t.due),...(t.paid?['− '+payStr(t.paid)]:[]),payStr(t.net),''],44,{total:true,bg:'#dbeee4'});
+  g.strokeStyle='#9aa9b8';g.lineWidth=1;g.strokeRect(M,y0,W-2*M,y-y0);let r=W-M;cols.forEach(([,cw])=>{r-=cw*sc;g.beginPath();g.moveTo(r,y0+42);g.lineTo(r,y);g.stroke();});
+  if(last)txt('«الصافي في الظرف» هو نفس الرقم اللي في آخر سركي المصاريف.',W-M,y+28,{size:17,color:'#333'});
+ });
+};
+EX.detailOpen=function(){const w=viewWeek();if(EX.none(w))return;void P3.paperGo(()=>EX.detailPaper(w),'Week '+w.start+' - Expense Details','تفاصيل مصاريف الأشخاص.');};
+EX.envOpen=function(){
+ const w=viewWeek();if(EX.none(w))return;const rows=EX.paperRows(w),left=rows.some(r=>r.amount>rowPaid(r));
+ const d=P3.paperPick(w,rows,'✉️ أظرف المصاريف','ظرف 22 × 11 سم، كل اسم على ظرف، بنفس شكل أظرف القبض. في شاشة الطابعة خلّي المقاس DL أو 110 × 220.',['المستحق',r=>payStr(r.amount)],(ids,pdf,d)=>{
+  const names=rows.filter(r=>ids.includes(r.id)).map(r=>r.label);void P3.paperGo(()=>P3.envPaper(names,d.querySelector('[name=flip]').checked,d.querySelector('[name=tag]').checked?'مصاريف':''),'Week '+w.start+' - Expense Envelopes','أظرف المصاريف ('+names.length+').',pdf);},r=>!left||r.amount>rowPaid(r));
+ const box=(n,t)=>'<label style="display:flex;gap:.5rem;align-items:center;margin-top:.6rem"><input type="checkbox" name="'+n+'" style="width:auto"> '+t+'</label>';
+ d.querySelector('.p3-body').insertAdjacentHTML('beforeend',box('tag','اكتب كلمة «مصاريف» تحت الاسم')+box('flip','الاسم بيطلع مقلوب؟ علّم هنا يتعدل'));
+};
+window.addEventListener('click',e=>{const b=e.target.closest?.('[data-action="exDetails"],[data-action="exEnv"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();b.dataset.action==='exEnv'?EX.envOpen():EX.detailOpen();},true);
 </script><p class="muted" style="text-align:center;font-size:12px;margin:24px 0 12px">تعليمات تشغيل النظام (لأي حد أو أي AI قبل ما يشتغل): <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/00%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85.md" target="_blank" rel="noopener noreferrer">دليل النظام</a> · <a href="https://enginox.sharepoint.com/sites/ENGINOXArchive/Shared%20Documents/System" target="_blank" rel="noopener noreferrer">فولدر System</a></p></html>
